@@ -76,6 +76,7 @@
       <div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline"><div>${title}</div>${opts.extra || ""}</div>
       ${opts.note ? `<div class="hint" style="margin:2px 0 0">${esc(opts.note)}</div>` : ""}
       <div class="hint" style="margin:2px 0 0">${metrics}</div>
+      ${s.gap ? `<div class="hint" style="margin:2px 0 0">⚠️ ${t(`含异常长静音：声纹打分前去掉了约 ${fmt(s.gap, 1)} 秒，分数不反映这一缺陷`, `Long silence: about ${fmt(s.gap, 1)} s dropped before speaker scoring; the score does not reflect this defect`)}</div>` : ""}
       ${s.a ? `<audio controls preload="none" src="${esc(s.a)}"></audio>` : `<div class="hint">${t("音频未发布", "Audio not published")}</div>`}
       ${s.asr ? `<details><summary style="font-size:12px;font-weight:500">${t("ASR 听写", "ASR transcript")}</summary><div class="hint">${esc(s.asr)}</div></details>` : ""}
     </div>`;

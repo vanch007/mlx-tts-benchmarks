@@ -153,9 +153,12 @@ tr.unranked td { color:var(--muted); }
         cols.map(c => { const v = val(r, c); return `<td class="num">${med[c.k][r.id] ? med[c.k][r.id] + " " : ""}${v === null || v === undefined ? "–" : fmt(v, c.d)}</td>`; }).join("") + `<td class="num">${r.items}/${r.nItems}</td></tr>`).join("") + "</tbody>";
     $("tbl").querySelectorAll("th.sortable").forEach(h => h.onclick = () => { const k = h.dataset.k; if (state.key === k) state.dir = -state.dir; else { state.key = k; state.dir = (k === "err" || k === "rtf") ? 1 : -1; } render(); });
     $("notes").innerHTML = t("表中所有分数只来自这种语言的题，不含模型在其他语言上的成绩；“朗读”是这种语言的朗读题分数。🥇🥈🥉 是该列前三名，并列共享；“语言分”的奖牌和名次只给覆盖全部能力的模型，灰色行是只覆盖部分能力的模型，排在后面。点模型名进入多维对比。", "Every score here comes only from this language's items, never from the model's results in other languages; “Reading” is the score on this language's reading items. 🥇🥈🥉 mark the top three in a column and ties share; medals and ranks on the language score go only to models covering every ability, greyed rows cover only some and are listed after. Click a model for the full comparison.");
+    // long silences are dropped before speaker scoring, so say which clone clips here have them
+    const gapped = cs.flatMap(c => (samplesByCase[c] || []).filter(s => s.gap).map(s => ({c, s}))).sort((a, b) => b.s.gap - a.s.gap);
+    if (gapped.length) $("notes").innerHTML += `<div class="callout warn" style="margin-top:10px">⚠️ ${t("以下克隆音频含异常长静音。声纹打分前已去掉，克隆分只衡量像不像参考人，不反映这一缺陷：", "These clone clips contain long silences. They are dropped before speaker scoring, so the clone score only measures voice match and does not reflect this defect: ")}${gapped.map(g => `<a href="listen.html?case=${encodeURIComponent(g.c)}">${esc((byModel[g.s.m] || {}).label || g.s.m)} · ${esc(K.caseName(S.cases[g.c]))}</a> ${t(`约 ${fmt(g.s.gap, 1)} 秒`, `about ${fmt(g.s.gap, 1)} s`)}`).join(t("；", "; "))}</div>`;
 
     // items with listen links
-    $("items").innerHTML = cs.map(c => `<a class="btn" href="listen.html?case=${encodeURIComponent(c)}">▶ ${esc(K.caseName(c))} <span class="muted">· ${esc(axName(S.cases[c].axis))}</span></a>`).join("");
+    $("items").innerHTML = cs.map(c => `<a class="btn" href="listen.html?case=${encodeURIComponent(c)}">▶ ${esc(K.caseName(S.cases[c]))} <span class="muted">· ${esc(axName(S.cases[c].axis))}</span></a>`).join("");
     renderPilot(lang, name);
   }
 
