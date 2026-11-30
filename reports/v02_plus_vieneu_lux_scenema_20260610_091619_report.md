@@ -19,11 +19,11 @@
 | 7 | `mlx_confucius4_tts` | 29 | 86.163 | 78.857 | 7/9 | 100.0 | 94.873 | 74.996 | 87.868 | 0.0 | 77.63 | 89.816 | 0.0 | 91.805 | 44.223 | no |
 | 8 | `mlx_cosyvoice3` | 35 | 86.154 | 78.561 | 7/9 | 100.0 | 84.782 | 80.929 | 92.369 | 0.0 | 77.495 | 94.029 | 0.0 | 94.583 | 39.011 | no |
 | 9 | `mlx_zonos3` | 60 | 86.132 | 77.018 | 7/9 | 100.0 | 89.18 | 78.729 | 81.356 | 0.0 | 62.912 | 92.297 | 0.0 | 94.368 | 99.886 | no |
-| 10 | `mlx_omnivoice_vietnamese` | 71 | 85.616 | 82.862 | 9/9 | 100.0 | 93.382 | 74.948 | 85.927 | 90.746 | 72.079 | 79.524 | 95.316 | 93.976 | 74.338 | no |
+| 10 | `mlx_omnivoice_vietnamese` | 71 | 86.061 | 83.307 | 9/9 | 100.0 | 93.382 | 74.948 | 85.927 | 90.746 | 72.079 | 79.524 | 95.316 | 93.976 | 89.186 | no |
 | 11 | `mlx_moss_tts_8b` | 52 | 85.331 | 70.57 | 7/9 | 100.0 | 91.352 | 86.377 | 77.71 | 37.769 | 72.999 | 0.0 | 0.0 | 96.338 | 34.793 | no |
 | 12 | `mlx_indextts2.5` | 32 | 83.783 | 77.012 | 7/9 | 100.0 | 88.288 | 77.527 | 86.203 | 0.0 | 77.402 | 86.681 | 0.0 | 92.806 | 35.78 | no |
 | 13 | `mlx_voxcpm2` | 64 | 83.246 | 80.898 | 9/9 | 100.0 | 91.097 | 73.219 | 84.421 | 87.882 | 64.839 | 91.922 | 84.549 | 93.869 | 60.115 | no |
-| 14 | `mlx_omnivoice` | 71 | 81.978 | 77.683 | 9/9 | 100.0 | 91.725 | 64.038 | 82.197 | 45.906 | 66.392 | 85.741 | 93.449 | 87.827 | 78.887 | no |
+| 14 | `mlx_omnivoice` | 71 | 82.286 | 77.99 | 9/9 | 100.0 | 91.725 | 64.038 | 82.197 | 45.906 | 66.392 | 85.741 | 93.449 | 87.827 | 89.123 | no |
 | 15 | `mlx_ming3_0.5b` | 32 | 81.44 | 81.44 | 9/9 | 100.0 | 90.301 | 79.097 | 71.029 | 24.243 | 77.82 | 92.339 | 88.694 | 89.483 | 87.138 | no |
 | 16 | `mlx_ming3_tiny_7.9b` | 32 | 81.154 | 81.154 | 9/9 | 100.0 | 86.651 | 75.97 | 82.084 | 47.871 | 81.077 | 91.872 | 92.707 | 94.055 | 34.587 | no |
 | 17 | `mlx_dots_tts` | 48 | 80.777 | 76.442 | 8/9 | 100.0 | 87.442 | 65.861 | 85.377 | 79.181 | 70.412 | 90.786 | 0.0 | 90.211 | 63.735 | no |
@@ -1074,148 +1074,148 @@
 | `mlx_magpie_tts_357m` | 英文缩写词朗读 (core_en_acronyms) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 4.4605 | 1.1349 |  |
 | `mlx_magpie_tts_357m` | 英文同形异音词朗读 (core_en_homographs) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 4.4641 | 1.4411 |  |
 | `mlx_magpie_tts_357m` | 英文普通长句朗读 (core_en_plain_long) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 4.4978 | 1.0927 |  |
-| `mlx_omnivoice_8bit_trim60` | 粤语科普播客方言能力 (core_yue_dialect) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.3625 | 1.8193 |  |
-| `mlx_omnivoice_8bit_trim60` | 四川话日常沟通方言能力 (core_sichuan_dialect) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.3445 | 0.5532 |  |
-| `mlx_omnivoice_8bit_trim60` | 中文三秒目标时长控制 (control_duration_3s) | success | qwen3_asr_1_7b_8bit | 0.0 | 0.9598 | 3.3592 | 1.6972 |  |
-| `mlx_omnivoice_8bit_trim60` | 中文十秒目标时长控制 (control_duration_10s) | success | qwen3_asr_1_7b_8bit | 0.0 | 0.6421 | 2.8835 | 0.9084 |  |
-| `mlx_omnivoice_8bit_trim60` | 中文二十秒目标时长控制 (control_duration_20s) | success | qwen3_asr_1_7b_8bit | 0.1 | 0.0 | 2.6431 | 0.874 |  |
-| `mlx_omnivoice_8bit_trim60` | 英文笑声副语言控制 (control_token_laugh) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.0038 | 0.5638 |  |
-| `mlx_omnivoice_8bit_trim60` | 韩语客服确认话术朗读 (core_ko_customer) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.987 | 0.7101 |  |
-| `mlx_omnivoice_8bit_trim60` | 中文近讲 ASMR 女声音色设计 (control_voice_design_asmr) | success | qwen3_asr_1_7b_8bit | 0.1667 |  | 2.9154 | 0.676 |  |
-| `mlx_omnivoice_8bit_trim60` | 英文参考音色克隆 (clone_en_same) | success | qwen3_asr_1_7b_8bit | 0.0 | 0.8932 | 3.8869 | 1.2952 |  |
-| `mlx_omnivoice_8bit_trim60` | 中文参考音色克隆 (clone_zh_same) | success | qwen3_asr_1_7b_8bit | 0.0 | 0.9308 | 2.8039 | 1.0808 |  |
-| `mlx_omnivoice_8bit_trim60` | 三秒英文短参考音色克隆 (clone_3s_en) | success | qwen3_asr_1_7b_8bit | 0.0 | 0.6311 | 4.2066 | 0.7028 |  |
-| `mlx_omnivoice_8bit_trim60` | 英文参考音色说中文克隆 (xling_en_to_zh) | success | qwen3_asr_1_7b_8bit | 0.05 | 0.7159 | 3.2714 | 1.0188 |  |
-| `mlx_omnivoice_8bit_trim60` | 英文参考音色说日语克隆 (xling_en_to_ja) | success | qwen3_asr_1_7b_8bit | 0.6286 | 0.7207 | 3.6525 | 0.7493 |  |
-| `mlx_omnivoice_8bit_trim60` | 中文参考音色说英文克隆 (xling_zh_to_en) | success | qwen3_asr_1_7b_8bit | 0.25 | 0.637 | 3.5188 | 0.9189 |  |
-| `mlx_omnivoice_8bit_trim60` | 越南语参考音色克隆 (clone_vi_same) | success | qwen3_asr_1_7b_8bit | 0.0 | 0.3799 | 1.7221 | 0.5657 |  |
-| `mlx_omnivoice_8bit_trim60` | 中文数字、时间与订单号朗读 (core_zh_numbers) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.004 | 0.5048 |  |
-| `mlx_omnivoice_8bit_trim60` | 英文数字、时间与价格朗读 (core_en_numbers) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 4.4291 | 0.4977 |  |
-| `mlx_omnivoice_8bit_trim60` | 中英混读品牌与订单号朗读 (core_zh_en_codeswitch) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.3631 | 0.6847 |  |
-| `mlx_omnivoice_8bit_trim60` | 日语汇率新闻朗读 (core_ja_reading) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.8332 | 0.9072 |  |
-| `mlx_omnivoice_8bit_trim60` | 西语疑问句语调与停顿 (core_es_question) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.2893 | 0.8322 |  |
-| `mlx_omnivoice_8bit_trim60` | 法语长句呼吸与音色稳定 (core_fr_long_sentence) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.5034 | 0.8196 |  |
-| `mlx_omnivoice_8bit_trim60` | 德语清晰友好指令朗读 (core_de_instruction) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 4.1149 | 0.7229 |  |
-| `mlx_omnivoice_8bit_trim60` | 越南语无参考文本朗读 (core_vi_reading) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.4051 | 0.8986 |  |
-| `mlx_omnivoice_8bit_trim60` | 阿拉伯语城市名与数字朗读 (core_ar_names) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.5131 | 0.9748 |  |
-| `mlx_omnivoice_8bit_trim60` | 英文长文本连续稳定性 (stress_long_en) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 1.532 | 0.4926 |  |
-| `mlx_omnivoice_8bit_trim60` | 中文长文本连续稳定性 (stress_long_zh) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 2.4127 | 0.6233 |  |
-| `mlx_omnivoice_8bit_trim60` | 英文儿童故事女声音色设计 (control_voice_design_child) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 4.4297 | 0.759 |  |
-| `mlx_omnivoice_8bit_trim60` | 英文表演式参考音色克隆 (scenema_clone_tarkin_en) | success | qwen3_asr_1_7b_8bit | 0.0 | 0.756 | 3.5761 | 1.4144 |  |
-| `mlx_omnivoice_8bit_trim60` | 英文参考音色说西语克隆 (scenema_polyglot_obama_es) | success | qwen3_asr_1_7b_8bit | 0.0606 | 0.8787 | 3.4974 | 2.1839 |  |
-| `mlx_omnivoice_8bit_trim60` | 英文长文本角色连续性 (scenema_longform_en) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.7513 | 0.4429 |  |
-| `mlx_omnivoice_8bit_trim60` | ml it reading (ml_it_reading) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.5448 | 0.4923 |  |
-| `mlx_omnivoice_8bit_trim60` | ml pt reading (ml_pt_reading) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.5364 | 0.4521 |  |
-| `mlx_omnivoice_8bit_trim60` | ml ru reading (ml_ru_reading) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.7746 | 0.4814 |  |
-| `mlx_omnivoice_8bit_trim60` | ml id reading (ml_id_reading) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.6195 | 0.4958 |  |
-| `mlx_omnivoice_8bit_trim60` | ml th reading (ml_th_reading) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 4.2615 | 0.5384 |  |
-| `mlx_omnivoice_8bit_trim60` | ml tr reading (ml_tr_reading) | success | qwen3_asr_1_7b_8bit | 0.023 |  | 3.7041 | 0.5894 |  |
-| `mlx_omnivoice_8bit_trim60` | ml ms reading (ml_ms_reading) | success | qwen3_asr_1_7b_8bit | 0.0102 |  | 3.5851 | 0.5231 |  |
-| `mlx_omnivoice_8bit_trim60` | ml fil reading (ml_fil_reading) | success | qwen3_asr_1_7b_8bit | 0.04 |  | 3.4527 | 0.4929 |  |
-| `mlx_omnivoice_8bit_trim60` | ml sw reading (ml_sw_reading) | success | mlx_whisper | 0.0652 |  | 3.3901 | 0.5014 |  |
-| `mlx_omnivoice_8bit_trim60` | 印地语金额、日期和姓名朗读 (core_hi_amount) | success | qwen3_asr_1_7b_8bit | 0.0417 |  | 3.9981 | 0.664 |  |
-| `mlx_omnivoice_8bit_trim60` | ml nl reading (ml_nl_reading) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.7249 | 0.6306 |  |
-| `mlx_omnivoice_8bit_trim60` | ml pl reading (ml_pl_reading) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.7582 | 0.4572 |  |
-| `mlx_omnivoice_8bit_trim60` | ml sv reading (ml_sv_reading) | success | qwen3_asr_1_7b_8bit | 0.025 |  | 3.4562 | 0.468 |  |
-| `mlx_omnivoice_8bit_trim60` | ml da reading (ml_da_reading) | success | qwen3_asr_1_7b_8bit | 0.0133 |  | 3.4625 | 0.6053 |  |
-| `mlx_omnivoice_8bit_trim60` | ml fi reading (ml_fi_reading) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.5589 | 0.4774 |  |
-| `mlx_omnivoice_8bit_trim60` | ml no reading (ml_no_reading) | success | mlx_whisper | 0.0 |  | 3.629 | 0.535 |  |
-| `mlx_omnivoice_8bit_trim60` | ml cs reading (ml_cs_reading) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.6398 | 0.4864 |  |
-| `mlx_omnivoice_8bit_trim60` | ml sk reading (ml_sk_reading) | success | mlx_whisper | 0.0 |  | 3.5207 | 0.5609 |  |
-| `mlx_omnivoice_8bit_trim60` | ml sl reading (ml_sl_reading) | success | mlx_whisper | 0.0 |  | 4.0131 | 0.5226 |  |
-| `mlx_omnivoice_8bit_trim60` | ml hr reading (ml_hr_reading) | success | mlx_whisper | 0.0 |  | 3.6107 | 0.4932 |  |
-| `mlx_omnivoice_8bit_trim60` | ml hu reading (ml_hu_reading) | success | qwen3_asr_1_7b_8bit | 0.0886 |  | 3.8627 | 0.4785 |  |
-| `mlx_omnivoice_8bit_trim60` | ml ro reading (ml_ro_reading) | success | qwen3_asr_1_7b_8bit | 0.0556 |  | 3.9118 | 0.4823 |  |
-| `mlx_omnivoice_8bit_trim60` | ml bg reading (ml_bg_reading) | success | mlx_whisper | 0.0 |  | 3.4143 | 0.6894 |  |
-| `mlx_omnivoice_8bit_trim60` | ml el reading (ml_el_reading) | success | qwen3_asr_1_7b_8bit | 0.11 |  | 3.8079 | 0.6365 |  |
-| `mlx_omnivoice_8bit_trim60` | ml uk reading (ml_uk_reading) | success | mlx_whisper | 0.0 |  | 3.2555 | 0.4519 |  |
-| `mlx_omnivoice_8bit_trim60` | ml lt reading (ml_lt_reading) | success | mlx_whisper | 0.0341 |  | 3.7039 | 0.4944 |  |
-| `mlx_omnivoice_8bit_trim60` | ml lv reading (ml_lv_reading) | success | mlx_whisper | 0.0 |  | 4.26 | 0.4967 |  |
-| `mlx_omnivoice_8bit_trim60` | ml et reading (ml_et_reading) | success | mlx_whisper | 0.0123 |  | 3.8345 | 0.4899 |  |
-| `mlx_omnivoice_8bit_trim60` | ml mk reading (ml_mk_reading) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.1456 | 0.4341 |  |
-| `mlx_omnivoice_8bit_trim60` | ml fa reading (ml_fa_reading) | success | qwen3_asr_1_7b_8bit | 0.1286 |  | 3.6644 | 0.4589 |  |
-| `mlx_omnivoice_8bit_trim60` | ml he reading (ml_he_reading) | success | mlx_whisper | 0.0492 |  | 3.349 | 0.3902 |  |
-| `mlx_omnivoice_8bit_trim60` | ml ta reading (ml_ta_reading) | success | mlx_whisper | 0.0244 |  | 3.8321 | 0.4694 |  |
-| `mlx_omnivoice_8bit_trim60` | ml te reading (ml_te_reading) | success | mlx_whisper | 0.0882 |  | 3.0698 | 0.5534 |  |
-| `mlx_omnivoice_8bit_trim60` | 中文日期、时间与单位朗读 (core_zh_date_units) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 2.3891 | 0.3492 |  |
-| `mlx_omnivoice_8bit_trim60` | 中文多音字朗读 (core_zh_polyphone) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 2.269 | 0.3738 |  |
-| `mlx_omnivoice_8bit_trim60` | 中文地址与人名朗读 (core_zh_address) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.5643 | 0.4012 |  |
-| `mlx_omnivoice_8bit_trim60` | 中文普通长句朗读 (core_zh_plain_long) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.3142 | 0.361 |  |
-| `mlx_omnivoice_8bit_trim60` | 英文日期、时间与单位朗读 (core_en_date_units) | success | qwen3_asr_1_7b_8bit | 0.0952 |  | 4.3364 | 0.3705 |  |
-| `mlx_omnivoice_8bit_trim60` | 英文缩写词朗读 (core_en_acronyms) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.796 | 0.3935 |  |
-| `mlx_omnivoice_8bit_trim60` | 英文同形异音词朗读 (core_en_homographs) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 4.3957 | 0.4162 |  |
-| `mlx_omnivoice_8bit_trim60` | 英文普通长句朗读 (core_en_plain_long) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 4.0305 | 0.3884 |  |
-| `mlx_omnivoice_vietnamese_8bit` | 粤语科普播客方言能力 (core_yue_dialect) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.0783 | 9.063 |  |
-| `mlx_omnivoice_vietnamese_8bit` | 四川话日常沟通方言能力 (core_sichuan_dialect) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.2202 | 3.9668 |  |
-| `mlx_omnivoice_vietnamese_8bit` | 中文三秒目标时长控制 (control_duration_3s) | success | qwen3_asr_1_7b_8bit | 0.0 | 0.8965 | 3.1458 | 0.7888 |  |
-| `mlx_omnivoice_vietnamese_8bit` | 中文十秒目标时长控制 (control_duration_10s) | success | qwen3_asr_1_7b_8bit | 0.2 | 0.1753 | 3.4699 | 0.4084 |  |
-| `mlx_omnivoice_vietnamese_8bit` | 中文二十秒目标时长控制 (control_duration_20s) | success | qwen3_asr_1_7b_8bit | 0.5 | 0.0 | 2.1946 | 0.3425 |  |
-| `mlx_omnivoice_vietnamese_8bit` | 英文笑声副语言控制 (control_token_laugh) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 4.361 | 0.2699 |  |
-| `mlx_omnivoice_vietnamese_8bit` | 韩语客服确认话术朗读 (core_ko_customer) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.4297 | 0.3201 |  |
-| `mlx_omnivoice_vietnamese_8bit` | 中文近讲 ASMR 女声音色设计 (control_voice_design_asmr) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.8731 | 0.3146 |  |
-| `mlx_omnivoice_vietnamese_8bit` | 英文参考音色克隆 (clone_en_same) | success | qwen3_asr_1_7b_8bit | 0.0 | 0.8777 | 4.1261 | 0.5076 |  |
-| `mlx_omnivoice_vietnamese_8bit` | 中文参考音色克隆 (clone_zh_same) | success | qwen3_asr_1_7b_8bit | 0.0 | 0.87 | 3.4387 | 0.4385 |  |
-| `mlx_omnivoice_vietnamese_8bit` | 三秒英文短参考音色克隆 (clone_3s_en) | success | qwen3_asr_1_7b_8bit | 0.0 | 0.5992 | 4.2757 | 0.3491 |  |
-| `mlx_omnivoice_vietnamese_8bit` | 英文参考音色说中文克隆 (xling_en_to_zh) | success | qwen3_asr_1_7b_8bit | 0.0 | 0.5401 | 3.7371 | 0.5677 |  |
-| `mlx_omnivoice_vietnamese_8bit` | 英文参考音色说日语克隆 (xling_en_to_ja) | success | qwen3_asr_1_7b_8bit | 0.2 | 0.5669 | 3.5197 | 0.4739 |  |
-| `mlx_omnivoice_vietnamese_8bit` | 中文参考音色说英文克隆 (xling_zh_to_en) | success | qwen3_asr_1_7b_8bit | 0.0 | 0.7722 | 3.4223 | 0.6482 |  |
-| `mlx_omnivoice_vietnamese_8bit` | 越南语参考音色克隆 (clone_vi_same) | success | qwen3_asr_1_7b_8bit | 0.0 | 0.4591 | 2.3228 | 0.5934 |  |
-| `mlx_omnivoice_vietnamese_8bit` | 中文数字、时间与订单号朗读 (core_zh_numbers) | success | qwen3_asr_1_7b_8bit | 0.0286 |  | 3.1801 | 0.7046 |  |
-| `mlx_omnivoice_vietnamese_8bit` | 英文数字、时间与价格朗读 (core_en_numbers) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.719 | 0.8193 |  |
-| `mlx_omnivoice_vietnamese_8bit` | 中英混读品牌与订单号朗读 (core_zh_en_codeswitch) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.7053 | 0.9542 |  |
-| `mlx_omnivoice_vietnamese_8bit` | 日语汇率新闻朗读 (core_ja_reading) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.6769 | 1.2847 |  |
-| `mlx_omnivoice_vietnamese_8bit` | 西语疑问句语调与停顿 (core_es_question) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 4.0452 | 1.7009 |  |
-| `mlx_omnivoice_vietnamese_8bit` | 法语长句呼吸与音色稳定 (core_fr_long_sentence) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.7046 | 1.7719 |  |
-| `mlx_omnivoice_vietnamese_8bit` | 德语清晰友好指令朗读 (core_de_instruction) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 4.3949 | 1.7585 |  |
-| `mlx_omnivoice_vietnamese_8bit` | 越南语无参考文本朗读 (core_vi_reading) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.7928 | 2.2036 |  |
-| `mlx_omnivoice_vietnamese_8bit` | 阿拉伯语城市名与数字朗读 (core_ar_names) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.7667 | 1.913 |  |
-| `mlx_omnivoice_vietnamese_8bit` | 英文长文本连续稳定性 (stress_long_en) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 4.2094 | 1.8247 |  |
-| `mlx_omnivoice_vietnamese_8bit` | 中文长文本连续稳定性 (stress_long_zh) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 2.7933 | 1.4476 |  |
-| `mlx_omnivoice_vietnamese_8bit` | 英文儿童故事女声音色设计 (control_voice_design_child) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 4.1143 | 1.3733 |  |
-| `mlx_omnivoice_vietnamese_8bit` | 英文表演式参考音色克隆 (scenema_clone_tarkin_en) | success | qwen3_asr_1_7b_8bit | 0.0 | 0.8143 | 3.8807 | 3.0936 |  |
-| `mlx_omnivoice_vietnamese_8bit` | 英文参考音色说西语克隆 (scenema_polyglot_obama_es) | success | qwen3_asr_1_7b_8bit | 0.0 | 0.797 | 3.7196 | 3.7519 |  |
-| `mlx_omnivoice_vietnamese_8bit` | 英文长文本角色连续性 (scenema_longform_en) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 4.3827 | 0.9928 |  |
-| `mlx_omnivoice_vietnamese_8bit` | ml it reading (ml_it_reading) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.677 | 0.7214 |  |
-| `mlx_omnivoice_vietnamese_8bit` | ml pt reading (ml_pt_reading) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.8348 | 0.8267 |  |
-| `mlx_omnivoice_vietnamese_8bit` | ml ru reading (ml_ru_reading) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.5062 | 0.803 |  |
-| `mlx_omnivoice_vietnamese_8bit` | ml id reading (ml_id_reading) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 2.5984 | 0.7353 |  |
-| `mlx_omnivoice_vietnamese_8bit` | ml th reading (ml_th_reading) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 4.2569 | 0.7981 |  |
-| `mlx_omnivoice_vietnamese_8bit` | ml tr reading (ml_tr_reading) | success | qwen3_asr_1_7b_8bit | 0.023 |  | 3.9501 | 0.767 |  |
-| `mlx_omnivoice_vietnamese_8bit` | ml ms reading (ml_ms_reading) | success | qwen3_asr_1_7b_8bit | 0.0306 |  | 4.0731 | 0.6614 |  |
-| `mlx_omnivoice_vietnamese_8bit` | ml fil reading (ml_fil_reading) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.6806 | 0.8239 |  |
-| `mlx_omnivoice_vietnamese_8bit` | ml sw reading (ml_sw_reading) | success | mlx_whisper | 0.0326 |  | 3.7651 | 0.6174 |  |
-| `mlx_omnivoice_vietnamese_8bit` | 印地语金额、日期和姓名朗读 (core_hi_amount) | success | qwen3_asr_1_7b_8bit | 0.0417 |  | 3.7538 | 1.0717 |  |
-| `mlx_omnivoice_vietnamese_8bit` | ml nl reading (ml_nl_reading) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.6502 | 0.6514 |  |
-| `mlx_omnivoice_vietnamese_8bit` | ml pl reading (ml_pl_reading) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.8025 | 0.5762 |  |
-| `mlx_omnivoice_vietnamese_8bit` | ml sv reading (ml_sv_reading) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 4.2945 | 0.7251 |  |
-| `mlx_omnivoice_vietnamese_8bit` | ml da reading (ml_da_reading) | success | qwen3_asr_1_7b_8bit | 0.0133 |  | 4.019 | 0.635 |  |
-| `mlx_omnivoice_vietnamese_8bit` | ml fi reading (ml_fi_reading) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 4.1819 | 0.625 |  |
-| `mlx_omnivoice_vietnamese_8bit` | ml no reading (ml_no_reading) | success | mlx_whisper | 0.0 |  | 4.1668 | 0.5973 |  |
-| `mlx_omnivoice_vietnamese_8bit` | ml cs reading (ml_cs_reading) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.8982 | 0.6213 |  |
-| `mlx_omnivoice_vietnamese_8bit` | ml sk reading (ml_sk_reading) | success | mlx_whisper | 0.0141 |  | 4.146 | 0.5489 |  |
-| `mlx_omnivoice_vietnamese_8bit` | ml sl reading (ml_sl_reading) | success | mlx_whisper | 0.0 |  | 4.2149 | 0.5509 |  |
-| `mlx_omnivoice_vietnamese_8bit` | ml hr reading (ml_hr_reading) | success | mlx_whisper | 0.0 |  | 3.9644 | 0.5672 |  |
-| `mlx_omnivoice_vietnamese_8bit` | ml hu reading (ml_hu_reading) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 4.1492 | 0.5254 |  |
-| `mlx_omnivoice_vietnamese_8bit` | ml ro reading (ml_ro_reading) | success | qwen3_asr_1_7b_8bit | 0.0222 |  | 4.0802 | 0.5028 |  |
-| `mlx_omnivoice_vietnamese_8bit` | ml bg reading (ml_bg_reading) | success | mlx_whisper | 0.0 |  | 3.7343 | 0.5897 |  |
-| `mlx_omnivoice_vietnamese_8bit` | ml el reading (ml_el_reading) | success | qwen3_asr_1_7b_8bit | 0.06 |  | 4.2501 | 0.6359 |  |
-| `mlx_omnivoice_vietnamese_8bit` | ml uk reading (ml_uk_reading) | success | mlx_whisper | 0.0 |  | 3.9158 | 0.5351 |  |
-| `mlx_omnivoice_vietnamese_8bit` | ml lt reading (ml_lt_reading) | success | mlx_whisper | 0.0114 |  | 3.4948 | 0.5494 |  |
-| `mlx_omnivoice_vietnamese_8bit` | ml lv reading (ml_lv_reading) | success | mlx_whisper | 0.0 |  | 3.3578 | 0.5451 |  |
-| `mlx_omnivoice_vietnamese_8bit` | ml et reading (ml_et_reading) | success | mlx_whisper | 0.0247 |  | 3.992 | 0.6574 |  |
-| `mlx_omnivoice_vietnamese_8bit` | ml mk reading (ml_mk_reading) | success | qwen3_asr_1_7b_8bit | 0.0482 |  | 3.4502 | 0.5066 |  |
-| `mlx_omnivoice_vietnamese_8bit` | ml fa reading (ml_fa_reading) | success | qwen3_asr_1_7b_8bit | 0.0571 |  | 4.322 | 0.5156 |  |
-| `mlx_omnivoice_vietnamese_8bit` | ml he reading (ml_he_reading) | success | mlx_whisper | 0.0492 |  | 3.8165 | 0.4747 |  |
-| `mlx_omnivoice_vietnamese_8bit` | ml ta reading (ml_ta_reading) | success | mlx_whisper | 0.0244 |  | 4.0719 | 0.6517 |  |
-| `mlx_omnivoice_vietnamese_8bit` | ml te reading (ml_te_reading) | success | mlx_whisper | 0.0882 |  | 4.2029 | 0.7036 |  |
-| `mlx_omnivoice_vietnamese_8bit` | 中文日期、时间与单位朗读 (core_zh_date_units) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.6096 | 0.4626 |  |
-| `mlx_omnivoice_vietnamese_8bit` | 中文多音字朗读 (core_zh_polyphone) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.1089 | 0.4513 |  |
-| `mlx_omnivoice_vietnamese_8bit` | 中文地址与人名朗读 (core_zh_address) | success | qwen3_asr_1_7b_8bit | 0.0303 |  | 3.7842 | 0.4498 |  |
-| `mlx_omnivoice_vietnamese_8bit` | 中文普通长句朗读 (core_zh_plain_long) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.0842 | 0.4618 |  |
-| `mlx_omnivoice_vietnamese_8bit` | 英文日期、时间与单位朗读 (core_en_date_units) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 4.4616 | 0.4409 |  |
-| `mlx_omnivoice_vietnamese_8bit` | 英文缩写词朗读 (core_en_acronyms) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.9314 | 0.461 |  |
-| `mlx_omnivoice_vietnamese_8bit` | 英文同形异音词朗读 (core_en_homographs) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 4.5009 | 0.5195 |  |
-| `mlx_omnivoice_vietnamese_8bit` | 英文普通长句朗读 (core_en_plain_long) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 4.3914 | 0.4316 |  |
+| `mlx_omnivoice_8bit_trim60` | 粤语科普播客方言能力 (core_yue_dialect) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.3625 | 0.3526 |  |
+| `mlx_omnivoice_8bit_trim60` | 四川话日常沟通方言能力 (core_sichuan_dialect) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.3445 | 0.309 |  |
+| `mlx_omnivoice_8bit_trim60` | 中文三秒目标时长控制 (control_duration_3s) | success | qwen3_asr_1_7b_8bit | 0.0 | 0.9598 | 3.3592 | 0.7208 |  |
+| `mlx_omnivoice_8bit_trim60` | 中文十秒目标时长控制 (control_duration_10s) | success | qwen3_asr_1_7b_8bit | 0.0 | 0.6421 | 2.8835 | 0.3818 |  |
+| `mlx_omnivoice_8bit_trim60` | 中文二十秒目标时长控制 (control_duration_20s) | success | qwen3_asr_1_7b_8bit | 0.1 | 0.0 | 2.6431 | 0.3249 |  |
+| `mlx_omnivoice_8bit_trim60` | 英文笑声副语言控制 (control_token_laugh) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.0038 | 0.2516 |  |
+| `mlx_omnivoice_8bit_trim60` | 韩语客服确认话术朗读 (core_ko_customer) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.987 | 0.5219 |  |
+| `mlx_omnivoice_8bit_trim60` | 中文近讲 ASMR 女声音色设计 (control_voice_design_asmr) | success | qwen3_asr_1_7b_8bit | 0.1667 |  | 2.9154 | 0.4447 |  |
+| `mlx_omnivoice_8bit_trim60` | 英文参考音色克隆 (clone_en_same) | success | qwen3_asr_1_7b_8bit | 0.0 | 0.8932 | 3.8869 | 0.6375 |  |
+| `mlx_omnivoice_8bit_trim60` | 中文参考音色克隆 (clone_zh_same) | success | qwen3_asr_1_7b_8bit | 0.0 | 0.9308 | 2.8039 | 0.5189 |  |
+| `mlx_omnivoice_8bit_trim60` | 三秒英文短参考音色克隆 (clone_3s_en) | success | qwen3_asr_1_7b_8bit | 0.0 | 0.6311 | 4.2066 | 0.3593 |  |
+| `mlx_omnivoice_8bit_trim60` | 英文参考音色说中文克隆 (xling_en_to_zh) | success | qwen3_asr_1_7b_8bit | 0.05 | 0.7159 | 3.2714 | 0.6257 |  |
+| `mlx_omnivoice_8bit_trim60` | 英文参考音色说日语克隆 (xling_en_to_ja) | success | qwen3_asr_1_7b_8bit | 0.6286 | 0.7207 | 3.6525 | 0.5452 |  |
+| `mlx_omnivoice_8bit_trim60` | 中文参考音色说英文克隆 (xling_zh_to_en) | success | qwen3_asr_1_7b_8bit | 0.25 | 0.637 | 3.5188 | 0.5981 |  |
+| `mlx_omnivoice_8bit_trim60` | 越南语参考音色克隆 (clone_vi_same) | success | qwen3_asr_1_7b_8bit | 0.0 | 0.3799 | 1.7221 | 0.3365 |  |
+| `mlx_omnivoice_8bit_trim60` | 中文数字、时间与订单号朗读 (core_zh_numbers) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.004 | 0.3079 |  |
+| `mlx_omnivoice_8bit_trim60` | 英文数字、时间与价格朗读 (core_en_numbers) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 4.4291 | 0.3273 |  |
+| `mlx_omnivoice_8bit_trim60` | 中英混读品牌与订单号朗读 (core_zh_en_codeswitch) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.3631 | 0.3065 |  |
+| `mlx_omnivoice_8bit_trim60` | 日语汇率新闻朗读 (core_ja_reading) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.8332 | 0.358 |  |
+| `mlx_omnivoice_8bit_trim60` | 西语疑问句语调与停顿 (core_es_question) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.2893 | 0.338 |  |
+| `mlx_omnivoice_8bit_trim60` | 法语长句呼吸与音色稳定 (core_fr_long_sentence) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.5034 | 0.3588 |  |
+| `mlx_omnivoice_8bit_trim60` | 德语清晰友好指令朗读 (core_de_instruction) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 4.1149 | 0.3251 |  |
+| `mlx_omnivoice_8bit_trim60` | 越南语无参考文本朗读 (core_vi_reading) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.4051 | 0.347 |  |
+| `mlx_omnivoice_8bit_trim60` | 阿拉伯语城市名与数字朗读 (core_ar_names) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.5131 | 0.3209 |  |
+| `mlx_omnivoice_8bit_trim60` | 英文长文本连续稳定性 (stress_long_en) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 1.532 | 0.2823 |  |
+| `mlx_omnivoice_8bit_trim60` | 中文长文本连续稳定性 (stress_long_zh) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 2.4127 | 0.2886 |  |
+| `mlx_omnivoice_8bit_trim60` | 英文儿童故事女声音色设计 (control_voice_design_child) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 4.4297 | 0.4188 |  |
+| `mlx_omnivoice_8bit_trim60` | 英文表演式参考音色克隆 (scenema_clone_tarkin_en) | success | qwen3_asr_1_7b_8bit | 0.0 | 0.756 | 3.5761 | 1.1514 |  |
+| `mlx_omnivoice_8bit_trim60` | 英文参考音色说西语克隆 (scenema_polyglot_obama_es) | success | qwen3_asr_1_7b_8bit | 0.0606 | 0.8787 | 3.4974 | 1.7374 |  |
+| `mlx_omnivoice_8bit_trim60` | 英文长文本角色连续性 (scenema_longform_en) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.7513 | 0.3467 |  |
+| `mlx_omnivoice_8bit_trim60` | ml it reading (ml_it_reading) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.5448 | 0.3478 |  |
+| `mlx_omnivoice_8bit_trim60` | ml pt reading (ml_pt_reading) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.5364 | 0.3311 |  |
+| `mlx_omnivoice_8bit_trim60` | ml ru reading (ml_ru_reading) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.7746 | 0.3312 |  |
+| `mlx_omnivoice_8bit_trim60` | ml id reading (ml_id_reading) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.6195 | 0.3361 |  |
+| `mlx_omnivoice_8bit_trim60` | ml th reading (ml_th_reading) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 4.2615 | 0.3305 |  |
+| `mlx_omnivoice_8bit_trim60` | ml tr reading (ml_tr_reading) | success | qwen3_asr_1_7b_8bit | 0.023 |  | 3.7041 | 0.3602 |  |
+| `mlx_omnivoice_8bit_trim60` | ml ms reading (ml_ms_reading) | success | qwen3_asr_1_7b_8bit | 0.0102 |  | 3.5851 | 0.3098 |  |
+| `mlx_omnivoice_8bit_trim60` | ml fil reading (ml_fil_reading) | success | qwen3_asr_1_7b_8bit | 0.04 |  | 3.4527 | 1.3797 |  |
+| `mlx_omnivoice_8bit_trim60` | ml sw reading (ml_sw_reading) | success | mlx_whisper | 0.0652 |  | 3.3901 | 1.218 |  |
+| `mlx_omnivoice_8bit_trim60` | 印地语金额、日期和姓名朗读 (core_hi_amount) | success | qwen3_asr_1_7b_8bit | 0.0417 |  | 3.9981 | 0.7487 |  |
+| `mlx_omnivoice_8bit_trim60` | ml nl reading (ml_nl_reading) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.7249 | 0.5727 |  |
+| `mlx_omnivoice_8bit_trim60` | ml pl reading (ml_pl_reading) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.7582 | 0.3816 |  |
+| `mlx_omnivoice_8bit_trim60` | ml sv reading (ml_sv_reading) | success | qwen3_asr_1_7b_8bit | 0.025 |  | 3.4562 | 0.4001 |  |
+| `mlx_omnivoice_8bit_trim60` | ml da reading (ml_da_reading) | success | qwen3_asr_1_7b_8bit | 0.0133 |  | 3.4625 | 0.4851 |  |
+| `mlx_omnivoice_8bit_trim60` | ml fi reading (ml_fi_reading) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.5589 | 0.3749 |  |
+| `mlx_omnivoice_8bit_trim60` | ml no reading (ml_no_reading) | success | mlx_whisper | 0.0 |  | 3.629 | 0.4 |  |
+| `mlx_omnivoice_8bit_trim60` | ml cs reading (ml_cs_reading) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.6398 | 0.3796 |  |
+| `mlx_omnivoice_8bit_trim60` | ml sk reading (ml_sk_reading) | success | mlx_whisper | 0.0 |  | 3.5207 | 0.4401 |  |
+| `mlx_omnivoice_8bit_trim60` | ml sl reading (ml_sl_reading) | success | mlx_whisper | 0.0 |  | 4.0131 | 0.3743 |  |
+| `mlx_omnivoice_8bit_trim60` | ml hr reading (ml_hr_reading) | success | mlx_whisper | 0.0 |  | 3.6107 | 0.376 |  |
+| `mlx_omnivoice_8bit_trim60` | ml hu reading (ml_hu_reading) | success | qwen3_asr_1_7b_8bit | 0.0886 |  | 3.8627 | 0.361 |  |
+| `mlx_omnivoice_8bit_trim60` | ml ro reading (ml_ro_reading) | success | qwen3_asr_1_7b_8bit | 0.0556 |  | 3.9118 | 0.3287 |  |
+| `mlx_omnivoice_8bit_trim60` | ml bg reading (ml_bg_reading) | success | mlx_whisper | 0.0 |  | 3.4143 | 0.4239 |  |
+| `mlx_omnivoice_8bit_trim60` | ml el reading (ml_el_reading) | success | qwen3_asr_1_7b_8bit | 0.11 |  | 3.8079 | 0.4482 |  |
+| `mlx_omnivoice_8bit_trim60` | ml uk reading (ml_uk_reading) | success | mlx_whisper | 0.0 |  | 3.2555 | 0.3352 |  |
+| `mlx_omnivoice_8bit_trim60` | ml lt reading (ml_lt_reading) | success | mlx_whisper | 0.0341 |  | 3.7039 | 0.3476 |  |
+| `mlx_omnivoice_8bit_trim60` | ml lv reading (ml_lv_reading) | success | mlx_whisper | 0.0 |  | 4.26 | 0.3635 |  |
+| `mlx_omnivoice_8bit_trim60` | ml et reading (ml_et_reading) | success | mlx_whisper | 0.0123 |  | 3.8345 | 0.344 |  |
+| `mlx_omnivoice_8bit_trim60` | ml mk reading (ml_mk_reading) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.1456 | 0.3416 |  |
+| `mlx_omnivoice_8bit_trim60` | ml fa reading (ml_fa_reading) | success | qwen3_asr_1_7b_8bit | 0.1286 |  | 3.6644 | 0.3569 |  |
+| `mlx_omnivoice_8bit_trim60` | ml he reading (ml_he_reading) | success | mlx_whisper | 0.0492 |  | 3.349 | 0.3178 |  |
+| `mlx_omnivoice_8bit_trim60` | ml ta reading (ml_ta_reading) | success | mlx_whisper | 0.0244 |  | 3.8321 | 0.3864 |  |
+| `mlx_omnivoice_8bit_trim60` | ml te reading (ml_te_reading) | success | mlx_whisper | 0.0882 |  | 3.0698 | 0.4414 |  |
+| `mlx_omnivoice_8bit_trim60` | 中文日期、时间与单位朗读 (core_zh_date_units) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 2.3891 | 0.2934 |  |
+| `mlx_omnivoice_8bit_trim60` | 中文多音字朗读 (core_zh_polyphone) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 2.269 | 0.2882 |  |
+| `mlx_omnivoice_8bit_trim60` | 中文地址与人名朗读 (core_zh_address) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.5643 | 0.3118 |  |
+| `mlx_omnivoice_8bit_trim60` | 中文普通长句朗读 (core_zh_plain_long) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.3142 | 0.2905 |  |
+| `mlx_omnivoice_8bit_trim60` | 英文日期、时间与单位朗读 (core_en_date_units) | success | qwen3_asr_1_7b_8bit | 0.0952 |  | 4.3364 | 0.3202 |  |
+| `mlx_omnivoice_8bit_trim60` | 英文缩写词朗读 (core_en_acronyms) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.796 | 0.3306 |  |
+| `mlx_omnivoice_8bit_trim60` | 英文同形异音词朗读 (core_en_homographs) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 4.3957 | 0.3291 |  |
+| `mlx_omnivoice_8bit_trim60` | 英文普通长句朗读 (core_en_plain_long) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 4.0305 | 0.2841 |  |
+| `mlx_omnivoice_vietnamese_8bit` | 粤语科普播客方言能力 (core_yue_dialect) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.0783 | 0.3115 |  |
+| `mlx_omnivoice_vietnamese_8bit` | 四川话日常沟通方言能力 (core_sichuan_dialect) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.2202 | 0.2929 |  |
+| `mlx_omnivoice_vietnamese_8bit` | 中文三秒目标时长控制 (control_duration_3s) | success | qwen3_asr_1_7b_8bit | 0.0 | 0.8965 | 3.1458 | 0.7299 |  |
+| `mlx_omnivoice_vietnamese_8bit` | 中文十秒目标时长控制 (control_duration_10s) | success | qwen3_asr_1_7b_8bit | 0.2 | 0.1753 | 3.4699 | 0.3782 |  |
+| `mlx_omnivoice_vietnamese_8bit` | 中文二十秒目标时长控制 (control_duration_20s) | success | qwen3_asr_1_7b_8bit | 0.5 | 0.0 | 2.1946 | 0.3237 |  |
+| `mlx_omnivoice_vietnamese_8bit` | 英文笑声副语言控制 (control_token_laugh) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 4.361 | 0.6103 |  |
+| `mlx_omnivoice_vietnamese_8bit` | 韩语客服确认话术朗读 (core_ko_customer) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.4297 | 0.4419 |  |
+| `mlx_omnivoice_vietnamese_8bit` | 中文近讲 ASMR 女声音色设计 (control_voice_design_asmr) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.8731 | 0.4161 |  |
+| `mlx_omnivoice_vietnamese_8bit` | 英文参考音色克隆 (clone_en_same) | success | qwen3_asr_1_7b_8bit | 0.0 | 0.8777 | 4.1261 | 0.6152 |  |
+| `mlx_omnivoice_vietnamese_8bit` | 中文参考音色克隆 (clone_zh_same) | success | qwen3_asr_1_7b_8bit | 0.0 | 0.87 | 3.4387 | 0.5061 |  |
+| `mlx_omnivoice_vietnamese_8bit` | 三秒英文短参考音色克隆 (clone_3s_en) | success | qwen3_asr_1_7b_8bit | 0.0 | 0.5992 | 4.2757 | 0.3593 |  |
+| `mlx_omnivoice_vietnamese_8bit` | 英文参考音色说中文克隆 (xling_en_to_zh) | success | qwen3_asr_1_7b_8bit | 0.0 | 0.5401 | 3.7371 | 0.6142 |  |
+| `mlx_omnivoice_vietnamese_8bit` | 英文参考音色说日语克隆 (xling_en_to_ja) | success | qwen3_asr_1_7b_8bit | 0.2 | 0.5669 | 3.5197 | 0.5269 |  |
+| `mlx_omnivoice_vietnamese_8bit` | 中文参考音色说英文克隆 (xling_zh_to_en) | success | qwen3_asr_1_7b_8bit | 0.0 | 0.7722 | 3.4223 | 0.5988 |  |
+| `mlx_omnivoice_vietnamese_8bit` | 越南语参考音色克隆 (clone_vi_same) | success | qwen3_asr_1_7b_8bit | 0.0 | 0.4591 | 2.3228 | 0.3298 |  |
+| `mlx_omnivoice_vietnamese_8bit` | 中文数字、时间与订单号朗读 (core_zh_numbers) | success | qwen3_asr_1_7b_8bit | 0.0286 |  | 3.1801 | 0.3177 |  |
+| `mlx_omnivoice_vietnamese_8bit` | 英文数字、时间与价格朗读 (core_en_numbers) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.719 | 0.3237 |  |
+| `mlx_omnivoice_vietnamese_8bit` | 中英混读品牌与订单号朗读 (core_zh_en_codeswitch) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.7053 | 0.3687 |  |
+| `mlx_omnivoice_vietnamese_8bit` | 日语汇率新闻朗读 (core_ja_reading) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.6769 | 0.3244 |  |
+| `mlx_omnivoice_vietnamese_8bit` | 西语疑问句语调与停顿 (core_es_question) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 4.0452 | 0.3403 |  |
+| `mlx_omnivoice_vietnamese_8bit` | 法语长句呼吸与音色稳定 (core_fr_long_sentence) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.7046 | 0.336 |  |
+| `mlx_omnivoice_vietnamese_8bit` | 德语清晰友好指令朗读 (core_de_instruction) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 4.3949 | 0.3251 |  |
+| `mlx_omnivoice_vietnamese_8bit` | 越南语无参考文本朗读 (core_vi_reading) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.7928 | 0.375 |  |
+| `mlx_omnivoice_vietnamese_8bit` | 阿拉伯语城市名与数字朗读 (core_ar_names) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.7667 | 0.3386 |  |
+| `mlx_omnivoice_vietnamese_8bit` | 英文长文本连续稳定性 (stress_long_en) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 4.2094 | 0.2884 |  |
+| `mlx_omnivoice_vietnamese_8bit` | 中文长文本连续稳定性 (stress_long_zh) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 2.7933 | 0.2699 |  |
+| `mlx_omnivoice_vietnamese_8bit` | 英文儿童故事女声音色设计 (control_voice_design_child) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 4.1143 | 0.4031 |  |
+| `mlx_omnivoice_vietnamese_8bit` | 英文表演式参考音色克隆 (scenema_clone_tarkin_en) | success | qwen3_asr_1_7b_8bit | 0.0 | 0.8143 | 3.8807 | 2.2527 |  |
+| `mlx_omnivoice_vietnamese_8bit` | 英文参考音色说西语克隆 (scenema_polyglot_obama_es) | success | qwen3_asr_1_7b_8bit | 0.0 | 0.797 | 3.7196 | 1.6192 |  |
+| `mlx_omnivoice_vietnamese_8bit` | 英文长文本角色连续性 (scenema_longform_en) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 4.3827 | 0.3385 |  |
+| `mlx_omnivoice_vietnamese_8bit` | ml it reading (ml_it_reading) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.677 | 0.337 |  |
+| `mlx_omnivoice_vietnamese_8bit` | ml pt reading (ml_pt_reading) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.8348 | 0.3291 |  |
+| `mlx_omnivoice_vietnamese_8bit` | ml ru reading (ml_ru_reading) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.5062 | 0.3468 |  |
+| `mlx_omnivoice_vietnamese_8bit` | ml id reading (ml_id_reading) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 2.5984 | 0.3199 |  |
+| `mlx_omnivoice_vietnamese_8bit` | ml th reading (ml_th_reading) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 4.2569 | 0.3018 |  |
+| `mlx_omnivoice_vietnamese_8bit` | ml tr reading (ml_tr_reading) | success | qwen3_asr_1_7b_8bit | 0.023 |  | 3.9501 | 0.3452 |  |
+| `mlx_omnivoice_vietnamese_8bit` | ml ms reading (ml_ms_reading) | success | qwen3_asr_1_7b_8bit | 0.0306 |  | 4.0731 | 0.2953 |  |
+| `mlx_omnivoice_vietnamese_8bit` | ml fil reading (ml_fil_reading) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.6806 | 1.4731 |  |
+| `mlx_omnivoice_vietnamese_8bit` | ml sw reading (ml_sw_reading) | success | mlx_whisper | 0.0326 |  | 3.7651 | 0.6514 |  |
+| `mlx_omnivoice_vietnamese_8bit` | 印地语金额、日期和姓名朗读 (core_hi_amount) | success | qwen3_asr_1_7b_8bit | 0.0417 |  | 3.7538 | 0.7238 |  |
+| `mlx_omnivoice_vietnamese_8bit` | ml nl reading (ml_nl_reading) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.6502 | 0.5352 |  |
+| `mlx_omnivoice_vietnamese_8bit` | ml pl reading (ml_pl_reading) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.8025 | 0.3871 |  |
+| `mlx_omnivoice_vietnamese_8bit` | ml sv reading (ml_sv_reading) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 4.2945 | 0.4107 |  |
+| `mlx_omnivoice_vietnamese_8bit` | ml da reading (ml_da_reading) | success | qwen3_asr_1_7b_8bit | 0.0133 |  | 4.019 | 0.4027 |  |
+| `mlx_omnivoice_vietnamese_8bit` | ml fi reading (ml_fi_reading) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 4.1819 | 0.4051 |  |
+| `mlx_omnivoice_vietnamese_8bit` | ml no reading (ml_no_reading) | success | mlx_whisper | 0.0 |  | 4.1668 | 0.3725 |  |
+| `mlx_omnivoice_vietnamese_8bit` | ml cs reading (ml_cs_reading) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.8982 | 0.3753 |  |
+| `mlx_omnivoice_vietnamese_8bit` | ml sk reading (ml_sk_reading) | success | mlx_whisper | 0.0141 |  | 4.146 | 0.3697 |  |
+| `mlx_omnivoice_vietnamese_8bit` | ml sl reading (ml_sl_reading) | success | mlx_whisper | 0.0 |  | 4.2149 | 0.3589 |  |
+| `mlx_omnivoice_vietnamese_8bit` | ml hr reading (ml_hr_reading) | success | mlx_whisper | 0.0 |  | 3.9644 | 0.3819 |  |
+| `mlx_omnivoice_vietnamese_8bit` | ml hu reading (ml_hu_reading) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 4.1492 | 0.334 |  |
+| `mlx_omnivoice_vietnamese_8bit` | ml ro reading (ml_ro_reading) | success | qwen3_asr_1_7b_8bit | 0.0222 |  | 4.0802 | 0.3278 |  |
+| `mlx_omnivoice_vietnamese_8bit` | ml bg reading (ml_bg_reading) | success | mlx_whisper | 0.0 |  | 3.7343 | 0.3612 |  |
+| `mlx_omnivoice_vietnamese_8bit` | ml el reading (ml_el_reading) | success | qwen3_asr_1_7b_8bit | 0.06 |  | 4.2501 | 0.4078 |  |
+| `mlx_omnivoice_vietnamese_8bit` | ml uk reading (ml_uk_reading) | success | mlx_whisper | 0.0 |  | 3.9158 | 0.3303 |  |
+| `mlx_omnivoice_vietnamese_8bit` | ml lt reading (ml_lt_reading) | success | mlx_whisper | 0.0114 |  | 3.4948 | 0.3325 |  |
+| `mlx_omnivoice_vietnamese_8bit` | ml lv reading (ml_lv_reading) | success | mlx_whisper | 0.0 |  | 3.3578 | 0.3482 |  |
+| `mlx_omnivoice_vietnamese_8bit` | ml et reading (ml_et_reading) | success | mlx_whisper | 0.0247 |  | 3.992 | 0.353 |  |
+| `mlx_omnivoice_vietnamese_8bit` | ml mk reading (ml_mk_reading) | success | qwen3_asr_1_7b_8bit | 0.0482 |  | 3.4502 | 0.3328 |  |
+| `mlx_omnivoice_vietnamese_8bit` | ml fa reading (ml_fa_reading) | success | qwen3_asr_1_7b_8bit | 0.0571 |  | 4.322 | 0.3275 |  |
+| `mlx_omnivoice_vietnamese_8bit` | ml he reading (ml_he_reading) | success | mlx_whisper | 0.0492 |  | 3.8165 | 0.3041 |  |
+| `mlx_omnivoice_vietnamese_8bit` | ml ta reading (ml_ta_reading) | success | mlx_whisper | 0.0244 |  | 4.0719 | 0.4015 |  |
+| `mlx_omnivoice_vietnamese_8bit` | ml te reading (ml_te_reading) | success | mlx_whisper | 0.0882 |  | 4.2029 | 0.4552 |  |
+| `mlx_omnivoice_vietnamese_8bit` | 中文日期、时间与单位朗读 (core_zh_date_units) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.6096 | 0.2938 |  |
+| `mlx_omnivoice_vietnamese_8bit` | 中文多音字朗读 (core_zh_polyphone) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.1089 | 0.2952 |  |
+| `mlx_omnivoice_vietnamese_8bit` | 中文地址与人名朗读 (core_zh_address) | success | qwen3_asr_1_7b_8bit | 0.0303 |  | 3.7842 | 0.3011 |  |
+| `mlx_omnivoice_vietnamese_8bit` | 中文普通长句朗读 (core_zh_plain_long) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.0842 | 0.2936 |  |
+| `mlx_omnivoice_vietnamese_8bit` | 英文日期、时间与单位朗读 (core_en_date_units) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 4.4616 | 0.3075 |  |
+| `mlx_omnivoice_vietnamese_8bit` | 英文缩写词朗读 (core_en_acronyms) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.9314 | 0.3016 |  |
+| `mlx_omnivoice_vietnamese_8bit` | 英文同形异音词朗读 (core_en_homographs) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 4.5009 | 0.3293 |  |
+| `mlx_omnivoice_vietnamese_8bit` | 英文普通长句朗读 (core_en_plain_long) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 4.3914 | 0.3025 |  |
 
 ## 本地 TTS 覆盖状态
 
