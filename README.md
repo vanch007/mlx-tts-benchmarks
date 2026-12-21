@@ -137,3 +137,8 @@ Gemini 音频评委（SMOS/EMOS）一致性校准未通过，只作为参考列�
 - 根目录下以日期结尾的其他文件夹（如 `omnivoice_*_20260516`）是早期单项实验的历史产物，保留以免旧链接失效，不属于当前榜单
 
 页面由评测引擎仓库的 `scripts/publish_protocol_repair.py` 与 `scripts/build_site_home.py` 统一生成，不要手工修改生成的 `index.html`、`compare.html`、`listen.html` 和 `reports/` 下的生成文件。
+
+## Author
+
+- **X (Twitter)**: [@vanchYe](https://x.com/vanchYe) — Mac Local AI / Apple Silicon MLX benchmarks & ports
+- **GitHub**: [vanch007](https://github.com/vanch007)
