@@ -1,488 +1,1396 @@
 # mlx-tts-benchmark - 音频异常分类报告
 
 - Run ID：`v02_plus_vieneu_lux_scenema_20260610_091619`
-- 音频异常样本数：`159`
-- 性能提示样本数：`150`
+- 音频异常样本数：`1169`
+- 性能提示样本数：`0`
 - 说明：`slow_generation` 只表示生成慢，不计入音频听感/内容异常；`high_content_error` 需要结合试听和 ASR 复核。
 
 ## 模型汇总
 
 | 模型 | 严重 | 高 | 中 | 低 | 分类计数 |
 |---|---:|---:|---:|---:|---|
-| `mlx_audio8_realistic_air_bf16` | 0 | 0 | 4 | 1 | 内容错误偏高=3；语速异常=1；生成过慢=1 |
-| `mlx_auk_base_bf16` | 0 | 0 | 4 | 20 | 生成过慢=20；内容错误偏高=4 |
-| `mlx_confucius4_tts_int8` | 0 | 0 | 4 | 6 | 生成过慢=6；内容错误偏高=3；语速异常=1 |
-| `mlx_cosyvoice3_0_5b_fp16` | 0 | 1 | 1 | 3 | 生成过慢=3；内容严重错误=1；内容错误偏高=1 |
-| `mlx_dots_tts_full_int8_g64` | 0 | 0 | 2 | 0 | 内容错误偏高=1；语速异常=1 |
-| `mlx_drama3_4bit` | 0 | 0 | 1 | 32 | 生成过慢=32；内容错误偏高=1 |
-| `mlx_drama3_ja_8bit` | 1 | 10 | 23 | 47 | 生成过慢=47；内容错误偏高=14；语速异常=9；内容严重错误=8；大段静音=2；音频过短=1 |
-| `mlx_fireredaudio_8bit` | 0 | 4 | 8 | 10 | 生成过慢=10；内容严重错误=4；语速异常=4；疑似底噪/杂音=4 |
-| `mlx_fireredtts3_base_bf16` | 0 | 3 | 9 | 1 | 内容错误偏高=7；内容严重错误=3；疑似底噪/杂音=1；语速异常=1；生成过慢=1 |
-| `mlx_higgs_audio_v3_4b` | 0 | 0 | 9 | 0 | 内容错误偏高=7；语速异常=2 |
-| `mlx_indextts2_v25_8bit` | 0 | 1 | 1 | 4 | 生成过慢=4；内容严重错误=1；疑似底噪/杂音=1 |
-| `mlx_indextts2_vietnamese_8bit` | 0 | 0 | 7 | 11 | 生成过慢=11；内容错误偏高=7 |
-| `mlx_kokoro_82m_bf16` | 0 | 0 | 1 | 0 | 内容错误偏高=1 |
-| `mlx_magpie_tts_357m` | 0 | 0 | 3 | 0 | 内容错误偏高=3 |
-| `mlx_ming3_0_5b_8bit` | 0 | 0 | 1 | 0 | 内容错误偏高=1 |
-| `mlx_ming3_tiny_7_9b_8bit` | 0 | 0 | 0 | 1 | 生成过慢=1 |
-| `mlx_moss_tts_local_transformer_v1_5` | 0 | 2 | 8 | 0 | 内容错误偏高=4；语速异常=4；内容严重错误=2 |
-| `mlx_moss_tts_v15_8b_8bit` | 0 | 0 | 8 | 12 | 生成过慢=12；内容错误偏高=5；语速异常=2；疑似底噪/杂音=1 |
-| `mlx_omnivoice_8bit_trim60` | 0 | 0 | 12 | 0 | 内容错误偏高=9；时长控制偏差=1；疑似底噪/杂音=1；语速异常=1 |
-| `mlx_omnivoice_vietnamese_8bit` | 0 | 0 | 5 | 0 | 内容错误偏高=3；时长控制偏差=1；语速异常=1 |
-| `mlx_pocket_tts_v4` | 0 | 1 | 3 | 0 | 内容严重错误=1；内容错误偏高=1；语速异常=1；疑似底噪/杂音=1 |
-| `mlx_qwen3_tts_custom_voice_official_int8` | 0 | 0 | 0 | 1 | 生成过慢=1 |
-| `mlx_qwen3_tts_voice_design_official_int8` | 0 | 0 | 0 | 1 | 生成过慢=1 |
-| `mlx_reverb_tts_bf16` | 0 | 0 | 1 | 0 | 内容错误偏高=1 |
-| `mlx_voxcpm2_bf16_dit` | 0 | 0 | 3 | 0 | 内容错误偏高=2；语速异常=1 |
-| `mlx_voxmel_0_3b_8bit` | 0 | 2 | 2 | 0 | 内容严重错误=2；内容错误偏高=1；语速异常=1 |
-| `mlx_voxmel_0_6b_8bit` | 0 | 2 | 3 | 0 | 内容严重错误=2；内容错误偏高=2；语速异常=1 |
-| `mlx_zonos3_mini_ptq` | 0 | 4 | 5 | 0 | 内容严重错误=3；语速异常=3；内容错误偏高=2；大段静音=1 |
+| `mlx_audio8_realistic_air_bf16` | 44 | 0 | 0 | 0 | 音频文件缺失=44 |
+| `mlx_auk_base_bf16` | 22 | 0 | 0 | 0 | 音频文件缺失=22 |
+| `mlx_breeze_tts2_8bit` | 23 | 0 | 0 | 0 | 音频文件缺失=23 |
+| `mlx_caramel2_1_1b_bf16` | 0 | 0 | 1 | 0 | 内容错误偏高=1 |
+| `mlx_confucius4_tts_int8` | 29 | 0 | 0 | 0 | 音频文件缺失=29 |
+| `mlx_cosyvoice3_0_5b_fp16` | 35 | 0 | 0 | 0 | 音频文件缺失=35 |
+| `mlx_dots_tts_full_int8_g64` | 48 | 0 | 0 | 0 | 音频文件缺失=48 |
+| `mlx_drama3_4bit` | 32 | 0 | 0 | 0 | 音频文件缺失=32 |
+| `mlx_drama3_ja_8bit` | 42 | 0 | 0 | 0 | 音频文件缺失=42 |
+| `mlx_fireredaudio_8bit` | 22 | 0 | 0 | 0 | 音频文件缺失=22 |
+| `mlx_fireredtts3_base_bf16` | 46 | 0 | 0 | 0 | 音频文件缺失=46 |
+| `mlx_higgs_audio_v3_4b` | 75 | 0 | 0 | 0 | 音频文件缺失=75 |
+| `mlx_indextts2_v25_8bit` | 32 | 0 | 0 | 0 | 音频文件缺失=32 |
+| `mlx_indextts2_vietnamese_8bit` | 16 | 0 | 0 | 0 | 音频文件缺失=16 |
+| `mlx_kitten_tts2_mini` | 22 | 0 | 0 | 0 | 音频文件缺失=22 |
+| `mlx_kitten_tts2_nano` | 14 | 0 | 0 | 0 | 音频文件缺失=14 |
+| `mlx_kitten_tts2_pico` | 14 | 0 | 0 | 0 | 音频文件缺失=14 |
+| `mlx_kokoro_82m_bf16` | 20 | 0 | 0 | 0 | 音频文件缺失=20 |
+| `mlx_magpie_tts_357m` | 24 | 0 | 0 | 0 | 音频文件缺失=24 |
+| `mlx_ming3_0_5b_8bit` | 32 | 0 | 0 | 0 | 音频文件缺失=32 |
+| `mlx_ming3_tiny_7_9b_8bit` | 32 | 0 | 0 | 0 | 音频文件缺失=32 |
+| `mlx_moss_tts_local_transformer_v1_5` | 55 | 0 | 0 | 0 | 音频文件缺失=55 |
+| `mlx_moss_tts_v15_8b_8bit` | 52 | 0 | 0 | 0 | 音频文件缺失=52 |
+| `mlx_omnivoice_8bit_trim60` | 71 | 0 | 0 | 0 | 音频文件缺失=71 |
+| `mlx_omnivoice_vietnamese_8bit` | 71 | 0 | 0 | 0 | 音频文件缺失=71 |
+| `mlx_pocket_tts_v4` | 18 | 0 | 0 | 0 | 音频文件缺失=18 |
+| `mlx_qwen3_tts_custom_voice_official_int8` | 7 | 0 | 0 | 0 | 音频文件缺失=7 |
+| `mlx_qwen3_tts_official_int8` | 28 | 0 | 0 | 0 | 音频文件缺失=28 |
+| `mlx_qwen3_tts_voice_design_official_int8` | 9 | 0 | 0 | 0 | 音频文件缺失=9 |
+| `mlx_reverb_tts_bf16` | 18 | 0 | 0 | 0 | 音频文件缺失=18 |
+| `mlx_supertonic3_mlx` | 38 | 0 | 0 | 0 | 音频文件缺失=38 |
+| `mlx_vieneu_v3_turbo` | 13 | 0 | 0 | 0 | 音频文件缺失=13 |
+| `mlx_voxcpm2_bf16_dit` | 64 | 0 | 0 | 0 | 音频文件缺失=64 |
+| `mlx_voxmel_0_3b_8bit` | 20 | 0 | 0 | 0 | 音频文件缺失=20 |
+| `mlx_voxmel_0_6b_8bit` | 20 | 0 | 0 | 0 | 音频文件缺失=20 |
+| `mlx_zonos3_mini_ptq` | 60 | 0 | 0 | 0 | 音频文件缺失=60 |
 
 ## mlx_audio8_realistic_air_bf16
 
 | 严重度 | 分类 | 测试项 | 诊断 | 建议 |
 |---|---|---|---|---|
-| medium | 内容错误偏高 | 越南语参考音色克隆 (`clone_vi_same`) | CER=0.3438，WER=0.4211。 | 复核 ASR 转写与音频；若音频确实错读，调整 prompt、语言参数或模型筛选。 |
-| medium | 内容错误偏高 | 越南语无参考文本朗读 (`core_vi_reading`) | CER=0.28，WER=0.4667。 | 复核 ASR 转写与音频；若音频确实错读，调整 prompt、语言参数或模型筛选。 |
-| medium | 内容错误偏高 | ml th reading (`ml_th_reading`) | CER=0.0，WER=1.0。 | 复核 ASR 转写与音频；若音频确实错读，调整 prompt、语言参数或模型筛选。 |
-| medium | 语速异常 | ml th reading (`ml_th_reading`) | 语速偏慢，约 0.2675 token/s，语速分 0.0。 | 复核音频是否过快/过慢；若确认，调整 speed/length/max-token 参数或把该样本标为模型语速控制缺陷。 |
-| low | 生成过慢 | 真实分钟级英文科技博客(连续长文本) (`real_longform_tech_en`) | RTF=3.0103，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
+| critical | 音频文件缺失 | 三秒英文短参考音色克隆 (`clone_3s_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/audio8air_20261118/mlx_audio8_realistic_air_bf16/clone_3s_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文参考音色克隆 (`clone_en_same`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/audio8air_20261118/mlx_audio8_realistic_air_bf16/clone_en_same.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 越南语参考音色克隆 (`clone_vi_same`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/audio8air_20261118/mlx_audio8_realistic_air_bf16/clone_vi_same.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文参考音色克隆 (`clone_zh_same`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/audio8air_20261118/mlx_audio8_realistic_air_bf16/clone_zh_same.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 阿拉伯语城市名与数字朗读 (`core_ar_names`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/audio8air_20261118/mlx_audio8_realistic_air_bf16/core_ar_names.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 德语清晰友好指令朗读 (`core_de_instruction`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/audio8air_20261118/mlx_audio8_realistic_air_bf16/core_de_instruction.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文缩写词朗读 (`core_en_acronyms`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/audio8air_20261118/mlx_audio8_realistic_air_bf16/core_en_acronyms.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文日期、时间与单位朗读 (`core_en_date_units`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/audio8air_20261118/mlx_audio8_realistic_air_bf16/core_en_date_units.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文同形异音词朗读 (`core_en_homographs`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/audio8air_20261118/mlx_audio8_realistic_air_bf16/core_en_homographs.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文数字、时间与价格朗读 (`core_en_numbers`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/audio8air_20261118/mlx_audio8_realistic_air_bf16/core_en_numbers.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文普通长句朗读 (`core_en_plain_long`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/audio8air_20261118/mlx_audio8_realistic_air_bf16/core_en_plain_long.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 西语疑问句语调与停顿 (`core_es_question`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/audio8air_20261118/mlx_audio8_realistic_air_bf16/core_es_question.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 法语长句呼吸与音色稳定 (`core_fr_long_sentence`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/audio8air_20261118/mlx_audio8_realistic_air_bf16/core_fr_long_sentence.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 印地语金额、日期和姓名朗读 (`core_hi_amount`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/audio8air_20261118/mlx_audio8_realistic_air_bf16/core_hi_amount.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 日语汇率新闻朗读 (`core_ja_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/audio8air_20261118/mlx_audio8_realistic_air_bf16/core_ja_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 韩语客服确认话术朗读 (`core_ko_customer`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/audio8air_20261118/mlx_audio8_realistic_air_bf16/core_ko_customer.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 越南语无参考文本朗读 (`core_vi_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/audio8air_20261118/mlx_audio8_realistic_air_bf16/core_vi_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 粤语科普播客方言能力 (`core_yue_dialect`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/audio8air_20261118/mlx_audio8_realistic_air_bf16/core_yue_dialect.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文地址与人名朗读 (`core_zh_address`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/audio8air_20261118/mlx_audio8_realistic_air_bf16/core_zh_address.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文日期、时间与单位朗读 (`core_zh_date_units`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/audio8air_20261118/mlx_audio8_realistic_air_bf16/core_zh_date_units.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中英混读品牌与订单号朗读 (`core_zh_en_codeswitch`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/audio8air_20261118/mlx_audio8_realistic_air_bf16/core_zh_en_codeswitch.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文数字、时间与订单号朗读 (`core_zh_numbers`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/audio8air_20261118/mlx_audio8_realistic_air_bf16/core_zh_numbers.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文普通长句朗读 (`core_zh_plain_long`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/audio8air_20261118/mlx_audio8_realistic_air_bf16/core_zh_plain_long.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文多音字朗读 (`core_zh_polyphone`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/audio8air_20261118/mlx_audio8_realistic_air_bf16/core_zh_polyphone.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml fi reading (`ml_fi_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/audio8air_20261118/mlx_audio8_realistic_air_bf16/ml_fi_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml id reading (`ml_id_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/audio8air_20261118/mlx_audio8_realistic_air_bf16/ml_id_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml it reading (`ml_it_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/audio8air_20261118/mlx_audio8_realistic_air_bf16/ml_it_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml ms reading (`ml_ms_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/audio8air_20261118/mlx_audio8_realistic_air_bf16/ml_ms_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml nl reading (`ml_nl_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/audio8air_20261118/mlx_audio8_realistic_air_bf16/ml_nl_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml no reading (`ml_no_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/audio8air_20261118/mlx_audio8_realistic_air_bf16/ml_no_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml pl reading (`ml_pl_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/audio8air_20261118/mlx_audio8_realistic_air_bf16/ml_pl_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml pt reading (`ml_pt_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/audio8air_20261118/mlx_audio8_realistic_air_bf16/ml_pt_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml ru reading (`ml_ru_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/audio8air_20261118/mlx_audio8_realistic_air_bf16/ml_ru_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml sv reading (`ml_sv_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/audio8air_20261118/mlx_audio8_realistic_air_bf16/ml_sv_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml th reading (`ml_th_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/audio8air_20261118/mlx_audio8_realistic_air_bf16/ml_th_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml tr reading (`ml_tr_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/audio8air_20261118/mlx_audio8_realistic_air_bf16/ml_tr_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文表演式参考音色克隆 (`scenema_clone_tarkin_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/audio8air_20261118/mlx_audio8_realistic_air_bf16/scenema_clone_tarkin_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文长文本角色连续性 (`scenema_longform_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/audio8air_20261118/mlx_audio8_realistic_air_bf16/scenema_longform_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文参考音色说西语克隆 (`scenema_polyglot_obama_es`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/audio8air_20261118/mlx_audio8_realistic_air_bf16/scenema_polyglot_obama_es.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文长文本连续稳定性 (`stress_long_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/audio8air_20261118/mlx_audio8_realistic_air_bf16/stress_long_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文长文本连续稳定性 (`stress_long_zh`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/audio8air_20261118/mlx_audio8_realistic_air_bf16/stress_long_zh.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文参考音色说日语克隆 (`xling_en_to_ja`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/audio8air_20261118/mlx_audio8_realistic_air_bf16/xling_en_to_ja.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文参考音色说中文克隆 (`xling_en_to_zh`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/audio8air_20261118/mlx_audio8_realistic_air_bf16/xling_en_to_zh.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文参考音色说英文克隆 (`xling_zh_to_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/audio8air_20261118/mlx_audio8_realistic_air_bf16/xling_zh_to_en.wav | 重跑该样本并检查输出路径映射。 |
 
 ## mlx_auk_base_bf16
 
 | 严重度 | 分类 | 测试项 | 诊断 | 建议 |
 |---|---|---|---|---|
-| medium | 内容错误偏高 | 中文日期、时间与单位朗读 (`core_zh_date_units`) | CER=0.2973，WER=0.2973。 | 复核 ASR 转写与音频；若音频确实错读，调整 prompt、语言参数或模型筛选。 |
-| medium | 内容错误偏高 | 中英混读品牌与订单号朗读 (`core_zh_en_codeswitch`) | CER=0.2571，WER=0.3333。 | 复核 ASR 转写与音频；若音频确实错读，调整 prompt、语言参数或模型筛选。 |
-| medium | 内容错误偏高 | 中文数字、时间与订单号朗读 (`core_zh_numbers`) | CER=0.4286，WER=0.4286。 | 复核 ASR 转写与音频；若音频确实错读，调整 prompt、语言参数或模型筛选。 |
-| medium | 内容错误偏高 | 英文参考音色说中文克隆 (`xling_en_to_zh`) | CER=0.25，WER=0.25。 | 复核 ASR 转写与音频；若音频确实错读，调整 prompt、语言参数或模型筛选。 |
-| low | 生成过慢 | 英文参考音色克隆 (`clone_en_same`) | RTF=3.2253，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 中文参考音色克隆 (`clone_zh_same`) | RTF=2.4422，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 英文缩写词朗读 (`core_en_acronyms`) | RTF=3.4397，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 英文日期、时间与单位朗读 (`core_en_date_units`) | RTF=3.6689，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 英文同形异音词朗读 (`core_en_homographs`) | RTF=4.0117，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 英文数字、时间与价格朗读 (`core_en_numbers`) | RTF=3.9617，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 英文普通长句朗读 (`core_en_plain_long`) | RTF=3.3094，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 中文地址与人名朗读 (`core_zh_address`) | RTF=2.9393，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 中文日期、时间与单位朗读 (`core_zh_date_units`) | RTF=5.4623，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 中英混读品牌与订单号朗读 (`core_zh_en_codeswitch`) | RTF=2.887，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 中文数字、时间与订单号朗读 (`core_zh_numbers`) | RTF=4.9206，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 中文普通长句朗读 (`core_zh_plain_long`) | RTF=2.4243，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 中文多音字朗读 (`core_zh_polyphone`) | RTF=4.1982，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 真实分钟级中文长叙事(故事有声书) (`real_longform_story_zh`) | RTF=2.1019，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 真实分钟级英文科技博客(连续长文本) (`real_longform_tech_en`) | RTF=3.0127，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 英文表演式参考音色克隆 (`scenema_clone_tarkin_en`) | RTF=4.957，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 英文长文本连续稳定性 (`stress_long_en`) | RTF=2.8199，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 中文长文本连续稳定性 (`stress_long_zh`) | RTF=2.0576，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 英文参考音色说中文克隆 (`xling_en_to_zh`) | RTF=3.3672，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 中文参考音色说英文克隆 (`xling_zh_to_en`) | RTF=2.8456，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
+| critical | 音频文件缺失 | 三秒英文短参考音色克隆 (`clone_3s_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/auk_20261127/mlx_auk_base_bf16/clone_3s_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文参考音色克隆 (`clone_en_same`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/auk_20261127/mlx_auk_base_bf16/clone_en_same.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文参考音色克隆 (`clone_zh_same`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/auk_20261127/mlx_auk_base_bf16/clone_zh_same.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文近讲 ASMR 女声音色设计 (`control_voice_design_asmr`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/auk_20261127/mlx_auk_base_bf16/control_voice_design_asmr.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文儿童故事女声音色设计 (`control_voice_design_child`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/auk_20261127/mlx_auk_base_bf16/control_voice_design_child.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文缩写词朗读 (`core_en_acronyms`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/auk_20261127/mlx_auk_base_bf16/core_en_acronyms.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文日期、时间与单位朗读 (`core_en_date_units`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/auk_20261127/mlx_auk_base_bf16/core_en_date_units.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文同形异音词朗读 (`core_en_homographs`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/auk_20261127/mlx_auk_base_bf16/core_en_homographs.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文数字、时间与价格朗读 (`core_en_numbers`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/auk_20261127/mlx_auk_base_bf16/core_en_numbers.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文普通长句朗读 (`core_en_plain_long`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/auk_20261127/mlx_auk_base_bf16/core_en_plain_long.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文地址与人名朗读 (`core_zh_address`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/auk_20261127/mlx_auk_base_bf16/core_zh_address.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文日期、时间与单位朗读 (`core_zh_date_units`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/auk_20261127/mlx_auk_base_bf16/core_zh_date_units.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中英混读品牌与订单号朗读 (`core_zh_en_codeswitch`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/auk_20261127/mlx_auk_base_bf16/core_zh_en_codeswitch.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文数字、时间与订单号朗读 (`core_zh_numbers`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/auk_20261127/mlx_auk_base_bf16/core_zh_numbers.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文普通长句朗读 (`core_zh_plain_long`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/auk_20261127/mlx_auk_base_bf16/core_zh_plain_long.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文多音字朗读 (`core_zh_polyphone`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/auk_20261127/mlx_auk_base_bf16/core_zh_polyphone.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文表演式参考音色克隆 (`scenema_clone_tarkin_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/auk_20261127/mlx_auk_base_bf16/scenema_clone_tarkin_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文长文本角色连续性 (`scenema_longform_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/auk_20261127/mlx_auk_base_bf16/scenema_longform_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文长文本连续稳定性 (`stress_long_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/auk_20261127/mlx_auk_base_bf16/stress_long_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文长文本连续稳定性 (`stress_long_zh`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/auk_20261127/mlx_auk_base_bf16/stress_long_zh.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文参考音色说中文克隆 (`xling_en_to_zh`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/auk_20261127/mlx_auk_base_bf16/xling_en_to_zh.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文参考音色说英文克隆 (`xling_zh_to_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/auk_20261127/mlx_auk_base_bf16/xling_zh_to_en.wav | 重跑该样本并检查输出路径映射。 |
+
+## mlx_breeze_tts2_8bit
+
+| 严重度 | 分类 | 测试项 | 诊断 | 建议 |
+|---|---|---|---|---|
+| critical | 音频文件缺失 | 三秒英文短参考音色克隆 (`clone_3s_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_breeze_tts2_8bit/clone_3s_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文参考音色克隆 (`clone_en_same`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_breeze_tts2_8bit/clone_en_same.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文参考音色克隆 (`clone_zh_same`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_breeze_tts2_8bit/clone_zh_same.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文笑声副语言控制 (`control_token_laugh`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_breeze_tts2_8bit/control_token_laugh.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文近讲 ASMR 女声音色设计 (`control_voice_design_asmr`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_breeze_tts2_8bit/control_voice_design_asmr.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文儿童故事女声音色设计 (`control_voice_design_child`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_breeze_tts2_8bit/control_voice_design_child.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文缩写词朗读 (`core_en_acronyms`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/content_ext_20261116/mlx_breeze_tts2_8bit/core_en_acronyms.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文日期、时间与单位朗读 (`core_en_date_units`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/content_ext_20261116/mlx_breeze_tts2_8bit/core_en_date_units.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文同形异音词朗读 (`core_en_homographs`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/content_ext_20261116/mlx_breeze_tts2_8bit/core_en_homographs.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文数字、时间与价格朗读 (`core_en_numbers`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_breeze_tts2_8bit/core_en_numbers.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文普通长句朗读 (`core_en_plain_long`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/content_ext_20261116/mlx_breeze_tts2_8bit/core_en_plain_long.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文地址与人名朗读 (`core_zh_address`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/content_ext_20261116/mlx_breeze_tts2_8bit/core_zh_address.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文日期、时间与单位朗读 (`core_zh_date_units`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/content_ext_20261116/mlx_breeze_tts2_8bit/core_zh_date_units.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中英混读品牌与订单号朗读 (`core_zh_en_codeswitch`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_breeze_tts2_8bit/core_zh_en_codeswitch.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文数字、时间与订单号朗读 (`core_zh_numbers`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_breeze_tts2_8bit/core_zh_numbers.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文普通长句朗读 (`core_zh_plain_long`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/content_ext_20261116/mlx_breeze_tts2_8bit/core_zh_plain_long.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文多音字朗读 (`core_zh_polyphone`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/content_ext_20261116/mlx_breeze_tts2_8bit/core_zh_polyphone.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文表演式参考音色克隆 (`scenema_clone_tarkin_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_breeze_tts2_8bit/scenema_clone_tarkin_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文长文本角色连续性 (`scenema_longform_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_breeze_tts2_8bit/scenema_longform_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文长文本连续稳定性 (`stress_long_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_breeze_tts2_8bit/stress_long_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文长文本连续稳定性 (`stress_long_zh`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_breeze_tts2_8bit/stress_long_zh.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文参考音色说中文克隆 (`xling_en_to_zh`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_breeze_tts2_8bit/xling_en_to_zh.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文参考音色说英文克隆 (`xling_zh_to_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_breeze_tts2_8bit/xling_zh_to_en.wav | 重跑该样本并检查输出路径映射。 |
+
+## mlx_caramel2_1_1b_bf16
+
+| 严重度 | 分类 | 测试项 | 诊断 | 建议 |
+|---|---|---|---|---|
+| medium | 内容错误偏高 | 英文数字、时间与价格朗读 (`core_en_numbers`) | CER=0.1509，WER=0.4。 | 复核 ASR 转写与音频；若音频确实错读，调整 prompt、语言参数或模型筛选。 |
 
 ## mlx_confucius4_tts_int8
 
 | 严重度 | 分类 | 测试项 | 诊断 | 建议 |
 |---|---|---|---|---|
-| medium | 内容错误偏高 | 日语汇率新闻朗读 (`core_ja_reading`) | CER=0.6562，WER=0.6562。 | 复核 ASR 转写与音频；若音频确实错读，调整 prompt、语言参数或模型筛选。 |
-| medium | 内容错误偏高 | ml th reading (`ml_th_reading`) | CER=0.0，WER=1.0。 | 复核 ASR 转写与音频；若音频确实错读，调整 prompt、语言参数或模型筛选。 |
-| medium | 内容错误偏高 | 英文参考音色说日语克隆 (`xling_en_to_ja`) | CER=0.7143，WER=0.7143。 | 复核 ASR 转写与音频；若音频确实错读，调整 prompt、语言参数或模型筛选。 |
-| medium | 语速异常 | ml th reading (`ml_th_reading`) | 语速偏慢，约 0.3378 token/s，语速分 0.0。 | 复核音频是否过快/过慢；若确认，调整 speed/length/max-token 参数或把该样本标为模型语速控制缺陷。 |
-| low | 生成过慢 | 越南语电商直播引流话术 (`ecom_vi_livestream`) | RTF=48.0734，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 越南语电商短视频商品介绍 (`ecom_vi_product_pitch`) | RTF=4.918，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 真实分钟级中文长叙事(故事有声书) (`real_longform_story_zh`) | RTF=7.2176，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 英文表演式参考音色克隆 (`scenema_clone_tarkin_en`) | RTF=2.4902，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 英文长文本连续稳定性 (`stress_long_en`) | RTF=2.418，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 中文长文本连续稳定性 (`stress_long_zh`) | RTF=2.075，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
+| critical | 音频文件缺失 | 三秒英文短参考音色克隆 (`clone_3s_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/newmodels2_20261117/mlx_confucius4_tts_int8/clone_3s_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文参考音色克隆 (`clone_en_same`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/newmodels2_20261117/mlx_confucius4_tts_int8/clone_en_same.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 越南语参考音色克隆 (`clone_vi_same`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/newmodels2_20261117/mlx_confucius4_tts_int8/clone_vi_same.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文参考音色克隆 (`clone_zh_same`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/newmodels2_20261117/mlx_confucius4_tts_int8/clone_zh_same.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文疑惑情绪参考迁移 (`control_emotion_prompt_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/gap_confucius4_20261117/mlx_confucius4_tts_int8/control_emotion_prompt_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文播客节奏参考迁移 (`control_style_transfer`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/gap_confucius4_20261117/mlx_confucius4_tts_int8/control_style_transfer.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文耳语参考风格迁移 (`control_whisper_style`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/gap_confucius4_20261117/mlx_confucius4_tts_int8/control_whisper_style.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文缩写词朗读 (`core_en_acronyms`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/newmodels2_20261117/mlx_confucius4_tts_int8/core_en_acronyms.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文日期、时间与单位朗读 (`core_en_date_units`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/newmodels2_20261117/mlx_confucius4_tts_int8/core_en_date_units.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文同形异音词朗读 (`core_en_homographs`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/newmodels2_20261117/mlx_confucius4_tts_int8/core_en_homographs.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文数字、时间与价格朗读 (`core_en_numbers`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/newmodels2_20261117/mlx_confucius4_tts_int8/core_en_numbers.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文普通长句朗读 (`core_en_plain_long`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/newmodels2_20261117/mlx_confucius4_tts_int8/core_en_plain_long.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 日语汇率新闻朗读 (`core_ja_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ja2_20261117/mlx_confucius4_tts_int8/core_ja_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 韩语客服确认话术朗读 (`core_ko_customer`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/newmodels2_20261117/mlx_confucius4_tts_int8/core_ko_customer.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 越南语无参考文本朗读 (`core_vi_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/newmodels2_20261117/mlx_confucius4_tts_int8/core_vi_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文地址与人名朗读 (`core_zh_address`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/newmodels2_20261117/mlx_confucius4_tts_int8/core_zh_address.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文日期、时间与单位朗读 (`core_zh_date_units`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/newmodels2_20261117/mlx_confucius4_tts_int8/core_zh_date_units.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中英混读品牌与订单号朗读 (`core_zh_en_codeswitch`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/newmodels2_20261117/mlx_confucius4_tts_int8/core_zh_en_codeswitch.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文数字、时间与订单号朗读 (`core_zh_numbers`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/newmodels2_20261117/mlx_confucius4_tts_int8/core_zh_numbers.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文普通长句朗读 (`core_zh_plain_long`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/newmodels2_20261117/mlx_confucius4_tts_int8/core_zh_plain_long.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文多音字朗读 (`core_zh_polyphone`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/newmodels2_20261117/mlx_confucius4_tts_int8/core_zh_polyphone.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml th reading (`ml_th_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/newmodels2_20261117/mlx_confucius4_tts_int8/ml_th_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文表演式参考音色克隆 (`scenema_clone_tarkin_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/newmodels2_20261117/mlx_confucius4_tts_int8/scenema_clone_tarkin_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文长文本角色连续性 (`scenema_longform_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/newmodels2_20261117/mlx_confucius4_tts_int8/scenema_longform_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文长文本连续稳定性 (`stress_long_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/newmodels2_20261117/mlx_confucius4_tts_int8/stress_long_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文长文本连续稳定性 (`stress_long_zh`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/newmodels2_20261117/mlx_confucius4_tts_int8/stress_long_zh.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文参考音色说日语克隆 (`xling_en_to_ja`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ja2_20261117/mlx_confucius4_tts_int8/xling_en_to_ja.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文参考音色说中文克隆 (`xling_en_to_zh`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/newmodels2_20261117/mlx_confucius4_tts_int8/xling_en_to_zh.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文参考音色说英文克隆 (`xling_zh_to_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/newmodels2_20261117/mlx_confucius4_tts_int8/xling_zh_to_en.wav | 重跑该样本并检查输出路径映射。 |
 
 ## mlx_cosyvoice3_0_5b_fp16
 
 | 严重度 | 分类 | 测试项 | 诊断 | 建议 |
 |---|---|---|---|---|
-| high | 内容严重错误 | 英文参考音色说日语克隆 (`xling_en_to_ja`) | CER=0.7714，内容几乎不可对齐。 | 优先人工试听；若确认异常，修正语言/提示词/参考文本或从该模型能力边界移除。 |
-| medium | 内容错误偏高 | 日语汇率新闻朗读 (`core_ja_reading`) | CER=0.4375，WER=0.4375。 | 复核 ASR 转写与音频；若音频确实错读，调整 prompt、语言参数或模型筛选。 |
-| low | 生成过慢 | 中文开心情绪标签控制 (`control_emotion_happy`) | RTF=3.8512，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 日语汇率新闻朗读 (`core_ja_reading`) | RTF=2.3217，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 英文参考音色说中文克隆 (`xling_en_to_zh`) | RTF=2.0399，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
+| critical | 音频文件缺失 | 三秒英文短参考音色克隆 (`clone_3s_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/newmodels2_20261117/mlx_cosyvoice3_0_5b_fp16/clone_3s_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文参考音色克隆 (`clone_en_same`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/newmodels2_20261117/mlx_cosyvoice3_0_5b_fp16/clone_en_same.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文参考音色克隆 (`clone_zh_same`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/newmodels2_20261117/mlx_cosyvoice3_0_5b_fp16/clone_zh_same.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文愤怒情绪标签控制 (`control_emotion_angry`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/gap_cosyvoice3_20261117/mlx_cosyvoice3_0_5b_fp16/control_emotion_angry.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文情绪控制：愤怒 (`control_emotion_en_angry`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/gap_cosyvoice3_20261117/mlx_cosyvoice3_0_5b_fp16/control_emotion_en_angry.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文情绪控制：开心 (`control_emotion_en_happy`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/gap_cosyvoice3_20261117/mlx_cosyvoice3_0_5b_fp16/control_emotion_en_happy.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文情绪控制：悲伤 (`control_emotion_en_sad`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/gap_cosyvoice3_20261117/mlx_cosyvoice3_0_5b_fp16/control_emotion_en_sad.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文开心情绪标签控制 (`control_emotion_happy`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/gap_cosyvoice3_20261117/mlx_cosyvoice3_0_5b_fp16/control_emotion_happy.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文悲伤情绪标签控制 (`control_emotion_sad`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/gap_cosyvoice3_20261117/mlx_cosyvoice3_0_5b_fp16/control_emotion_sad.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 德语清晰友好指令朗读 (`core_de_instruction`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/newmodels2_20261117/mlx_cosyvoice3_0_5b_fp16/core_de_instruction.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文缩写词朗读 (`core_en_acronyms`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/newmodels2_20261117/mlx_cosyvoice3_0_5b_fp16/core_en_acronyms.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文日期、时间与单位朗读 (`core_en_date_units`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/newmodels2_20261117/mlx_cosyvoice3_0_5b_fp16/core_en_date_units.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文同形异音词朗读 (`core_en_homographs`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/newmodels2_20261117/mlx_cosyvoice3_0_5b_fp16/core_en_homographs.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文数字、时间与价格朗读 (`core_en_numbers`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/newmodels2_20261117/mlx_cosyvoice3_0_5b_fp16/core_en_numbers.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文普通长句朗读 (`core_en_plain_long`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/newmodels2_20261117/mlx_cosyvoice3_0_5b_fp16/core_en_plain_long.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 西语疑问句语调与停顿 (`core_es_question`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/newmodels2_20261117/mlx_cosyvoice3_0_5b_fp16/core_es_question.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 法语长句呼吸与音色稳定 (`core_fr_long_sentence`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/newmodels2_20261117/mlx_cosyvoice3_0_5b_fp16/core_fr_long_sentence.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 日语汇率新闻朗读 (`core_ja_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ja2_20261117/mlx_cosyvoice3_0_5b_fp16/core_ja_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 韩语客服确认话术朗读 (`core_ko_customer`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/newmodels2_20261117/mlx_cosyvoice3_0_5b_fp16/core_ko_customer.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文地址与人名朗读 (`core_zh_address`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/newmodels2_20261117/mlx_cosyvoice3_0_5b_fp16/core_zh_address.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文日期、时间与单位朗读 (`core_zh_date_units`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/newmodels2_20261117/mlx_cosyvoice3_0_5b_fp16/core_zh_date_units.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中英混读品牌与订单号朗读 (`core_zh_en_codeswitch`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/newmodels2_20261117/mlx_cosyvoice3_0_5b_fp16/core_zh_en_codeswitch.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文数字、时间与订单号朗读 (`core_zh_numbers`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/newmodels2_20261117/mlx_cosyvoice3_0_5b_fp16/core_zh_numbers.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文普通长句朗读 (`core_zh_plain_long`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/newmodels2_20261117/mlx_cosyvoice3_0_5b_fp16/core_zh_plain_long.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文多音字朗读 (`core_zh_polyphone`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/newmodels2_20261117/mlx_cosyvoice3_0_5b_fp16/core_zh_polyphone.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml it reading (`ml_it_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/newmodels2_20261117/mlx_cosyvoice3_0_5b_fp16/ml_it_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml ru reading (`ml_ru_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/newmodels2_20261117/mlx_cosyvoice3_0_5b_fp16/ml_ru_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文表演式参考音色克隆 (`scenema_clone_tarkin_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/newmodels2_20261117/mlx_cosyvoice3_0_5b_fp16/scenema_clone_tarkin_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文长文本角色连续性 (`scenema_longform_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/newmodels2_20261117/mlx_cosyvoice3_0_5b_fp16/scenema_longform_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文参考音色说西语克隆 (`scenema_polyglot_obama_es`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/newmodels2_20261117/mlx_cosyvoice3_0_5b_fp16/scenema_polyglot_obama_es.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文长文本连续稳定性 (`stress_long_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/newmodels2_20261117/mlx_cosyvoice3_0_5b_fp16/stress_long_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文长文本连续稳定性 (`stress_long_zh`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/newmodels2_20261117/mlx_cosyvoice3_0_5b_fp16/stress_long_zh.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文参考音色说日语克隆 (`xling_en_to_ja`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ja2_20261117/mlx_cosyvoice3_0_5b_fp16/xling_en_to_ja.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文参考音色说中文克隆 (`xling_en_to_zh`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/newmodels2_20261117/mlx_cosyvoice3_0_5b_fp16/xling_en_to_zh.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文参考音色说英文克隆 (`xling_zh_to_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/newmodels2_20261117/mlx_cosyvoice3_0_5b_fp16/xling_zh_to_en.wav | 重跑该样本并检查输出路径映射。 |
 
 ## mlx_dots_tts_full_int8_g64
 
 | 严重度 | 分类 | 测试项 | 诊断 | 建议 |
 |---|---|---|---|---|
-| medium | 内容错误偏高 | ml th reading (`ml_th_reading`) | CER=0.0，WER=1.0。 | 复核 ASR 转写与音频；若音频确实错读，调整 prompt、语言参数或模型筛选。 |
-| medium | 语速异常 | ml th reading (`ml_th_reading`) | 语速偏慢，约 0.3205 token/s，语速分 0.0。 | 复核音频是否过快/过慢；若确认，调整 speed/length/max-token 参数或把该样本标为模型语速控制缺陷。 |
+| critical | 音频文件缺失 | 三秒英文短参考音色克隆 (`clone_3s_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_dots_tts_full_int8_g64/clone_3s_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文参考音色克隆 (`clone_en_same`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_dots_tts_full_int8_g64/clone_en_same.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 越南语参考音色克隆 (`clone_vi_same`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_dots_tts_full_int8_g64/clone_vi_same.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文参考音色克隆 (`clone_zh_same`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_dots_tts_full_int8_g64/clone_zh_same.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文疑惑情绪参考迁移 (`control_emotion_prompt_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_dots_tts_full_int8_g64/control_emotion_prompt_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文播客节奏参考迁移 (`control_style_transfer`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_dots_tts_full_int8_g64/control_style_transfer.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文耳语参考风格迁移 (`control_whisper_style`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_dots_tts_full_int8_g64/control_whisper_style.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 阿拉伯语城市名与数字朗读 (`core_ar_names`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_dots_tts_full_int8_g64/core_ar_names.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 德语清晰友好指令朗读 (`core_de_instruction`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_dots_tts_full_int8_g64/core_de_instruction.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文缩写词朗读 (`core_en_acronyms`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/content_ext_20261116/mlx_dots_tts_full_int8_g64/core_en_acronyms.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文日期、时间与单位朗读 (`core_en_date_units`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/content_ext_20261116/mlx_dots_tts_full_int8_g64/core_en_date_units.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文同形异音词朗读 (`core_en_homographs`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/content_ext_20261116/mlx_dots_tts_full_int8_g64/core_en_homographs.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文数字、时间与价格朗读 (`core_en_numbers`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_dots_tts_full_int8_g64/core_en_numbers.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文普通长句朗读 (`core_en_plain_long`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/content_ext_20261116/mlx_dots_tts_full_int8_g64/core_en_plain_long.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 西语疑问句语调与停顿 (`core_es_question`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_dots_tts_full_int8_g64/core_es_question.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 法语长句呼吸与音色稳定 (`core_fr_long_sentence`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_dots_tts_full_int8_g64/core_fr_long_sentence.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 印地语金额、日期和姓名朗读 (`core_hi_amount`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_dots_tts_full_int8_g64/core_hi_amount.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 日语汇率新闻朗读 (`core_ja_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_dots_tts_full_int8_g64/core_ja_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 韩语客服确认话术朗读 (`core_ko_customer`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_dots_tts_full_int8_g64/core_ko_customer.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 越南语无参考文本朗读 (`core_vi_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_dots_tts_full_int8_g64/core_vi_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 粤语科普播客方言能力 (`core_yue_dialect`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_dots_tts_full_int8_g64/core_yue_dialect.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文地址与人名朗读 (`core_zh_address`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/content_ext_20261116/mlx_dots_tts_full_int8_g64/core_zh_address.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文日期、时间与单位朗读 (`core_zh_date_units`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/content_ext_20261116/mlx_dots_tts_full_int8_g64/core_zh_date_units.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中英混读品牌与订单号朗读 (`core_zh_en_codeswitch`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_dots_tts_full_int8_g64/core_zh_en_codeswitch.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文数字、时间与订单号朗读 (`core_zh_numbers`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_dots_tts_full_int8_g64/core_zh_numbers.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文普通长句朗读 (`core_zh_plain_long`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/content_ext_20261116/mlx_dots_tts_full_int8_g64/core_zh_plain_long.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文多音字朗读 (`core_zh_polyphone`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/content_ext_20261116/mlx_dots_tts_full_int8_g64/core_zh_polyphone.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml cs reading (`ml_cs_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext2_20261116/mlx_dots_tts_full_int8_g64/ml_cs_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml el reading (`ml_el_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext2_20261116/mlx_dots_tts_full_int8_g64/ml_el_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml fi reading (`ml_fi_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext2_20261116/mlx_dots_tts_full_int8_g64/ml_fi_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml id reading (`ml_id_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext2_20261116/mlx_dots_tts_full_int8_g64/ml_id_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml it reading (`ml_it_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext2_20261116/mlx_dots_tts_full_int8_g64/ml_it_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml nl reading (`ml_nl_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext2_20261116/mlx_dots_tts_full_int8_g64/ml_nl_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml pl reading (`ml_pl_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext2_20261116/mlx_dots_tts_full_int8_g64/ml_pl_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml pt reading (`ml_pt_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext2_20261116/mlx_dots_tts_full_int8_g64/ml_pt_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml ro reading (`ml_ro_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext2_20261116/mlx_dots_tts_full_int8_g64/ml_ro_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml ru reading (`ml_ru_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext2_20261116/mlx_dots_tts_full_int8_g64/ml_ru_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml th reading (`ml_th_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext2_20261116/mlx_dots_tts_full_int8_g64/ml_th_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml tr reading (`ml_tr_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext2_20261116/mlx_dots_tts_full_int8_g64/ml_tr_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml uk reading (`ml_uk_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext2_20261116/mlx_dots_tts_full_int8_g64/ml_uk_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文表演式参考音色克隆 (`scenema_clone_tarkin_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_dots_tts_full_int8_g64/scenema_clone_tarkin_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文长文本角色连续性 (`scenema_longform_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_dots_tts_full_int8_g64/scenema_longform_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文参考音色说西语克隆 (`scenema_polyglot_obama_es`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_dots_tts_full_int8_g64/scenema_polyglot_obama_es.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文长文本连续稳定性 (`stress_long_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_dots_tts_full_int8_g64/stress_long_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文长文本连续稳定性 (`stress_long_zh`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_dots_tts_full_int8_g64/stress_long_zh.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文参考音色说日语克隆 (`xling_en_to_ja`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_dots_tts_full_int8_g64/xling_en_to_ja.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文参考音色说中文克隆 (`xling_en_to_zh`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_dots_tts_full_int8_g64/xling_en_to_zh.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文参考音色说英文克隆 (`xling_zh_to_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_dots_tts_full_int8_g64/xling_zh_to_en.wav | 重跑该样本并检查输出路径映射。 |
 
 ## mlx_drama3_4bit
 
 | 严重度 | 分类 | 测试项 | 诊断 | 建议 |
 |---|---|---|---|---|
-| medium | 内容错误偏高 | 西语疑问句语调与停顿 (`core_es_question`) | CER=0.2222，WER=0.4286。 | 复核 ASR 转写与音频；若音频确实错读，调整 prompt、语言参数或模型筛选。 |
-| low | 生成过慢 | 三秒英文短参考音色克隆 (`clone_3s_en`) | RTF=4.1201，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 英文参考音色克隆 (`clone_en_same`) | RTF=4.1306，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 中文参考音色克隆 (`clone_zh_same`) | RTF=4.8293，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 中文愤怒情绪标签控制 (`control_emotion_angry`) | RTF=4.921，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 英文情绪控制：愤怒 (`control_emotion_en_angry`) | RTF=4.2092，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 英文笑声副语言控制 (`control_token_laugh`) | RTF=5.8885，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 中文耳语参考风格迁移 (`control_whisper_style`) | RTF=5.4065，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 德语清晰友好指令朗读 (`core_de_instruction`) | RTF=4.5123，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 英文缩写词朗读 (`core_en_acronyms`) | RTF=3.8257，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 英文日期、时间与单位朗读 (`core_en_date_units`) | RTF=3.6759，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 英文同形异音词朗读 (`core_en_homographs`) | RTF=4.3245，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 英文数字、时间与价格朗读 (`core_en_numbers`) | RTF=3.8955，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 英文普通长句朗读 (`core_en_plain_long`) | RTF=3.9256，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 西语疑问句语调与停顿 (`core_es_question`) | RTF=4.8955，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 法语长句呼吸与音色稳定 (`core_fr_long_sentence`) | RTF=4.4654，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 日语汇率新闻朗读 (`core_ja_reading`) | RTF=5.6478，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 韩语客服确认话术朗读 (`core_ko_customer`) | RTF=5.0329，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 粤语科普播客方言能力 (`core_yue_dialect`) | RTF=8.079，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 中文地址与人名朗读 (`core_zh_address`) | RTF=3.6004，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 中文日期、时间与单位朗读 (`core_zh_date_units`) | RTF=4.3996，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 中英混读品牌与订单号朗读 (`core_zh_en_codeswitch`) | RTF=4.5416，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 中文数字、时间与订单号朗读 (`core_zh_numbers`) | RTF=3.1846，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 中文普通长句朗读 (`core_zh_plain_long`) | RTF=3.7112，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 中文多音字朗读 (`core_zh_polyphone`) | RTF=3.9553，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 英文表演式参考音色克隆 (`scenema_clone_tarkin_en`) | RTF=6.9833，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 英文长文本角色连续性 (`scenema_longform_en`) | RTF=4.0135，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 英文参考音色说西语克隆 (`scenema_polyglot_obama_es`) | RTF=6.8621，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 英文长文本连续稳定性 (`stress_long_en`) | RTF=4.665，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 中文长文本连续稳定性 (`stress_long_zh`) | RTF=4.1528，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 英文参考音色说日语克隆 (`xling_en_to_ja`) | RTF=3.4526，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 英文参考音色说中文克隆 (`xling_en_to_zh`) | RTF=4.7382，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 中文参考音色说英文克隆 (`xling_zh_to_en`) | RTF=4.4485，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
+| critical | 音频文件缺失 | 三秒英文短参考音色克隆 (`clone_3s_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_drama3_4bit/clone_3s_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文参考音色克隆 (`clone_en_same`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/protocol_repair_20261016/mlx_drama3_4bit/clone_en_same.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文参考音色克隆 (`clone_zh_same`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/protocol_repair_20261016/mlx_drama3_4bit/clone_zh_same.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文愤怒情绪标签控制 (`control_emotion_angry`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/gap_drama3_20261117/mlx_drama3_4bit/control_emotion_angry.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文情绪控制：愤怒 (`control_emotion_en_angry`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/gap_drama3_20261117/mlx_drama3_4bit/control_emotion_en_angry.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文笑声副语言控制 (`control_token_laugh`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_drama3_4bit/control_token_laugh.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文耳语参考风格迁移 (`control_whisper_style`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/gap_drama3_20261117/mlx_drama3_4bit/control_whisper_style.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 德语清晰友好指令朗读 (`core_de_instruction`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_drama3_4bit/core_de_instruction.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文缩写词朗读 (`core_en_acronyms`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/content_ext_e_drama3_20261116/mlx_drama3_4bit/core_en_acronyms.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文日期、时间与单位朗读 (`core_en_date_units`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/content_ext_e_drama3_20261116/mlx_drama3_4bit/core_en_date_units.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文同形异音词朗读 (`core_en_homographs`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/content_ext_e_drama3_20261116/mlx_drama3_4bit/core_en_homographs.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文数字、时间与价格朗读 (`core_en_numbers`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_drama3_4bit/core_en_numbers.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文普通长句朗读 (`core_en_plain_long`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/content_ext_e_drama3_20261116/mlx_drama3_4bit/core_en_plain_long.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 西语疑问句语调与停顿 (`core_es_question`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_drama3_4bit/core_es_question.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 法语长句呼吸与音色稳定 (`core_fr_long_sentence`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_drama3_4bit/core_fr_long_sentence.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 日语汇率新闻朗读 (`core_ja_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_drama3_4bit/core_ja_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 韩语客服确认话术朗读 (`core_ko_customer`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_drama3_4bit/core_ko_customer.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 粤语科普播客方言能力 (`core_yue_dialect`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_drama3_4bit/core_yue_dialect.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文地址与人名朗读 (`core_zh_address`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/content_ext_e_drama3_20261116/mlx_drama3_4bit/core_zh_address.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文日期、时间与单位朗读 (`core_zh_date_units`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/content_ext_e_drama3_20261116/mlx_drama3_4bit/core_zh_date_units.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中英混读品牌与订单号朗读 (`core_zh_en_codeswitch`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_drama3_4bit/core_zh_en_codeswitch.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文数字、时间与订单号朗读 (`core_zh_numbers`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_drama3_4bit/core_zh_numbers.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文普通长句朗读 (`core_zh_plain_long`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/content_ext_e_drama3_20261116/mlx_drama3_4bit/core_zh_plain_long.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文多音字朗读 (`core_zh_polyphone`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/content_ext_e_drama3_20261116/mlx_drama3_4bit/core_zh_polyphone.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文表演式参考音色克隆 (`scenema_clone_tarkin_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_drama3_4bit/scenema_clone_tarkin_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文长文本角色连续性 (`scenema_longform_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_drama3_4bit/scenema_longform_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文参考音色说西语克隆 (`scenema_polyglot_obama_es`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_drama3_4bit/scenema_polyglot_obama_es.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文长文本连续稳定性 (`stress_long_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_drama3_4bit/stress_long_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文长文本连续稳定性 (`stress_long_zh`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_drama3_4bit/stress_long_zh.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文参考音色说日语克隆 (`xling_en_to_ja`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_drama3_4bit/xling_en_to_ja.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文参考音色说中文克隆 (`xling_en_to_zh`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_drama3_4bit/xling_en_to_zh.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文参考音色说英文克隆 (`xling_zh_to_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_drama3_4bit/xling_zh_to_en.wav | 重跑该样本并检查输出路径映射。 |
 
 ## mlx_drama3_ja_8bit
 
 | 严重度 | 分类 | 测试项 | 诊断 | 建议 |
 |---|---|---|---|---|
-| critical | 音频过短 | 英文表演式参考音色克隆 (`scenema_clone_tarkin_en`) | 时长 0.1858s，疑似空输出或提前终止。 | 重跑并检查模型 stderr；必要时提高 max tokens/输出长度。 |
-| high | 内容严重错误 | 英文参考音色克隆 (`clone_en_same`) | CER=0.9744，内容几乎不可对齐。 | 优先人工试听；若确认异常，修正语言/提示词/参考文本或从该模型能力边界移除。 |
-| high | 内容严重错误 | 中文耳语参考风格迁移 (`control_whisper_style`) | CER=0.8333，内容几乎不可对齐。 | 优先人工试听；若确认异常，修正语言/提示词/参考文本或从该模型能力边界移除。 |
-| high | 内容严重错误 | 西语疑问句语调与停顿 (`core_es_question`) | CER=0.9048，内容几乎不可对齐。 | 优先人工试听；若确认异常，修正语言/提示词/参考文本或从该模型能力边界移除。 |
-| high | 内容严重错误 | 法语长句呼吸与音色稳定 (`core_fr_long_sentence`) | CER=0.8778，内容几乎不可对齐。 | 优先人工试听；若确认异常，修正语言/提示词/参考文本或从该模型能力边界移除。 |
-| high | 内容严重错误 | 中文多音字朗读 (`core_zh_polyphone`) | CER=0.8276，内容几乎不可对齐。 | 优先人工试听；若确认异常，修正语言/提示词/参考文本或从该模型能力边界移除。 |
-| high | 内容严重错误 | 真实分钟级中文长叙事(故事有声书) (`real_longform_story_zh`) | CER=0.9143，内容几乎不可对齐。 | 优先人工试听；若确认异常，修正语言/提示词/参考文本或从该模型能力边界移除。 |
-| high | 内容严重错误 | 英文表演式参考音色克隆 (`scenema_clone_tarkin_en`) | CER=0.9481，内容几乎不可对齐。 | 优先人工试听；若确认异常，修正语言/提示词/参考文本或从该模型能力边界移除。 |
-| high | 内容严重错误 | 英文参考音色说中文克隆 (`xling_en_to_zh`) | CER=0.8，内容几乎不可对齐。 | 优先人工试听；若确认异常，修正语言/提示词/参考文本或从该模型能力边界移除。 |
-| high | 大段静音 | 中文耳语参考风格迁移 (`control_whisper_style`) | 静音占比 0.992，RMS=-62.708 dBFS。 | 检查前后静音裁剪、vocoder 输出和参考音频预处理。 |
-| high | 大段静音 | 真实分钟级中文长叙事(故事有声书) (`real_longform_story_zh`) | 静音占比 0.923，RMS=-28.905 dBFS。 | 检查前后静音裁剪、vocoder 输出和参考音频预处理。 |
-| medium | 内容错误偏高 | 中文参考音色克隆 (`clone_zh_same`) | CER=0.5，WER=0.5。 | 复核 ASR 转写与音频；若音频确实错读，调整 prompt、语言参数或模型筛选。 |
-| medium | 内容错误偏高 | 英文儿童故事女声音色设计 (`control_voice_design_child`) | CER=0.6941，WER=0.6471。 | 复核 ASR 转写与音频；若音频确实错读，调整 prompt、语言参数或模型筛选。 |
-| medium | 内容错误偏高 | 西语体育解说角色音色设计 (`control_voice_design_sports`) | CER=0.2407，WER=0.5833。 | 复核 ASR 转写与音频；若音频确实错读，调整 prompt、语言参数或模型筛选。 |
-| medium | 内容错误偏高 | 德语清晰友好指令朗读 (`core_de_instruction`) | CER=0.3115，WER=0.4167。 | 复核 ASR 转写与音频；若音频确实错读，调整 prompt、语言参数或模型筛选。 |
-| medium | 内容错误偏高 | 英文日期、时间与单位朗读 (`core_en_date_units`) | CER=0.5238，WER=0.5238。 | 复核 ASR 转写与音频；若音频确实错读，调整 prompt、语言参数或模型筛选。 |
-| medium | 内容错误偏高 | 韩语客服确认话术朗读 (`core_ko_customer`) | CER=0.1852，WER=0.5。 | 复核 ASR 转写与音频；若音频确实错读，调整 prompt、语言参数或模型筛选。 |
-| medium | 内容错误偏高 | 中文日期、时间与单位朗读 (`core_zh_date_units`) | CER=0.6757，WER=0.6757。 | 复核 ASR 转写与音频；若音频确实错读，调整 prompt、语言参数或模型筛选。 |
-| medium | 内容错误偏高 | ml it reading (`ml_it_reading`) | CER=0.3061，WER=0.8421。 | 复核 ASR 转写与音频；若音频确实错读，调整 prompt、语言参数或模型筛选。 |
-| medium | 内容错误偏高 | ml pt reading (`ml_pt_reading`) | CER=0.7222，WER=0.9091。 | 复核 ASR 转写与音频；若音频确实错读，调整 prompt、语言参数或模型筛选。 |
-| medium | 内容错误偏高 | ml ru reading (`ml_ru_reading`) | CER=0.427，WER=1.0。 | 复核 ASR 转写与音频；若音频确实错读，调整 prompt、语言参数或模型筛选。 |
-| medium | 内容错误偏高 | 真实分钟级英文科技博客(连续长文本) (`real_longform_tech_en`) | CER=0.339，WER=0.3659。 | 复核 ASR 转写与音频；若音频确实错读，调整 prompt、语言参数或模型筛选。 |
-| medium | 内容错误偏高 | 英文长文本角色连续性 (`scenema_longform_en`) | CER=0.4，WER=0.4474。 | 复核 ASR 转写与音频；若音频确实错读，调整 prompt、语言参数或模型筛选。 |
-| medium | 内容错误偏高 | 英文长文本连续稳定性 (`stress_long_en`) | CER=0.5409，WER=0.52。 | 复核 ASR 转写与音频；若音频确实错读，调整 prompt、语言参数或模型筛选。 |
-| medium | 内容错误偏高 | 中文长文本连续稳定性 (`stress_long_zh`) | CER=0.5952，WER=0.5952。 | 复核 ASR 转写与音频；若音频确实错读，调整 prompt、语言参数或模型筛选。 |
-| medium | 语速异常 | 英文参考音色克隆 (`clone_en_same`) | 语速偏快，约 25.1211 token/s，语速分 0.0。 | 复核音频是否过快/过慢；若确认，调整 speed/length/max-token 参数或把该样本标为模型语速控制缺陷。 |
-| medium | 语速异常 | 英文儿童故事女声音色设计 (`control_voice_design_child`) | 语速偏快，约 6.7788 token/s，语速分 0.0。 | 复核音频是否过快/过慢；若确认，调整 speed/length/max-token 参数或把该样本标为模型语速控制缺陷。 |
-| medium | 语速异常 | 西语疑问句语调与停顿 (`core_es_question`) | 语速偏快，约 5.4812 token/s，语速分 44.296。 | 复核音频是否过快/过慢；若确认，调整 speed/length/max-token 参数或把该样本标为模型语速控制缺陷。 |
-| medium | 语速异常 | 法语长句呼吸与音色稳定 (`core_fr_long_sentence`) | 语速偏快，约 12.7602 token/s，语速分 0.0。 | 复核音频是否过快/过慢；若确认，调整 speed/length/max-token 参数或把该样本标为模型语速控制缺陷。 |
-| medium | 语速异常 | 韩语客服确认话术朗读 (`core_ko_customer`) | 语速偏慢，约 0.7208 token/s，语速分 12.08。 | 复核音频是否过快/过慢；若确认，调整 speed/length/max-token 参数或把该样本标为模型语速控制缺陷。 |
-| medium | 语速异常 | 粤语科普播客方言能力 (`core_yue_dialect`) | 语速偏快，约 39.476 token/s，语速分 0.0。 | 复核音频是否过快/过慢；若确认，调整 speed/length/max-token 参数或把该样本标为模型语速控制缺陷。 |
-| medium | 语速异常 | 中文多音字朗读 (`core_zh_polyphone`) | 语速偏快，约 16.8771 token/s，语速分 0.0。 | 复核音频是否过快/过慢；若确认，调整 speed/length/max-token 参数或把该样本标为模型语速控制缺陷。 |
-| medium | 语速异常 | ml pt reading (`ml_pt_reading`) | 语速偏快，约 5.5085 token/s，语速分 43.109。 | 复核音频是否过快/过慢；若确认，调整 speed/length/max-token 参数或把该样本标为模型语速控制缺陷。 |
-| medium | 语速异常 | 英文表演式参考音色克隆 (`scenema_clone_tarkin_en`) | 语速偏快，约 69.9677 token/s，语速分 0.0。 | 复核音频是否过快/过慢；若确认，调整 speed/length/max-token 参数或把该样本标为模型语速控制缺陷。 |
-| low | 生成过慢 | 三秒英文短参考音色克隆 (`clone_3s_en`) | RTF=6.329，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 英文参考音色克隆 (`clone_en_same`) | RTF=58.3932，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 中文参考音色克隆 (`clone_zh_same`) | RTF=11.4487，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 中文愤怒情绪标签控制 (`control_emotion_angry`) | RTF=8.3847，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 英文情绪控制：愤怒 (`control_emotion_en_angry`) | RTF=5.3849，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 英文情绪控制：开心 (`control_emotion_en_happy`) | RTF=9.3239，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 英文情绪控制：悲伤 (`control_emotion_en_sad`) | RTF=8.025，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 中文开心情绪标签控制 (`control_emotion_happy`) | RTF=26.6189，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 中文悲伤情绪标签控制 (`control_emotion_sad`) | RTF=6.5188，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 英文笑声副语言控制 (`control_token_laugh`) | RTF=14.1828，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 中文近讲 ASMR 女声音色设计 (`control_voice_design_asmr`) | RTF=3.4373，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 英文儿童故事女声音色设计 (`control_voice_design_child`) | RTF=17.7481，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 西语体育解说角色音色设计 (`control_voice_design_sports`) | RTF=7.0967，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 中文耳语参考风格迁移 (`control_whisper_style`) | RTF=13.0385，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 德语清晰友好指令朗读 (`core_de_instruction`) | RTF=7.2327，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 英文缩写词朗读 (`core_en_acronyms`) | RTF=5.5692，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 英文日期、时间与单位朗读 (`core_en_date_units`) | RTF=11.4901，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 英文同形异音词朗读 (`core_en_homographs`) | RTF=6.5884，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 英文数字、时间与价格朗读 (`core_en_numbers`) | RTF=8.6334，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 英文普通长句朗读 (`core_en_plain_long`) | RTF=6.044，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 西语疑问句语调与停顿 (`core_es_question`) | RTF=23.6786，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 法语长句呼吸与音色稳定 (`core_fr_long_sentence`) | RTF=26.6477，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 日语汇率新闻朗读 (`core_ja_reading`) | RTF=10.1468，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 韩语客服确认话术朗读 (`core_ko_customer`) | RTF=6.0428，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 粤语科普播客方言能力 (`core_yue_dialect`) | RTF=87.4866，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 中文地址与人名朗读 (`core_zh_address`) | RTF=3.4451，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 中文日期、时间与单位朗读 (`core_zh_date_units`) | RTF=4.3816，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 中英混读品牌与订单号朗读 (`core_zh_en_codeswitch`) | RTF=7.7538，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 中文数字、时间与订单号朗读 (`core_zh_numbers`) | RTF=5.1121，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 中文普通长句朗读 (`core_zh_plain_long`) | RTF=6.4256，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 中文多音字朗读 (`core_zh_polyphone`) | RTF=15.499，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 同文异情绪对照-愤怒(爆发严厉) (`emotion_contrast_zh_angry`) | RTF=8.368，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 同文异情绪对照-开心(高唤醒) (`emotion_contrast_zh_happy`) | RTF=19.3331，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 同文异情绪对照-悲伤(低沉低唤醒) (`emotion_contrast_zh_sad`) | RTF=5.8734，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | ml it reading (`ml_it_reading`) | RTF=9.7967，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | ml pt reading (`ml_pt_reading`) | RTF=3.8581，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | ml ru reading (`ml_ru_reading`) | RTF=3.1946，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 真实分钟级中文长叙事(故事有声书) (`real_longform_story_zh`) | RTF=5.6915，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 真实分钟级英文科技博客(连续长文本) (`real_longform_tech_en`) | RTF=6.5253，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 英文表演式参考音色克隆 (`scenema_clone_tarkin_en`) | RTF=152.7548，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 英文长文本角色连续性 (`scenema_longform_en`) | RTF=6.8233，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 英文参考音色说西语克隆 (`scenema_polyglot_obama_es`) | RTF=7.3069，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 英文长文本连续稳定性 (`stress_long_en`) | RTF=6.1556，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 中文长文本连续稳定性 (`stress_long_zh`) | RTF=4.7816，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 英文参考音色说日语克隆 (`xling_en_to_ja`) | RTF=8.5746，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 英文参考音色说中文克隆 (`xling_en_to_zh`) | RTF=12.6818，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 中文参考音色说英文克隆 (`xling_zh_to_en`) | RTF=7.9419，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
+| critical | 音频文件缺失 | 三秒英文短参考音色克隆 (`clone_3s_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/drama3ja_20261126/mlx_drama3_ja_8bit/clone_3s_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文参考音色克隆 (`clone_en_same`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/drama3ja_20261126/mlx_drama3_ja_8bit/clone_en_same.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文参考音色克隆 (`clone_zh_same`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/drama3ja_20261126/mlx_drama3_ja_8bit/clone_zh_same.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文愤怒情绪标签控制 (`control_emotion_angry`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/drama3ja_20261126/mlx_drama3_ja_8bit/control_emotion_angry.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文情绪控制：愤怒 (`control_emotion_en_angry`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/drama3ja_20261126/mlx_drama3_ja_8bit/control_emotion_en_angry.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文情绪控制：开心 (`control_emotion_en_happy`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/drama3ja_20261126/mlx_drama3_ja_8bit/control_emotion_en_happy.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文情绪控制：悲伤 (`control_emotion_en_sad`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/drama3ja_20261126/mlx_drama3_ja_8bit/control_emotion_en_sad.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文开心情绪标签控制 (`control_emotion_happy`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/drama3ja_20261126/mlx_drama3_ja_8bit/control_emotion_happy.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文悲伤情绪标签控制 (`control_emotion_sad`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/drama3ja_20261126/mlx_drama3_ja_8bit/control_emotion_sad.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文笑声副语言控制 (`control_token_laugh`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/drama3ja_20261126/mlx_drama3_ja_8bit/control_token_laugh.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文近讲 ASMR 女声音色设计 (`control_voice_design_asmr`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/drama3ja_20261126/mlx_drama3_ja_8bit/control_voice_design_asmr.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文儿童故事女声音色设计 (`control_voice_design_child`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/drama3ja_20261126/mlx_drama3_ja_8bit/control_voice_design_child.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 西语体育解说角色音色设计 (`control_voice_design_sports`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/drama3ja_20261126/mlx_drama3_ja_8bit/control_voice_design_sports.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文耳语参考风格迁移 (`control_whisper_style`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/drama3ja_20261126/mlx_drama3_ja_8bit/control_whisper_style.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 德语清晰友好指令朗读 (`core_de_instruction`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/drama3ja_20261126/mlx_drama3_ja_8bit/core_de_instruction.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文缩写词朗读 (`core_en_acronyms`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/drama3ja_20261126/mlx_drama3_ja_8bit/core_en_acronyms.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文日期、时间与单位朗读 (`core_en_date_units`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/drama3ja_20261126/mlx_drama3_ja_8bit/core_en_date_units.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文同形异音词朗读 (`core_en_homographs`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/drama3ja_20261126/mlx_drama3_ja_8bit/core_en_homographs.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文数字、时间与价格朗读 (`core_en_numbers`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/drama3ja_20261126/mlx_drama3_ja_8bit/core_en_numbers.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文普通长句朗读 (`core_en_plain_long`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/drama3ja_20261126/mlx_drama3_ja_8bit/core_en_plain_long.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 西语疑问句语调与停顿 (`core_es_question`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/drama3ja_20261126/mlx_drama3_ja_8bit/core_es_question.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 法语长句呼吸与音色稳定 (`core_fr_long_sentence`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/drama3ja_20261126/mlx_drama3_ja_8bit/core_fr_long_sentence.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 日语汇率新闻朗读 (`core_ja_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/drama3ja_20261126/mlx_drama3_ja_8bit/core_ja_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 韩语客服确认话术朗读 (`core_ko_customer`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/drama3ja_20261126/mlx_drama3_ja_8bit/core_ko_customer.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 粤语科普播客方言能力 (`core_yue_dialect`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/drama3ja_20261126/mlx_drama3_ja_8bit/core_yue_dialect.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文地址与人名朗读 (`core_zh_address`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/drama3ja_20261126/mlx_drama3_ja_8bit/core_zh_address.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文日期、时间与单位朗读 (`core_zh_date_units`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/drama3ja_20261126/mlx_drama3_ja_8bit/core_zh_date_units.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中英混读品牌与订单号朗读 (`core_zh_en_codeswitch`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/drama3ja_20261126/mlx_drama3_ja_8bit/core_zh_en_codeswitch.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文数字、时间与订单号朗读 (`core_zh_numbers`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/drama3ja_20261126/mlx_drama3_ja_8bit/core_zh_numbers.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文普通长句朗读 (`core_zh_plain_long`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/drama3ja_20261126/mlx_drama3_ja_8bit/core_zh_plain_long.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文多音字朗读 (`core_zh_polyphone`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/drama3ja_20261126/mlx_drama3_ja_8bit/core_zh_polyphone.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml it reading (`ml_it_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/drama3ja_20261126/mlx_drama3_ja_8bit/ml_it_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml pt reading (`ml_pt_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/drama3ja_20261126/mlx_drama3_ja_8bit/ml_pt_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml ru reading (`ml_ru_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/drama3ja_20261126/mlx_drama3_ja_8bit/ml_ru_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文表演式参考音色克隆 (`scenema_clone_tarkin_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/drama3ja_20261126/mlx_drama3_ja_8bit/scenema_clone_tarkin_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文长文本角色连续性 (`scenema_longform_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/drama3ja_20261126/mlx_drama3_ja_8bit/scenema_longform_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文参考音色说西语克隆 (`scenema_polyglot_obama_es`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/drama3ja_20261126/mlx_drama3_ja_8bit/scenema_polyglot_obama_es.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文长文本连续稳定性 (`stress_long_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/drama3ja_20261126/mlx_drama3_ja_8bit/stress_long_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文长文本连续稳定性 (`stress_long_zh`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/drama3ja_20261126/mlx_drama3_ja_8bit/stress_long_zh.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文参考音色说日语克隆 (`xling_en_to_ja`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/drama3ja_20261126/mlx_drama3_ja_8bit/xling_en_to_ja.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文参考音色说中文克隆 (`xling_en_to_zh`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/drama3ja_20261126/mlx_drama3_ja_8bit/xling_en_to_zh.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文参考音色说英文克隆 (`xling_zh_to_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/drama3ja_20261126/mlx_drama3_ja_8bit/xling_zh_to_en.wav | 重跑该样本并检查输出路径映射。 |
 
 ## mlx_fireredaudio_8bit
 
 | 严重度 | 分类 | 测试项 | 诊断 | 建议 |
 |---|---|---|---|---|
-| high | 内容严重错误 | 中文地址与人名朗读 (`core_zh_address`) | CER=1.0，内容几乎不可对齐。 | 优先人工试听；若确认异常，修正语言/提示词/参考文本或从该模型能力边界移除。 |
-| high | 内容严重错误 | 中文日期、时间与单位朗读 (`core_zh_date_units`) | CER=1.0，内容几乎不可对齐。 | 优先人工试听；若确认异常，修正语言/提示词/参考文本或从该模型能力边界移除。 |
-| high | 内容严重错误 | 中文普通长句朗读 (`core_zh_plain_long`) | CER=1.0，内容几乎不可对齐。 | 优先人工试听；若确认异常，修正语言/提示词/参考文本或从该模型能力边界移除。 |
-| high | 内容严重错误 | 中文多音字朗读 (`core_zh_polyphone`) | CER=1.0，内容几乎不可对齐。 | 优先人工试听；若确认异常，修正语言/提示词/参考文本或从该模型能力边界移除。 |
-| medium | 语速异常 | 中文地址与人名朗读 (`core_zh_address`) | 语速偏慢，约 0.275 token/s，语速分 0.0。 | 复核音频是否过快/过慢；若确认，调整 speed/length/max-token 参数或把该样本标为模型语速控制缺陷。 |
-| medium | 语速异常 | 中文日期、时间与单位朗读 (`core_zh_date_units`) | 语速偏慢，约 0.3083 token/s，语速分 0.0。 | 复核音频是否过快/过慢；若确认，调整 speed/length/max-token 参数或把该样本标为模型语速控制缺陷。 |
-| medium | 语速异常 | 中文普通长句朗读 (`core_zh_plain_long`) | 语速偏慢，约 0.3333 token/s，语速分 0.0。 | 复核音频是否过快/过慢；若确认，调整 speed/length/max-token 参数或把该样本标为模型语速控制缺陷。 |
-| medium | 语速异常 | 中文多音字朗读 (`core_zh_polyphone`) | 语速偏慢，约 0.2417 token/s，语速分 0.0。 | 复核音频是否过快/过慢；若确认，调整 speed/length/max-token 参数或把该样本标为模型语速控制缺陷。 |
-| medium | 疑似底噪/杂音 | 中文地址与人名朗读 (`core_zh_address`) | 噪声底约 -23.538 dBFS，语音/底噪差约 0.909 dB。 | 优先试听确认是否有持续底噪、嗡声或电流声；若确认，检查 vocoder、参考音频清洗和后处理增益。 |
-| medium | 疑似底噪/杂音 | 中文日期、时间与单位朗读 (`core_zh_date_units`) | 噪声底约 -23.508 dBFS，语音/底噪差约 0.914 dB。 | 优先试听确认是否有持续底噪、嗡声或电流声；若确认，检查 vocoder、参考音频清洗和后处理增益。 |
-| medium | 疑似底噪/杂音 | 中文普通长句朗读 (`core_zh_plain_long`) | 噪声底约 -23.475 dBFS，语音/底噪差约 0.884 dB。 | 优先试听确认是否有持续底噪、嗡声或电流声；若确认，检查 vocoder、参考音频清洗和后处理增益。 |
-| medium | 疑似底噪/杂音 | 中文多音字朗读 (`core_zh_polyphone`) | 噪声底约 -23.433 dBFS，语音/底噪差约 0.892 dB。 | 优先试听确认是否有持续底噪、嗡声或电流声；若确认，检查 vocoder、参考音频清洗和后处理增益。 |
-| low | 生成过慢 | 中文近讲 ASMR 女声音色设计 (`control_voice_design_asmr`) | RTF=6.0937，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 英文儿童故事女声音色设计 (`control_voice_design_child`) | RTF=3.1956，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 英文缩写词朗读 (`core_en_acronyms`) | RTF=2.1417，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 英文日期、时间与单位朗读 (`core_en_date_units`) | RTF=2.5041，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 英文表演式参考音色克隆 (`scenema_clone_tarkin_en`) | RTF=22.3818，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 英文长文本角色连续性 (`scenema_longform_en`) | RTF=6.9609，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 英文长文本连续稳定性 (`stress_long_en`) | RTF=2.8177，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 中文长文本连续稳定性 (`stress_long_zh`) | RTF=3.6084，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 英文参考音色说中文克隆 (`xling_en_to_zh`) | RTF=2.0386，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 中文参考音色说英文克隆 (`xling_zh_to_en`) | RTF=2.1801，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
+| critical | 音频文件缺失 | 三秒英文短参考音色克隆 (`clone_3s_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_fireredaudio_8bit/clone_3s_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文参考音色克隆 (`clone_en_same`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_fireredaudio_8bit/clone_en_same.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文参考音色克隆 (`clone_zh_same`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_fireredaudio_8bit/clone_zh_same.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文近讲 ASMR 女声音色设计 (`control_voice_design_asmr`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_fireredaudio_8bit/control_voice_design_asmr.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文儿童故事女声音色设计 (`control_voice_design_child`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_fireredaudio_8bit/control_voice_design_child.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文缩写词朗读 (`core_en_acronyms`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/content_ext_c_20261116/mlx_fireredaudio_8bit/core_en_acronyms.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文日期、时间与单位朗读 (`core_en_date_units`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/content_ext_c_20261116/mlx_fireredaudio_8bit/core_en_date_units.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文同形异音词朗读 (`core_en_homographs`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/content_ext_c_20261116/mlx_fireredaudio_8bit/core_en_homographs.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文数字、时间与价格朗读 (`core_en_numbers`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_fireredaudio_8bit/core_en_numbers.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文普通长句朗读 (`core_en_plain_long`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/content_ext_c_20261116/mlx_fireredaudio_8bit/core_en_plain_long.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文地址与人名朗读 (`core_zh_address`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/content_ext_c_20261116/mlx_fireredaudio_8bit/core_zh_address.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文日期、时间与单位朗读 (`core_zh_date_units`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/content_ext_c_20261116/mlx_fireredaudio_8bit/core_zh_date_units.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中英混读品牌与订单号朗读 (`core_zh_en_codeswitch`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_fireredaudio_8bit/core_zh_en_codeswitch.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文数字、时间与订单号朗读 (`core_zh_numbers`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_fireredaudio_8bit/core_zh_numbers.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文普通长句朗读 (`core_zh_plain_long`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/content_ext_c_20261116/mlx_fireredaudio_8bit/core_zh_plain_long.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文多音字朗读 (`core_zh_polyphone`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/content_ext_c_20261116/mlx_fireredaudio_8bit/core_zh_polyphone.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文表演式参考音色克隆 (`scenema_clone_tarkin_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_fireredaudio_8bit/scenema_clone_tarkin_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文长文本角色连续性 (`scenema_longform_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_fireredaudio_8bit/scenema_longform_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文长文本连续稳定性 (`stress_long_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_fireredaudio_8bit/stress_long_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文长文本连续稳定性 (`stress_long_zh`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_fireredaudio_8bit/stress_long_zh.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文参考音色说中文克隆 (`xling_en_to_zh`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_fireredaudio_8bit/xling_en_to_zh.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文参考音色说英文克隆 (`xling_zh_to_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_fireredaudio_8bit/xling_zh_to_en.wav | 重跑该样本并检查输出路径映射。 |
 
 ## mlx_fireredtts3_base_bf16
 
 | 严重度 | 分类 | 测试项 | 诊断 | 建议 |
 |---|---|---|---|---|
-| high | 内容严重错误 | 日语汇率新闻朗读 (`core_ja_reading`) | CER=0.7812，内容几乎不可对齐。 | 优先人工试听；若确认异常，修正语言/提示词/参考文本或从该模型能力边界移除。 |
-| high | 内容严重错误 | 韩语客服确认话术朗读 (`core_ko_customer`) | CER=0.9259，内容几乎不可对齐。 | 优先人工试听；若确认异常，修正语言/提示词/参考文本或从该模型能力边界移除。 |
-| high | 内容严重错误 | 英文参考音色说中文克隆 (`xling_en_to_zh`) | CER=1.05，内容几乎不可对齐。 | 优先人工试听；若确认异常，修正语言/提示词/参考文本或从该模型能力边界移除。 |
-| medium | 内容错误偏高 | 阿拉伯语城市名与数字朗读 (`core_ar_names`) | CER=0.6522，WER=0.8889。 | 复核 ASR 转写与音频；若音频确实错读，调整 prompt、语言参数或模型筛选。 |
-| medium | 内容错误偏高 | 德语清晰友好指令朗读 (`core_de_instruction`) | CER=0.2459，WER=0.5。 | 复核 ASR 转写与音频；若音频确实错读，调整 prompt、语言参数或模型筛选。 |
-| medium | 内容错误偏高 | 西语疑问句语调与停顿 (`core_es_question`) | CER=0.2857，WER=0.5714。 | 复核 ASR 转写与音频；若音频确实错读，调整 prompt、语言参数或模型筛选。 |
-| medium | 内容错误偏高 | 印地语金额、日期和姓名朗读 (`core_hi_amount`) | CER=0.2708，WER=0.3333。 | 复核 ASR 转写与音频；若音频确实错读，调整 prompt、语言参数或模型筛选。 |
-| medium | 内容错误偏高 | ml fi reading (`ml_fi_reading`) | CER=0.1585，WER=0.3571。 | 复核 ASR 转写与音频；若音频确实错读，调整 prompt、语言参数或模型筛选。 |
-| medium | 内容错误偏高 | ml th reading (`ml_th_reading`) | CER=0.28，WER=1.0。 | 复核 ASR 转写与音频；若音频确实错读，调整 prompt、语言参数或模型筛选。 |
-| medium | 内容错误偏高 | 英文参考音色说西语克隆 (`scenema_polyglot_obama_es`) | CER=0.1818，WER=0.3636。 | 复核 ASR 转写与音频；若音频确实错读，调整 prompt、语言参数或模型筛选。 |
-| medium | 语速异常 | ml th reading (`ml_th_reading`) | 语速偏慢，约 0.3571 token/s，语速分 0.0。 | 复核音频是否过快/过慢；若确认，调整 speed/length/max-token 参数或把该样本标为模型语速控制缺陷。 |
-| medium | 疑似底噪/杂音 | 越南语电商直播引流话术 (`ecom_vi_livestream`) | 噪声底约 -32.622 dBFS，语音/底噪差约 16.606 dB。 | 优先试听确认是否有持续底噪、嗡声或电流声；若确认，检查 vocoder、参考音频清洗和后处理增益。 |
-| low | 生成过慢 | 韩语客服确认话术朗读 (`core_ko_customer`) | RTF=2.408，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
+| critical | 音频文件缺失 | 三秒英文短参考音色克隆 (`clone_3s_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/firered3_20261118/mlx_fireredtts3_base_bf16/clone_3s_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文参考音色克隆 (`clone_en_same`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/firered3_20261118/mlx_fireredtts3_base_bf16/clone_en_same.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 越南语参考音色克隆 (`clone_vi_same`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/firered3_20261118/mlx_fireredtts3_base_bf16/clone_vi_same.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文参考音色克隆 (`clone_zh_same`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/firered3_20261118/mlx_fireredtts3_base_bf16/clone_zh_same.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 阿拉伯语城市名与数字朗读 (`core_ar_names`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/firered3_20261118/mlx_fireredtts3_base_bf16/core_ar_names.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 德语清晰友好指令朗读 (`core_de_instruction`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/firered3_20261118/mlx_fireredtts3_base_bf16/core_de_instruction.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文缩写词朗读 (`core_en_acronyms`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/firered3_20261118/mlx_fireredtts3_base_bf16/core_en_acronyms.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文日期、时间与单位朗读 (`core_en_date_units`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/firered3_20261118/mlx_fireredtts3_base_bf16/core_en_date_units.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文同形异音词朗读 (`core_en_homographs`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/firered3_20261118/mlx_fireredtts3_base_bf16/core_en_homographs.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文数字、时间与价格朗读 (`core_en_numbers`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/firered3_20261118/mlx_fireredtts3_base_bf16/core_en_numbers.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文普通长句朗读 (`core_en_plain_long`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/firered3_20261118/mlx_fireredtts3_base_bf16/core_en_plain_long.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 西语疑问句语调与停顿 (`core_es_question`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/firered3_20261118/mlx_fireredtts3_base_bf16/core_es_question.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 法语长句呼吸与音色稳定 (`core_fr_long_sentence`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/firered3_20261118/mlx_fireredtts3_base_bf16/core_fr_long_sentence.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 印地语金额、日期和姓名朗读 (`core_hi_amount`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/firered3_20261118/mlx_fireredtts3_base_bf16/core_hi_amount.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 日语汇率新闻朗读 (`core_ja_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/firered3_20261118/mlx_fireredtts3_base_bf16/core_ja_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 韩语客服确认话术朗读 (`core_ko_customer`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/firered3_20261118/mlx_fireredtts3_base_bf16/core_ko_customer.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 四川话日常沟通方言能力 (`core_sichuan_dialect`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/firered3_20261118/mlx_fireredtts3_base_bf16/core_sichuan_dialect.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 越南语无参考文本朗读 (`core_vi_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/firered3_20261118/mlx_fireredtts3_base_bf16/core_vi_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 粤语科普播客方言能力 (`core_yue_dialect`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/firered3_20261118/mlx_fireredtts3_base_bf16/core_yue_dialect.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文地址与人名朗读 (`core_zh_address`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/firered3_20261118/mlx_fireredtts3_base_bf16/core_zh_address.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文日期、时间与单位朗读 (`core_zh_date_units`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/firered3_20261118/mlx_fireredtts3_base_bf16/core_zh_date_units.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中英混读品牌与订单号朗读 (`core_zh_en_codeswitch`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/firered3_20261118/mlx_fireredtts3_base_bf16/core_zh_en_codeswitch.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文数字、时间与订单号朗读 (`core_zh_numbers`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/firered3_20261118/mlx_fireredtts3_base_bf16/core_zh_numbers.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文普通长句朗读 (`core_zh_plain_long`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/firered3_20261118/mlx_fireredtts3_base_bf16/core_zh_plain_long.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文多音字朗读 (`core_zh_polyphone`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/firered3_20261118/mlx_fireredtts3_base_bf16/core_zh_polyphone.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml cs reading (`ml_cs_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/firered3_20261118/mlx_fireredtts3_base_bf16/ml_cs_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml el reading (`ml_el_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/firered3_20261118/mlx_fireredtts3_base_bf16/ml_el_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml fi reading (`ml_fi_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/firered3_20261118/mlx_fireredtts3_base_bf16/ml_fi_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml id reading (`ml_id_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/firered3_20261118/mlx_fireredtts3_base_bf16/ml_id_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml it reading (`ml_it_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/firered3_20261118/mlx_fireredtts3_base_bf16/ml_it_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml nl reading (`ml_nl_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/firered3_20261118/mlx_fireredtts3_base_bf16/ml_nl_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml pl reading (`ml_pl_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/firered3_20261118/mlx_fireredtts3_base_bf16/ml_pl_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml pt reading (`ml_pt_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/firered3_20261118/mlx_fireredtts3_base_bf16/ml_pt_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml ro reading (`ml_ro_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/firered3_20261118/mlx_fireredtts3_base_bf16/ml_ro_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml ru reading (`ml_ru_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/firered3_20261118/mlx_fireredtts3_base_bf16/ml_ru_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml th reading (`ml_th_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/firered3_20261118/mlx_fireredtts3_base_bf16/ml_th_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml tr reading (`ml_tr_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/firered3_20261118/mlx_fireredtts3_base_bf16/ml_tr_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml uk reading (`ml_uk_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/firered3_20261118/mlx_fireredtts3_base_bf16/ml_uk_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文表演式参考音色克隆 (`scenema_clone_tarkin_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/firered3_20261118/mlx_fireredtts3_base_bf16/scenema_clone_tarkin_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文长文本角色连续性 (`scenema_longform_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/firered3_20261118/mlx_fireredtts3_base_bf16/scenema_longform_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文参考音色说西语克隆 (`scenema_polyglot_obama_es`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/firered3_20261118/mlx_fireredtts3_base_bf16/scenema_polyglot_obama_es.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文长文本连续稳定性 (`stress_long_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/firered3_20261118/mlx_fireredtts3_base_bf16/stress_long_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文长文本连续稳定性 (`stress_long_zh`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/firered3_20261118/mlx_fireredtts3_base_bf16/stress_long_zh.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文参考音色说日语克隆 (`xling_en_to_ja`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/firered3_20261118/mlx_fireredtts3_base_bf16/xling_en_to_ja.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文参考音色说中文克隆 (`xling_en_to_zh`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/firered3_20261118/mlx_fireredtts3_base_bf16/xling_en_to_zh.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文参考音色说英文克隆 (`xling_zh_to_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/firered3_20261118/mlx_fireredtts3_base_bf16/xling_zh_to_en.wav | 重跑该样本并检查输出路径映射。 |
 
 ## mlx_higgs_audio_v3_4b
 
 | 严重度 | 分类 | 测试项 | 诊断 | 建议 |
 |---|---|---|---|---|
-| medium | 内容错误偏高 | ml hu reading (`ml_hu_reading`) | CER=0.0886，WER=0.3571。 | 复核 ASR 转写与音频；若音频确实错读，调整 prompt、语言参数或模型筛选。 |
-| medium | 内容错误偏高 | ml ms reading (`ml_ms_reading`) | CER=0.3469，WER=0.375。 | 复核 ASR 转写与音频；若音频确实错读，调整 prompt、语言参数或模型筛选。 |
-| medium | 内容错误偏高 | ml sw reading (`ml_sw_reading`) | CER=0.1739，WER=0.5。 | 复核 ASR 转写与音频；若音频确实错读，调整 prompt、语言参数或模型筛选。 |
-| medium | 内容错误偏高 | ml te reading (`ml_te_reading`) | CER=0.3382，WER=0.7273。 | 复核 ASR 转写与音频；若音频确实错读，调整 prompt、语言参数或模型筛选。 |
-| medium | 内容错误偏高 | ml te reading (`ml_te_reading`) | CER=0.1029，WER=0.5455。 | 复核 ASR 转写与音频；若音频确实错读，调整 prompt、语言参数或模型筛选。 |
-| medium | 内容错误偏高 | ml th reading (`ml_th_reading`) | CER=0.5467，WER=1.0。 | 复核 ASR 转写与音频；若音频确实错读，调整 prompt、语言参数或模型筛选。 |
-| medium | 内容错误偏高 | ml th reading (`ml_th_reading`) | CER=0.0，WER=1.0。 | 复核 ASR 转写与音频；若音频确实错读，调整 prompt、语言参数或模型筛选。 |
-| medium | 语速异常 | ml th reading (`ml_th_reading`) | 语速偏慢，约 0.5618 token/s，语速分 0.0。 | 复核音频是否过快/过慢；若确认，调整 speed/length/max-token 参数或把该样本标为模型语速控制缺陷。 |
-| medium | 语速异常 | ml th reading (`ml_th_reading`) | 语速偏慢，约 0.2475 token/s，语速分 0.0。 | 复核音频是否过快/过慢；若确认，调整 speed/length/max-token 参数或把该样本标为模型语速控制缺陷。 |
+| critical | 音频文件缺失 | 三秒英文短参考音色克隆 (`clone_3s_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_higgs_audio_v3_4b/clone_3s_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文参考音色克隆 (`clone_en_same`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_higgs_audio_v3_4b/clone_en_same.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 越南语参考音色克隆 (`clone_vi_same`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_higgs_audio_v3_4b/clone_vi_same.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文参考音色克隆 (`clone_zh_same`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_higgs_audio_v3_4b/clone_zh_same.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文愤怒情绪标签控制 (`control_emotion_angry`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_higgs_audio_v3_4b/control_emotion_angry.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文情绪控制：愤怒 (`control_emotion_en_angry`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/gap_higgs_20261117/mlx_higgs_audio_v3_4b/control_emotion_en_angry.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文情绪控制：开心 (`control_emotion_en_happy`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/gap_higgs_20261117/mlx_higgs_audio_v3_4b/control_emotion_en_happy.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文情绪控制：悲伤 (`control_emotion_en_sad`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/gap_higgs_20261117/mlx_higgs_audio_v3_4b/control_emotion_en_sad.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文开心情绪标签控制 (`control_emotion_happy`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_higgs_audio_v3_4b/control_emotion_happy.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文疑惑情绪参考迁移 (`control_emotion_prompt_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_higgs_audio_v3_4b/control_emotion_prompt_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文悲伤情绪标签控制 (`control_emotion_sad`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_higgs_audio_v3_4b/control_emotion_sad.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文播客节奏参考迁移 (`control_style_transfer`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_higgs_audio_v3_4b/control_style_transfer.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文笑声副语言控制 (`control_token_laugh`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_higgs_audio_v3_4b/control_token_laugh.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文耳语参考风格迁移 (`control_whisper_style`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_higgs_audio_v3_4b/control_whisper_style.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 阿拉伯语城市名与数字朗读 (`core_ar_names`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_higgs_audio_v3_4b/core_ar_names.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 德语清晰友好指令朗读 (`core_de_instruction`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_higgs_audio_v3_4b/core_de_instruction.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文缩写词朗读 (`core_en_acronyms`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/content_ext_20261116/mlx_higgs_audio_v3_4b/core_en_acronyms.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文日期、时间与单位朗读 (`core_en_date_units`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/content_ext_20261116/mlx_higgs_audio_v3_4b/core_en_date_units.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文同形异音词朗读 (`core_en_homographs`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/content_ext_20261116/mlx_higgs_audio_v3_4b/core_en_homographs.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文数字、时间与价格朗读 (`core_en_numbers`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_higgs_audio_v3_4b/v02_plus_vieneu_lux_scenema_20260610_091619__core_en_numbers.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文普通长句朗读 (`core_en_plain_long`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/content_ext_20261116/mlx_higgs_audio_v3_4b/core_en_plain_long.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 西语疑问句语调与停顿 (`core_es_question`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_higgs_audio_v3_4b/core_es_question.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 法语长句呼吸与音色稳定 (`core_fr_long_sentence`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_higgs_audio_v3_4b/core_fr_long_sentence.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 印地语金额、日期和姓名朗读 (`core_hi_amount`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_higgs_audio_v3_4b/core_hi_amount.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 日语汇率新闻朗读 (`core_ja_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_higgs_audio_v3_4b/core_ja_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 韩语客服确认话术朗读 (`core_ko_customer`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_higgs_audio_v3_4b/core_ko_customer.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 越南语无参考文本朗读 (`core_vi_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_higgs_audio_v3_4b/core_vi_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文地址与人名朗读 (`core_zh_address`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/content_ext_20261116/mlx_higgs_audio_v3_4b/core_zh_address.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文日期、时间与单位朗读 (`core_zh_date_units`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/content_ext_20261116/mlx_higgs_audio_v3_4b/core_zh_date_units.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中英混读品牌与订单号朗读 (`core_zh_en_codeswitch`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_higgs_audio_v3_4b/v02_plus_vieneu_lux_scenema_20260610_091619__core_zh_en_codeswitch.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文数字、时间与订单号朗读 (`core_zh_numbers`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_higgs_audio_v3_4b/v02_plus_vieneu_lux_scenema_20260610_091619__core_zh_numbers.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文普通长句朗读 (`core_zh_plain_long`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/content_ext_20261116/mlx_higgs_audio_v3_4b/core_zh_plain_long.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文多音字朗读 (`core_zh_polyphone`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/content_ext_20261116/mlx_higgs_audio_v3_4b/core_zh_polyphone.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml bg reading (`ml_bg_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext5_higgs_20261116/mlx_higgs_audio_v3_4b/ml_bg_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml cs reading (`ml_cs_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext5_higgs_20261116/mlx_higgs_audio_v3_4b/ml_cs_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml da reading (`ml_da_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext5_higgs_20261116/mlx_higgs_audio_v3_4b/ml_da_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml el reading (`ml_el_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext5_higgs_20261116/mlx_higgs_audio_v3_4b/ml_el_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml et reading (`ml_et_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext5_higgs_20261116/mlx_higgs_audio_v3_4b/ml_et_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml fa reading (`ml_fa_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext6_higgs_capfix_20261116/mlx_higgs_audio_v3_4b/ml_fa_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml fi reading (`ml_fi_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext6_higgs_capfix_20261116/mlx_higgs_audio_v3_4b/ml_fi_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml fil reading (`ml_fil_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext5_higgs_20261116/mlx_higgs_audio_v3_4b/ml_fil_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml he reading (`ml_he_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext6_higgs_capfix_20261116/mlx_higgs_audio_v3_4b/ml_he_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml hr reading (`ml_hr_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext5_higgs_20261116/mlx_higgs_audio_v3_4b/ml_hr_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml hu reading (`ml_hu_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext5_higgs_20261116/mlx_higgs_audio_v3_4b/ml_hu_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml id reading (`ml_id_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext_20261115/mlx_higgs_audio_v3_4b/ml_id_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml it reading (`ml_it_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext_20261115/mlx_higgs_audio_v3_4b/ml_it_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml lt reading (`ml_lt_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext5_higgs_20261116/mlx_higgs_audio_v3_4b/ml_lt_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml lv reading (`ml_lv_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext5_higgs_20261116/mlx_higgs_audio_v3_4b/ml_lv_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml mk reading (`ml_mk_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext5_higgs_20261116/mlx_higgs_audio_v3_4b/ml_mk_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml ms reading (`ml_ms_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext6_higgs_capfix_20261116/mlx_higgs_audio_v3_4b/ml_ms_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml nl reading (`ml_nl_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext5_higgs_20261116/mlx_higgs_audio_v3_4b/ml_nl_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml no reading (`ml_no_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext5_higgs_20261116/mlx_higgs_audio_v3_4b/ml_no_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml pl reading (`ml_pl_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext6_higgs_capfix_20261116/mlx_higgs_audio_v3_4b/ml_pl_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml pt reading (`ml_pt_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext_20261115/mlx_higgs_audio_v3_4b/ml_pt_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml ro reading (`ml_ro_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext5_higgs_20261116/mlx_higgs_audio_v3_4b/ml_ro_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml ru reading (`ml_ru_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext_20261115/mlx_higgs_audio_v3_4b/ml_ru_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml sk reading (`ml_sk_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext5_higgs_20261116/mlx_higgs_audio_v3_4b/ml_sk_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml sl reading (`ml_sl_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext5_higgs_20261116/mlx_higgs_audio_v3_4b/ml_sl_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml sv reading (`ml_sv_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext5_higgs_20261116/mlx_higgs_audio_v3_4b/ml_sv_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml sw reading (`ml_sw_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext6_higgs_capfix_20261116/mlx_higgs_audio_v3_4b/ml_sw_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml ta reading (`ml_ta_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext6_higgs_capfix_20261116/mlx_higgs_audio_v3_4b/ml_ta_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml te reading (`ml_te_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext6_higgs_capfix_20261116/mlx_higgs_audio_v3_4b/ml_te_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml th reading (`ml_th_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext6_higgs_capfix_20261116/mlx_higgs_audio_v3_4b/ml_th_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml tr reading (`ml_tr_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext6_higgs_capfix_20261116/mlx_higgs_audio_v3_4b/ml_tr_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml uk reading (`ml_uk_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext5_higgs_20261116/mlx_higgs_audio_v3_4b/ml_uk_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文表演式参考音色克隆 (`scenema_clone_tarkin_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_higgs_audio_v3_4b/scenema_clone_tarkin_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文长文本角色连续性 (`scenema_longform_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_higgs_audio_v3_4b/scenema_longform_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文参考音色说西语克隆 (`scenema_polyglot_obama_es`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_higgs_audio_v3_4b/scenema_polyglot_obama_es.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文长文本连续稳定性 (`stress_long_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_higgs_audio_v3_4b/stress_long_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文长文本连续稳定性 (`stress_long_zh`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_higgs_audio_v3_4b/stress_long_zh.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文流行歌曲风格生成 (`voxcpm2_song_en_pop`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_higgs_audio_v3_4b/voxcpm2_song_en_pop.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文女声歌曲风格生成 (`voxcpm2_song_zh_female`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_higgs_audio_v3_4b/voxcpm2_song_zh_female.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文参考音色说日语克隆 (`xling_en_to_ja`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_higgs_audio_v3_4b/xling_en_to_ja.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文参考音色说中文克隆 (`xling_en_to_zh`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_higgs_audio_v3_4b/xling_en_to_zh.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文参考音色说英文克隆 (`xling_zh_to_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_higgs_audio_v3_4b/xling_zh_to_en.wav | 重跑该样本并检查输出路径映射。 |
 
 ## mlx_indextts2_v25_8bit
 
 | 严重度 | 分类 | 测试项 | 诊断 | 建议 |
 |---|---|---|---|---|
-| high | 内容严重错误 | 中文普通长句朗读 (`core_zh_plain_long`) | CER=1.0，内容几乎不可对齐。 | 优先人工试听；若确认异常，修正语言/提示词/参考文本或从该模型能力边界移除。 |
-| medium | 疑似底噪/杂音 | 中文普通长句朗读 (`core_zh_plain_long`) | 噪声底约 -21.088 dBFS，语音/底噪差约 3.753 dB。 | 优先试听确认是否有持续底噪、嗡声或电流声；若确认，检查 vocoder、参考音频清洗和后处理增益。 |
-| low | 生成过慢 | 中文开心情绪标签控制 (`control_emotion_happy`) | RTF=2.652，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 英文疑惑情绪参考迁移 (`control_emotion_prompt_en`) | RTF=2.416，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 日语汇率新闻朗读 (`core_ja_reading`) | RTF=2.0229，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 英文表演式参考音色克隆 (`scenema_clone_tarkin_en`) | RTF=2.3669，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
+| critical | 音频文件缺失 | 三秒英文短参考音色克隆 (`clone_3s_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_indextts2_v25_8bit/clone_3s_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文参考音色克隆 (`clone_en_same`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_indextts2_v25_8bit/clone_en_same.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文参考音色克隆 (`clone_zh_same`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_indextts2_v25_8bit/clone_zh_same.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文愤怒情绪标签控制 (`control_emotion_angry`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_indextts2_v25_8bit/control_emotion_angry.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文情绪控制：愤怒 (`control_emotion_en_angry`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/gap_indextts_20261117/mlx_indextts2_v25_8bit/control_emotion_en_angry.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文情绪控制：开心 (`control_emotion_en_happy`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/gap_indextts_20261117/mlx_indextts2_v25_8bit/control_emotion_en_happy.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文情绪控制：悲伤 (`control_emotion_en_sad`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/gap_indextts_20261117/mlx_indextts2_v25_8bit/control_emotion_en_sad.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文开心情绪标签控制 (`control_emotion_happy`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_indextts2_v25_8bit/control_emotion_happy.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文疑惑情绪参考迁移 (`control_emotion_prompt_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/gap_indexemo_20261118/mlx_indextts2_v25_8bit/control_emotion_prompt_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文悲伤情绪标签控制 (`control_emotion_sad`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_indextts2_v25_8bit/control_emotion_sad.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 阿拉伯语城市名与数字朗读 (`core_ar_names`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_indextts2_v25_8bit/core_ar_names.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文缩写词朗读 (`core_en_acronyms`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/content_ext_20261116/mlx_indextts2_v25_8bit/core_en_acronyms.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文日期、时间与单位朗读 (`core_en_date_units`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/content_ext_20261116/mlx_indextts2_v25_8bit/core_en_date_units.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文同形异音词朗读 (`core_en_homographs`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/content_ext_20261116/mlx_indextts2_v25_8bit/core_en_homographs.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文数字、时间与价格朗读 (`core_en_numbers`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_indextts2_v25_8bit/core_en_numbers.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文普通长句朗读 (`core_en_plain_long`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/content_ext_20261116/mlx_indextts2_v25_8bit/core_en_plain_long.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 西语疑问句语调与停顿 (`core_es_question`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_indextts2_v25_8bit/core_es_question.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 日语汇率新闻朗读 (`core_ja_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_indextts2_v25_8bit/core_ja_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文地址与人名朗读 (`core_zh_address`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/content_ext_20261116/mlx_indextts2_v25_8bit/core_zh_address.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文日期、时间与单位朗读 (`core_zh_date_units`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/content_ext_20261116/mlx_indextts2_v25_8bit/core_zh_date_units.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中英混读品牌与订单号朗读 (`core_zh_en_codeswitch`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_indextts2_v25_8bit/core_zh_en_codeswitch.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文数字、时间与订单号朗读 (`core_zh_numbers`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_indextts2_v25_8bit/core_zh_numbers.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文普通长句朗读 (`core_zh_plain_long`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/content_ext_20261116/mlx_indextts2_v25_8bit/core_zh_plain_long.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文多音字朗读 (`core_zh_polyphone`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/content_ext_20261116/mlx_indextts2_v25_8bit/core_zh_polyphone.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文表演式参考音色克隆 (`scenema_clone_tarkin_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_indextts2_v25_8bit/scenema_clone_tarkin_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文长文本角色连续性 (`scenema_longform_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_indextts2_v25_8bit/scenema_longform_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文参考音色说西语克隆 (`scenema_polyglot_obama_es`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_indextts2_v25_8bit/scenema_polyglot_obama_es.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文长文本连续稳定性 (`stress_long_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_indextts2_v25_8bit/stress_long_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文长文本连续稳定性 (`stress_long_zh`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_indextts2_v25_8bit/stress_long_zh.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文参考音色说日语克隆 (`xling_en_to_ja`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_indextts2_v25_8bit/xling_en_to_ja.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文参考音色说中文克隆 (`xling_en_to_zh`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_indextts2_v25_8bit/xling_en_to_zh.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文参考音色说英文克隆 (`xling_zh_to_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_indextts2_v25_8bit/xling_zh_to_en.wav | 重跑该样本并检查输出路径映射。 |
 
 ## mlx_indextts2_vietnamese_8bit
 
 | 严重度 | 分类 | 测试项 | 诊断 | 建议 |
 |---|---|---|---|---|
-| medium | 内容错误偏高 | 三秒英文短参考音色克隆 (`clone_3s_en`) | CER=0.2593，WER=0.75。 | 复核 ASR 转写与音频；若音频确实错读，调整 prompt、语言参数或模型筛选。 |
-| medium | 内容错误偏高 | 英文缩写词朗读 (`core_en_acronyms`) | CER=0.2667，WER=0.3333。 | 复核 ASR 转写与音频；若音频确实错读，调整 prompt、语言参数或模型筛选。 |
-| medium | 内容错误偏高 | 英文日期、时间与单位朗读 (`core_en_date_units`) | CER=0.25，WER=0.4762。 | 复核 ASR 转写与音频；若音频确实错读，调整 prompt、语言参数或模型筛选。 |
-| medium | 内容错误偏高 | 英文数字、时间与价格朗读 (`core_en_numbers`) | CER=0.2264，WER=0.6667。 | 复核 ASR 转写与音频；若音频确实错读，调整 prompt、语言参数或模型筛选。 |
-| medium | 内容错误偏高 | 英文普通长句朗读 (`core_en_plain_long`) | CER=0.1616，WER=0.381。 | 复核 ASR 转写与音频；若音频确实错读，调整 prompt、语言参数或模型筛选。 |
-| medium | 内容错误偏高 | 真实分钟级英文科技博客(连续长文本) (`real_longform_tech_en`) | CER=0.1886，WER=0.3537。 | 复核 ASR 转写与音频；若音频确实错读，调整 prompt、语言参数或模型筛选。 |
-| medium | 内容错误偏高 | 中文参考音色说英文克隆 (`xling_zh_to_en`) | CER=0.2083，WER=0.5833。 | 复核 ASR 转写与音频；若音频确实错读，调整 prompt、语言参数或模型筛选。 |
-| low | 生成过慢 | 三秒英文短参考音色克隆 (`clone_3s_en`) | RTF=3.235，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 英文参考音色克隆 (`clone_en_same`) | RTF=3.4297，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 越南语参考音色克隆 (`clone_vi_same`) | RTF=2.9096，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 英文缩写词朗读 (`core_en_acronyms`) | RTF=2.0061，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 英文数字、时间与价格朗读 (`core_en_numbers`) | RTF=3.0818，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 越南语无参考文本朗读 (`core_vi_reading`) | RTF=2.6706，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 越南语无参考文本朗读 (`core_vi_reading`) | RTF=2.9619，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 英文表演式参考音色克隆 (`scenema_clone_tarkin_en`) | RTF=4.8125，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 英文长文本角色连续性 (`scenema_longform_en`) | RTF=2.0694，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 英文长文本连续稳定性 (`stress_long_en`) | RTF=2.0014，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 中文参考音色说英文克隆 (`xling_zh_to_en`) | RTF=3.6636，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
+| critical | 音频文件缺失 | 三秒英文短参考音色克隆 (`clone_3s_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/vi_full_20261117/mlx_indextts2_vietnamese_8bit/clone_3s_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文参考音色克隆 (`clone_en_same`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/vi_full_20261117/mlx_indextts2_vietnamese_8bit/clone_en_same.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 越南语参考音色克隆 (`clone_vi_same`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/vi_full_20261117/mlx_indextts2_vietnamese_8bit/clone_vi_same.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文情绪控制：愤怒 (`control_emotion_en_angry`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/gap_vi_20261117/mlx_indextts2_vietnamese_8bit/control_emotion_en_angry.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文情绪控制：开心 (`control_emotion_en_happy`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/gap_vi_20261117/mlx_indextts2_vietnamese_8bit/control_emotion_en_happy.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文情绪控制：悲伤 (`control_emotion_en_sad`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/gap_vi_20261117/mlx_indextts2_vietnamese_8bit/control_emotion_en_sad.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文缩写词朗读 (`core_en_acronyms`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/vi_full_20261117/mlx_indextts2_vietnamese_8bit/core_en_acronyms.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文日期、时间与单位朗读 (`core_en_date_units`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/vi_full_20261117/mlx_indextts2_vietnamese_8bit/core_en_date_units.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文同形异音词朗读 (`core_en_homographs`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/vi_full_20261117/mlx_indextts2_vietnamese_8bit/core_en_homographs.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文数字、时间与价格朗读 (`core_en_numbers`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/vi_full_20261117/mlx_indextts2_vietnamese_8bit/core_en_numbers.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文普通长句朗读 (`core_en_plain_long`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/vi_full_20261117/mlx_indextts2_vietnamese_8bit/core_en_plain_long.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 越南语无参考文本朗读 (`core_vi_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/vi_full_20261117/mlx_indextts2_vietnamese_8bit/core_vi_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文表演式参考音色克隆 (`scenema_clone_tarkin_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/vi_full_20261117/mlx_indextts2_vietnamese_8bit/scenema_clone_tarkin_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文长文本角色连续性 (`scenema_longform_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/vi_full_20261117/mlx_indextts2_vietnamese_8bit/scenema_longform_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文长文本连续稳定性 (`stress_long_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/vi_full_20261117/mlx_indextts2_vietnamese_8bit/stress_long_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文参考音色说英文克隆 (`xling_zh_to_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/vi_full_20261117/mlx_indextts2_vietnamese_8bit/xling_zh_to_en.wav | 重跑该样本并检查输出路径映射。 |
+
+## mlx_kitten_tts2_mini
+
+| 严重度 | 分类 | 测试项 | 诊断 | 建议 |
+|---|---|---|---|---|
+| critical | 音频文件缺失 | 德语清晰友好指令朗读 (`core_de_instruction`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/kitten2_20261118/mlx_kitten_tts2_mini/core_de_instruction.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文缩写词朗读 (`core_en_acronyms`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/kitten2_20261118/mlx_kitten_tts2_mini/core_en_acronyms.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文日期、时间与单位朗读 (`core_en_date_units`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/kitten2_20261118/mlx_kitten_tts2_mini/core_en_date_units.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文同形异音词朗读 (`core_en_homographs`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/kitten2_20261118/mlx_kitten_tts2_mini/core_en_homographs.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文数字、时间与价格朗读 (`core_en_numbers`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/kitten2_20261118/mlx_kitten_tts2_mini/core_en_numbers.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文普通长句朗读 (`core_en_plain_long`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/kitten2_20261118/mlx_kitten_tts2_mini/core_en_plain_long.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 西语疑问句语调与停顿 (`core_es_question`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/kitten2_20261118/mlx_kitten_tts2_mini/core_es_question.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 法语长句呼吸与音色稳定 (`core_fr_long_sentence`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/kitten2_20261118/mlx_kitten_tts2_mini/core_fr_long_sentence.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 印地语金额、日期和姓名朗读 (`core_hi_amount`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/kitten2_20261118/mlx_kitten_tts2_mini/core_hi_amount.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 日语汇率新闻朗读 (`core_ja_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/kitten2_20261118/mlx_kitten_tts2_mini/core_ja_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 韩语客服确认话术朗读 (`core_ko_customer`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/kitten2_20261118/mlx_kitten_tts2_mini/core_ko_customer.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml da reading (`ml_da_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/kitten2_20261118/mlx_kitten_tts2_mini/ml_da_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml fi reading (`ml_fi_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/kitten2_20261118/mlx_kitten_tts2_mini/ml_fi_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml it reading (`ml_it_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/kitten2_20261118/mlx_kitten_tts2_mini/ml_it_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml nl reading (`ml_nl_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/kitten2_20261118/mlx_kitten_tts2_mini/ml_nl_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml pt reading (`ml_pt_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/kitten2_20261118/mlx_kitten_tts2_mini/ml_pt_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml ru reading (`ml_ru_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/kitten2_20261118/mlx_kitten_tts2_mini/ml_ru_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml sv reading (`ml_sv_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/kitten2_20261118/mlx_kitten_tts2_mini/ml_sv_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml sw reading (`ml_sw_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/kitten2_20261118/mlx_kitten_tts2_mini/ml_sw_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml tr reading (`ml_tr_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/kitten2_20261118/mlx_kitten_tts2_mini/ml_tr_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文长文本角色连续性 (`scenema_longform_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/kitten2_20261118/mlx_kitten_tts2_mini/scenema_longform_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文长文本连续稳定性 (`stress_long_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/kitten2_20261118/mlx_kitten_tts2_mini/stress_long_en.wav | 重跑该样本并检查输出路径映射。 |
+
+## mlx_kitten_tts2_nano
+
+| 严重度 | 分类 | 测试项 | 诊断 | 建议 |
+|---|---|---|---|---|
+| critical | 音频文件缺失 | 德语清晰友好指令朗读 (`core_de_instruction`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/kitten2_20261118/mlx_kitten_tts2_nano/core_de_instruction.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文缩写词朗读 (`core_en_acronyms`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/kitten2_20261118/mlx_kitten_tts2_nano/core_en_acronyms.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文日期、时间与单位朗读 (`core_en_date_units`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/kitten2_20261118/mlx_kitten_tts2_nano/core_en_date_units.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文同形异音词朗读 (`core_en_homographs`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/kitten2_20261118/mlx_kitten_tts2_nano/core_en_homographs.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文数字、时间与价格朗读 (`core_en_numbers`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/kitten2_20261118/mlx_kitten_tts2_nano/core_en_numbers.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文普通长句朗读 (`core_en_plain_long`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/kitten2_20261118/mlx_kitten_tts2_nano/core_en_plain_long.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 西语疑问句语调与停顿 (`core_es_question`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/kitten2_20261118/mlx_kitten_tts2_nano/core_es_question.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 法语长句呼吸与音色稳定 (`core_fr_long_sentence`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/kitten2_20261118/mlx_kitten_tts2_nano/core_fr_long_sentence.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 印地语金额、日期和姓名朗读 (`core_hi_amount`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/kitten2_20261118/mlx_kitten_tts2_nano/core_hi_amount.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml it reading (`ml_it_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/kitten2_20261118/mlx_kitten_tts2_nano/ml_it_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml pt reading (`ml_pt_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/kitten2_20261118/mlx_kitten_tts2_nano/ml_pt_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml ru reading (`ml_ru_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/kitten2_20261118/mlx_kitten_tts2_nano/ml_ru_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文长文本角色连续性 (`scenema_longform_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/kitten2_20261118/mlx_kitten_tts2_nano/scenema_longform_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文长文本连续稳定性 (`stress_long_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/kitten2_20261118/mlx_kitten_tts2_nano/stress_long_en.wav | 重跑该样本并检查输出路径映射。 |
+
+## mlx_kitten_tts2_pico
+
+| 严重度 | 分类 | 测试项 | 诊断 | 建议 |
+|---|---|---|---|---|
+| critical | 音频文件缺失 | 德语清晰友好指令朗读 (`core_de_instruction`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/kitten2_20261118/mlx_kitten_tts2_pico/core_de_instruction.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文缩写词朗读 (`core_en_acronyms`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/kitten2_20261118/mlx_kitten_tts2_pico/core_en_acronyms.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文日期、时间与单位朗读 (`core_en_date_units`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/kitten2_20261118/mlx_kitten_tts2_pico/core_en_date_units.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文同形异音词朗读 (`core_en_homographs`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/kitten2_20261118/mlx_kitten_tts2_pico/core_en_homographs.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文数字、时间与价格朗读 (`core_en_numbers`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/kitten2_20261118/mlx_kitten_tts2_pico/core_en_numbers.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文普通长句朗读 (`core_en_plain_long`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/kitten2_20261118/mlx_kitten_tts2_pico/core_en_plain_long.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 西语疑问句语调与停顿 (`core_es_question`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/kitten2_20261118/mlx_kitten_tts2_pico/core_es_question.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 法语长句呼吸与音色稳定 (`core_fr_long_sentence`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/kitten2_20261118/mlx_kitten_tts2_pico/core_fr_long_sentence.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 印地语金额、日期和姓名朗读 (`core_hi_amount`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/kitten2_20261118/mlx_kitten_tts2_pico/core_hi_amount.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml it reading (`ml_it_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/kitten2_20261118/mlx_kitten_tts2_pico/ml_it_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml pt reading (`ml_pt_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/kitten2_20261118/mlx_kitten_tts2_pico/ml_pt_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml ru reading (`ml_ru_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/kitten2_20261118/mlx_kitten_tts2_pico/ml_ru_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文长文本角色连续性 (`scenema_longform_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/kitten2_20261118/mlx_kitten_tts2_pico/scenema_longform_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文长文本连续稳定性 (`stress_long_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/kitten2_20261118/mlx_kitten_tts2_pico/stress_long_en.wav | 重跑该样本并检查输出路径映射。 |
 
 ## mlx_kokoro_82m_bf16
 
 | 严重度 | 分类 | 测试项 | 诊断 | 建议 |
 |---|---|---|---|---|
-| medium | 内容错误偏高 | 中英混读品牌与订单号朗读 (`core_zh_en_codeswitch`) | CER=0.4，WER=0.2222。 | 复核 ASR 转写与音频；若音频确实错读，调整 prompt、语言参数或模型筛选。 |
+| critical | 音频文件缺失 | 英文缩写词朗读 (`core_en_acronyms`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/kokoro_20261127/mlx_kokoro_82m_bf16/core_en_acronyms.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文日期、时间与单位朗读 (`core_en_date_units`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/kokoro_20261127/mlx_kokoro_82m_bf16/core_en_date_units.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文同形异音词朗读 (`core_en_homographs`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/kokoro_20261127/mlx_kokoro_82m_bf16/core_en_homographs.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文数字、时间与价格朗读 (`core_en_numbers`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/kokoro_20261127/mlx_kokoro_82m_bf16/core_en_numbers.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文普通长句朗读 (`core_en_plain_long`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/kokoro_20261127/mlx_kokoro_82m_bf16/core_en_plain_long.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 西语疑问句语调与停顿 (`core_es_question`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/kokoro_20261127/mlx_kokoro_82m_bf16/core_es_question.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 法语长句呼吸与音色稳定 (`core_fr_long_sentence`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/kokoro_20261127/mlx_kokoro_82m_bf16/core_fr_long_sentence.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 印地语金额、日期和姓名朗读 (`core_hi_amount`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/kokoro_20261127/mlx_kokoro_82m_bf16/core_hi_amount.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 日语汇率新闻朗读 (`core_ja_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/kokoro_20261127/mlx_kokoro_82m_bf16/core_ja_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文地址与人名朗读 (`core_zh_address`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/kokoro_20261127/mlx_kokoro_82m_bf16/core_zh_address.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文日期、时间与单位朗读 (`core_zh_date_units`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/kokoro_20261127/mlx_kokoro_82m_bf16/core_zh_date_units.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中英混读品牌与订单号朗读 (`core_zh_en_codeswitch`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/kokoro_20261127/mlx_kokoro_82m_bf16/core_zh_en_codeswitch.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文数字、时间与订单号朗读 (`core_zh_numbers`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/kokoro_20261127/mlx_kokoro_82m_bf16/core_zh_numbers.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文普通长句朗读 (`core_zh_plain_long`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/kokoro_20261127/mlx_kokoro_82m_bf16/core_zh_plain_long.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文多音字朗读 (`core_zh_polyphone`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/kokoro_20261127/mlx_kokoro_82m_bf16/core_zh_polyphone.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml it reading (`ml_it_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/kokoro_20261127/mlx_kokoro_82m_bf16/ml_it_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml pt reading (`ml_pt_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/kokoro_20261127/mlx_kokoro_82m_bf16/ml_pt_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文长文本角色连续性 (`scenema_longform_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/kokoro_20261127/mlx_kokoro_82m_bf16/scenema_longform_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文长文本连续稳定性 (`stress_long_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/kokoro_20261127/mlx_kokoro_82m_bf16/stress_long_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文长文本连续稳定性 (`stress_long_zh`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/kokoro_20261127/mlx_kokoro_82m_bf16/stress_long_zh.wav | 重跑该样本并检查输出路径映射。 |
 
 ## mlx_magpie_tts_357m
 
 | 严重度 | 分类 | 测试项 | 诊断 | 建议 |
 |---|---|---|---|---|
-| medium | 内容错误偏高 | 英文日期、时间与单位朗读 (`core_en_date_units`) | CER=0.2462，WER=0.3684。 | 复核 ASR 转写与音频；若音频确实错读，调整 prompt、语言参数或模型筛选。 |
-| medium | 内容错误偏高 | 中文日期、时间与单位朗读 (`core_zh_date_units`) | CER=0.3611，WER=0.2333。 | 复核 ASR 转写与音频；若音频确实错读，调整 prompt、语言参数或模型筛选。 |
-| medium | 内容错误偏高 | 中文数字、时间与订单号朗读 (`core_zh_numbers`) | CER=0.303，WER=0.1538。 | 复核 ASR 转写与音频；若音频确实错读，调整 prompt、语言参数或模型筛选。 |
+| critical | 音频文件缺失 | 阿拉伯语城市名与数字朗读 (`core_ar_names`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/tier2_20261128/mlx_magpie_tts_357m/core_ar_names.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 德语清晰友好指令朗读 (`core_de_instruction`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/tier2_20261128/mlx_magpie_tts_357m/core_de_instruction.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文缩写词朗读 (`core_en_acronyms`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/tier2_20261128/mlx_magpie_tts_357m/core_en_acronyms.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文日期、时间与单位朗读 (`core_en_date_units`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/tier2_20261128/mlx_magpie_tts_357m/core_en_date_units.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文同形异音词朗读 (`core_en_homographs`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/tier2_20261128/mlx_magpie_tts_357m/core_en_homographs.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文数字、时间与价格朗读 (`core_en_numbers`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/tier2_20261128/mlx_magpie_tts_357m/core_en_numbers.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文普通长句朗读 (`core_en_plain_long`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/tier2_20261128/mlx_magpie_tts_357m/core_en_plain_long.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 西语疑问句语调与停顿 (`core_es_question`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/tier2_20261128/mlx_magpie_tts_357m/core_es_question.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 法语长句呼吸与音色稳定 (`core_fr_long_sentence`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/tier2_20261128/mlx_magpie_tts_357m/core_fr_long_sentence.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 印地语金额、日期和姓名朗读 (`core_hi_amount`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/tier2_20261128/mlx_magpie_tts_357m/core_hi_amount.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 日语汇率新闻朗读 (`core_ja_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/tier2_20261128/mlx_magpie_tts_357m/core_ja_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 韩语客服确认话术朗读 (`core_ko_customer`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/tier2_20261128/mlx_magpie_tts_357m/core_ko_customer.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 越南语无参考文本朗读 (`core_vi_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/tier2_20261128/mlx_magpie_tts_357m/core_vi_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文地址与人名朗读 (`core_zh_address`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/tier2_20261128/mlx_magpie_tts_357m/core_zh_address.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文日期、时间与单位朗读 (`core_zh_date_units`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/tier2_20261128/mlx_magpie_tts_357m/core_zh_date_units.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中英混读品牌与订单号朗读 (`core_zh_en_codeswitch`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/tier2_20261128/mlx_magpie_tts_357m/core_zh_en_codeswitch.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文数字、时间与订单号朗读 (`core_zh_numbers`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/tier2_20261128/mlx_magpie_tts_357m/core_zh_numbers.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文普通长句朗读 (`core_zh_plain_long`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/tier2_20261128/mlx_magpie_tts_357m/core_zh_plain_long.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文多音字朗读 (`core_zh_polyphone`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/tier2_20261128/mlx_magpie_tts_357m/core_zh_polyphone.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml it reading (`ml_it_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/tier2_20261128/mlx_magpie_tts_357m/ml_it_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml pt reading (`ml_pt_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/tier2_20261128/mlx_magpie_tts_357m/ml_pt_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文长文本角色连续性 (`scenema_longform_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/tier2_20261128/mlx_magpie_tts_357m/scenema_longform_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文长文本连续稳定性 (`stress_long_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/tier2_20261128/mlx_magpie_tts_357m/stress_long_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文长文本连续稳定性 (`stress_long_zh`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/tier2_20261128/mlx_magpie_tts_357m/stress_long_zh.wav | 重跑该样本并检查输出路径映射。 |
 
 ## mlx_ming3_0_5b_8bit
 
 | 严重度 | 分类 | 测试项 | 诊断 | 建议 |
 |---|---|---|---|---|
-| medium | 内容错误偏高 | 法语长句呼吸与音色稳定 (`core_fr_long_sentence`) | CER=0.5667，WER=0.5625。 | 复核 ASR 转写与音频；若音频确实错读，调整 prompt、语言参数或模型筛选。 |
+| critical | 音频文件缺失 | 三秒英文短参考音色克隆 (`clone_3s_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ming3_05b_frontpad_t1_20261126/mlx_ming3_0_5b_8bit/clone_3s_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文参考音色克隆 (`clone_en_same`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ming3_05b_frontpad_t1_20261126/mlx_ming3_0_5b_8bit/clone_en_same.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文参考音色克隆 (`clone_zh_same`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ming3_05b_frontpad_t1_20261126/mlx_ming3_0_5b_8bit/clone_zh_same.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文愤怒情绪标签控制 (`control_emotion_angry`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/20261021_231227/mlx_ming3_0_5b_8bit/control_emotion_angry.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文情绪控制：愤怒 (`control_emotion_en_angry`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/gap_ming3_20261117/mlx_ming3_0_5b_8bit/control_emotion_en_angry.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文情绪控制：开心 (`control_emotion_en_happy`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/gap_ming3_20261117/mlx_ming3_0_5b_8bit/control_emotion_en_happy.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文情绪控制：悲伤 (`control_emotion_en_sad`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/gap_ming3_20261117/mlx_ming3_0_5b_8bit/control_emotion_en_sad.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文开心情绪标签控制 (`control_emotion_happy`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/20261021_231227/mlx_ming3_0_5b_8bit/control_emotion_happy.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文悲伤情绪标签控制 (`control_emotion_sad`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/20261021_231227/mlx_ming3_0_5b_8bit/control_emotion_sad.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文笑声副语言控制 (`control_token_laugh`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/gap_ming3_20261117/mlx_ming3_0_5b_8bit/control_token_laugh.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文近讲 ASMR 女声音色设计 (`control_voice_design_asmr`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/20261021_231227/mlx_ming3_0_5b_8bit/control_voice_design_asmr.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文儿童故事女声音色设计 (`control_voice_design_child`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/20261021_231227/mlx_ming3_0_5b_8bit/control_voice_design_child.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文缩写词朗读 (`core_en_acronyms`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/content_ext_20261116/mlx_ming3_0_5b_8bit/core_en_acronyms.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文日期、时间与单位朗读 (`core_en_date_units`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/content_ext_20261116/mlx_ming3_0_5b_8bit/core_en_date_units.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文同形异音词朗读 (`core_en_homographs`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/content_ext_20261116/mlx_ming3_0_5b_8bit/core_en_homographs.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文数字、时间与价格朗读 (`core_en_numbers`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/20261021_231227/mlx_ming3_0_5b_8bit/core_en_numbers.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文普通长句朗读 (`core_en_plain_long`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/content_ext_20261116/mlx_ming3_0_5b_8bit/core_en_plain_long.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 法语长句呼吸与音色稳定 (`core_fr_long_sentence`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/20261021_231227/mlx_ming3_0_5b_8bit/core_fr_long_sentence.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 日语汇率新闻朗读 (`core_ja_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/20261021_231227/mlx_ming3_0_5b_8bit/core_ja_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 韩语客服确认话术朗读 (`core_ko_customer`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/20261021_231227/mlx_ming3_0_5b_8bit/core_ko_customer.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 四川话日常沟通方言能力 (`core_sichuan_dialect`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/20261021_231227/mlx_ming3_0_5b_8bit/core_sichuan_dialect.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 粤语科普播客方言能力 (`core_yue_dialect`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/20261021_231227/mlx_ming3_0_5b_8bit/core_yue_dialect.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文地址与人名朗读 (`core_zh_address`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/content_ext_20261116/mlx_ming3_0_5b_8bit/core_zh_address.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文日期、时间与单位朗读 (`core_zh_date_units`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/content_ext_20261116/mlx_ming3_0_5b_8bit/core_zh_date_units.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中英混读品牌与订单号朗读 (`core_zh_en_codeswitch`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/20261021_231227/mlx_ming3_0_5b_8bit/core_zh_en_codeswitch.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文数字、时间与订单号朗读 (`core_zh_numbers`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/20261021_231227/mlx_ming3_0_5b_8bit/core_zh_numbers.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文普通长句朗读 (`core_zh_plain_long`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/content_ext_20261116/mlx_ming3_0_5b_8bit/core_zh_plain_long.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文多音字朗读 (`core_zh_polyphone`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/content_ext_20261116/mlx_ming3_0_5b_8bit/core_zh_polyphone.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文表演式参考音色克隆 (`scenema_clone_tarkin_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ming3_05b_frontpad_t1_20261126/mlx_ming3_0_5b_8bit/scenema_clone_tarkin_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文长文本角色连续性 (`scenema_longform_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/20261021_231227/mlx_ming3_0_5b_8bit/scenema_longform_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文长文本连续稳定性 (`stress_long_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/20261021_231227/mlx_ming3_0_5b_8bit/stress_long_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文长文本连续稳定性 (`stress_long_zh`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/20261021_231227/mlx_ming3_0_5b_8bit/stress_long_zh.wav | 重跑该样本并检查输出路径映射。 |
 
 ## mlx_ming3_tiny_7_9b_8bit
 
 | 严重度 | 分类 | 测试项 | 诊断 | 建议 |
 |---|---|---|---|---|
-| low | 生成过慢 | 英文同形异音词朗读 (`core_en_homographs`) | RTF=2.12，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
+| critical | 音频文件缺失 | 三秒英文短参考音色克隆 (`clone_3s_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ming3_tiny_moefast_t1_20261126/mlx_ming3_tiny_7_9b_8bit/clone_3s_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文参考音色克隆 (`clone_en_same`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ming3_tiny_moefast_t1_20261126/mlx_ming3_tiny_7_9b_8bit/clone_en_same.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文参考音色克隆 (`clone_zh_same`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ming3_tiny_moefast_t1_20261126/mlx_ming3_tiny_7_9b_8bit/clone_zh_same.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文愤怒情绪标签控制 (`control_emotion_angry`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ming3_tiny_moefast_t1_20261126/mlx_ming3_tiny_7_9b_8bit/control_emotion_angry.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文情绪控制：愤怒 (`control_emotion_en_angry`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ming3_tiny_moefast_t1_20261126/mlx_ming3_tiny_7_9b_8bit/control_emotion_en_angry.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文情绪控制：开心 (`control_emotion_en_happy`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ming3_tiny_moefast_t1_20261126/mlx_ming3_tiny_7_9b_8bit/control_emotion_en_happy.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文情绪控制：悲伤 (`control_emotion_en_sad`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ming3_tiny_moefast_t1_20261126/mlx_ming3_tiny_7_9b_8bit/control_emotion_en_sad.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文开心情绪标签控制 (`control_emotion_happy`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ming3_tiny_moefast_t1_20261126/mlx_ming3_tiny_7_9b_8bit/control_emotion_happy.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文悲伤情绪标签控制 (`control_emotion_sad`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ming3_tiny_moefast_t1_20261126/mlx_ming3_tiny_7_9b_8bit/control_emotion_sad.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文笑声副语言控制 (`control_token_laugh`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ming3_tiny_moefast_t1_20261126/mlx_ming3_tiny_7_9b_8bit/control_token_laugh.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文近讲 ASMR 女声音色设计 (`control_voice_design_asmr`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ming3_tiny_moefast_t1_20261126/mlx_ming3_tiny_7_9b_8bit/control_voice_design_asmr.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文儿童故事女声音色设计 (`control_voice_design_child`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ming3_tiny_moefast_t1_20261126/mlx_ming3_tiny_7_9b_8bit/control_voice_design_child.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文缩写词朗读 (`core_en_acronyms`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ming3_tiny_moefast_t1_20261126/mlx_ming3_tiny_7_9b_8bit/core_en_acronyms.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文日期、时间与单位朗读 (`core_en_date_units`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ming3_tiny_moefast_t1_20261126/mlx_ming3_tiny_7_9b_8bit/core_en_date_units.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文同形异音词朗读 (`core_en_homographs`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ming3_tiny_moefast_t1_20261126/mlx_ming3_tiny_7_9b_8bit/core_en_homographs.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文数字、时间与价格朗读 (`core_en_numbers`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ming3_tiny_moefast_t1_20261126/mlx_ming3_tiny_7_9b_8bit/core_en_numbers.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文普通长句朗读 (`core_en_plain_long`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ming3_tiny_moefast_t1_20261126/mlx_ming3_tiny_7_9b_8bit/core_en_plain_long.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 法语长句呼吸与音色稳定 (`core_fr_long_sentence`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ming3_tiny_moefast_t1_20261126/mlx_ming3_tiny_7_9b_8bit/core_fr_long_sentence.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 日语汇率新闻朗读 (`core_ja_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ming3_tiny_moefast_t1_20261126/mlx_ming3_tiny_7_9b_8bit/core_ja_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 韩语客服确认话术朗读 (`core_ko_customer`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ming3_tiny_moefast_t1_20261126/mlx_ming3_tiny_7_9b_8bit/core_ko_customer.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 四川话日常沟通方言能力 (`core_sichuan_dialect`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ming3_tiny_moefast_t1_20261126/mlx_ming3_tiny_7_9b_8bit/core_sichuan_dialect.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 粤语科普播客方言能力 (`core_yue_dialect`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ming3_tiny_moefast_t1_20261126/mlx_ming3_tiny_7_9b_8bit/core_yue_dialect.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文地址与人名朗读 (`core_zh_address`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ming3_tiny_moefast_t1_20261126/mlx_ming3_tiny_7_9b_8bit/core_zh_address.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文日期、时间与单位朗读 (`core_zh_date_units`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ming3_tiny_moefast_t1_20261126/mlx_ming3_tiny_7_9b_8bit/core_zh_date_units.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中英混读品牌与订单号朗读 (`core_zh_en_codeswitch`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ming3_tiny_moefast_t1_20261126/mlx_ming3_tiny_7_9b_8bit/core_zh_en_codeswitch.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文数字、时间与订单号朗读 (`core_zh_numbers`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ming3_tiny_moefast_t1_20261126/mlx_ming3_tiny_7_9b_8bit/core_zh_numbers.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文普通长句朗读 (`core_zh_plain_long`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ming3_tiny_moefast_t1_20261126/mlx_ming3_tiny_7_9b_8bit/core_zh_plain_long.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文多音字朗读 (`core_zh_polyphone`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ming3_tiny_moefast_t1_20261126/mlx_ming3_tiny_7_9b_8bit/core_zh_polyphone.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文表演式参考音色克隆 (`scenema_clone_tarkin_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ming3_tiny_moefast_t1_20261126/mlx_ming3_tiny_7_9b_8bit/scenema_clone_tarkin_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文长文本角色连续性 (`scenema_longform_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ming3_tiny_moefast_t1_20261126/mlx_ming3_tiny_7_9b_8bit/scenema_longform_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文长文本连续稳定性 (`stress_long_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ming3_tiny_moefast_t1_20261126/mlx_ming3_tiny_7_9b_8bit/stress_long_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文长文本连续稳定性 (`stress_long_zh`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ming3_tiny_moefast_t1_20261126/mlx_ming3_tiny_7_9b_8bit/stress_long_zh.wav | 重跑该样本并检查输出路径映射。 |
 
 ## mlx_moss_tts_local_transformer_v1_5
 
 | 严重度 | 分类 | 测试项 | 诊断 | 建议 |
 |---|---|---|---|---|
-| high | 内容严重错误 | ml th reading (`ml_th_reading`) | CER=0.9867，内容几乎不可对齐。 | 优先人工试听；若确认异常，修正语言/提示词/参考文本或从该模型能力边界移除。 |
-| high | 内容严重错误 | ml th reading (`ml_th_reading`) | CER=1.08，内容几乎不可对齐。 | 优先人工试听；若确认异常，修正语言/提示词/参考文本或从该模型能力边界移除。 |
-| medium | 内容错误偏高 | ml fa reading (`ml_fa_reading`) | CER=0.2，WER=0.3684。 | 复核 ASR 转写与音频；若音频确实错读，调整 prompt、语言参数或模型筛选。 |
-| medium | 内容错误偏高 | ml fi reading (`ml_fi_reading`) | CER=0.3537，WER=0.5714。 | 复核 ASR 转写与音频；若音频确实错读，调整 prompt、语言参数或模型筛选。 |
-| medium | 内容错误偏高 | ml sw reading (`ml_sw_reading`) | CER=0.0761，WER=0.5625。 | 复核 ASR 转写与音频；若音频确实错读，调整 prompt、语言参数或模型筛选。 |
-| medium | 内容错误偏高 | ml th reading (`ml_th_reading`) | CER=0.0，WER=1.0。 | 复核 ASR 转写与音频；若音频确实错读，调整 prompt、语言参数或模型筛选。 |
-| medium | 语速异常 | ml fi reading (`ml_fi_reading`) | 语速偏慢，约 0.8028 token/s，语速分 20.28。 | 复核音频是否过快/过慢；若确认，调整 speed/length/max-token 参数或把该样本标为模型语速控制缺陷。 |
-| medium | 语速异常 | ml th reading (`ml_th_reading`) | 语速偏慢，约 0.2232 token/s，语速分 0.0。 | 复核音频是否过快/过慢；若确认，调整 speed/length/max-token 参数或把该样本标为模型语速控制缺陷。 |
-| medium | 语速异常 | ml th reading (`ml_th_reading`) | 语速偏慢，约 0.1295 token/s，语速分 0.0。 | 复核音频是否过快/过慢；若确认，调整 speed/length/max-token 参数或把该样本标为模型语速控制缺陷。 |
-| medium | 语速异常 | ml th reading (`ml_th_reading`) | 语速偏慢，约 0.3378 token/s，语速分 0.0。 | 复核音频是否过快/过慢；若确认，调整 speed/length/max-token 参数或把该样本标为模型语速控制缺陷。 |
+| critical | 音频文件缺失 | 三秒英文短参考音色克隆 (`clone_3s_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_moss_tts_local_transformer_v1_5/clone_3s_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文参考音色克隆 (`clone_en_same`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_moss_tts_local_transformer_v1_5/clone_en_same.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 越南语参考音色克隆 (`clone_vi_same`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_moss_tts_local_transformer_v1_5/clone_vi_same.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文参考音色克隆 (`clone_zh_same`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_moss_tts_local_transformer_v1_5/clone_zh_same.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文十秒目标时长控制 (`control_duration_10s`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_moss_tts_local_transformer_v1_5/control_duration_10s.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文二十秒目标时长控制 (`control_duration_20s`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_moss_tts_local_transformer_v1_5/control_duration_20s.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文三秒目标时长控制 (`control_duration_3s`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_moss_tts_local_transformer_v1_5/control_duration_3s.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 阿拉伯语城市名与数字朗读 (`core_ar_names`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_moss_tts_local_transformer_v1_5/core_ar_names.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 德语清晰友好指令朗读 (`core_de_instruction`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_moss_tts_local_transformer_v1_5/core_de_instruction.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文缩写词朗读 (`core_en_acronyms`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/content_ext_20261116/mlx_moss_tts_local_transformer_v1_5/core_en_acronyms.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文日期、时间与单位朗读 (`core_en_date_units`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/content_ext_20261116/mlx_moss_tts_local_transformer_v1_5/core_en_date_units.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文同形异音词朗读 (`core_en_homographs`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/content_ext_20261116/mlx_moss_tts_local_transformer_v1_5/core_en_homographs.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文数字、时间与价格朗读 (`core_en_numbers`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_moss_tts_local_transformer_v1_5/v02_plus_vieneu_lux_scenema_20260610_091619__core_en_numbers.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文普通长句朗读 (`core_en_plain_long`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/content_ext_20261116/mlx_moss_tts_local_transformer_v1_5/core_en_plain_long.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 西语疑问句语调与停顿 (`core_es_question`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_moss_tts_local_transformer_v1_5/core_es_question.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 法语长句呼吸与音色稳定 (`core_fr_long_sentence`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_moss_tts_local_transformer_v1_5/core_fr_long_sentence.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 印地语金额、日期和姓名朗读 (`core_hi_amount`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_moss_tts_local_transformer_v1_5/core_hi_amount.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 日语汇率新闻朗读 (`core_ja_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_moss_tts_local_transformer_v1_5/core_ja_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 韩语客服确认话术朗读 (`core_ko_customer`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_moss_tts_local_transformer_v1_5/core_ko_customer.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 越南语无参考文本朗读 (`core_vi_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_moss_tts_local_transformer_v1_5/core_vi_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 粤语科普播客方言能力 (`core_yue_dialect`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_moss_tts_local_transformer_v1_5/core_yue_dialect.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文地址与人名朗读 (`core_zh_address`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/content_ext_20261116/mlx_moss_tts_local_transformer_v1_5/core_zh_address.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文日期、时间与单位朗读 (`core_zh_date_units`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/content_ext_20261116/mlx_moss_tts_local_transformer_v1_5/core_zh_date_units.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中英混读品牌与订单号朗读 (`core_zh_en_codeswitch`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/moss_tokfix_20261117/mlx_moss_tts_local_transformer_v1_5/core_zh_en_codeswitch.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文数字、时间与订单号朗读 (`core_zh_numbers`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_moss_tts_local_transformer_v1_5/v02_plus_vieneu_lux_scenema_20260610_091619__core_zh_numbers.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文普通长句朗读 (`core_zh_plain_long`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/content_ext_20261116/mlx_moss_tts_local_transformer_v1_5/core_zh_plain_long.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文多音字朗读 (`core_zh_polyphone`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/content_ext_20261116/mlx_moss_tts_local_transformer_v1_5/core_zh_polyphone.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml cs reading (`ml_cs_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext3_20261116/mlx_moss_tts_local_transformer_v1_5/ml_cs_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml da reading (`ml_da_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext3_20261116/mlx_moss_tts_local_transformer_v1_5/ml_da_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml el reading (`ml_el_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext6_moss_capfix_20261116/mlx_moss_tts_local_transformer_v1_5/ml_el_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml fa reading (`ml_fa_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext3_20261116/mlx_moss_tts_local_transformer_v1_5/ml_fa_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml fi reading (`ml_fi_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext6_moss_capfix_20261116/mlx_moss_tts_local_transformer_v1_5/ml_fi_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml he reading (`ml_he_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext6_moss_capfix_20261116/mlx_moss_tts_local_transformer_v1_5/ml_he_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml hu reading (`ml_hu_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext3_20261116/mlx_moss_tts_local_transformer_v1_5/ml_hu_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml it reading (`ml_it_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext3_20261116/mlx_moss_tts_local_transformer_v1_5/ml_it_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml mk reading (`ml_mk_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext3_20261116/mlx_moss_tts_local_transformer_v1_5/ml_mk_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml ms reading (`ml_ms_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext3_20261116/mlx_moss_tts_local_transformer_v1_5/ml_ms_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml nl reading (`ml_nl_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext3_20261116/mlx_moss_tts_local_transformer_v1_5/ml_nl_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml pl reading (`ml_pl_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext3_20261116/mlx_moss_tts_local_transformer_v1_5/ml_pl_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml pt reading (`ml_pt_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext3_20261116/mlx_moss_tts_local_transformer_v1_5/ml_pt_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml ro reading (`ml_ro_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext3_20261116/mlx_moss_tts_local_transformer_v1_5/ml_ro_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml ru reading (`ml_ru_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext3_20261116/mlx_moss_tts_local_transformer_v1_5/ml_ru_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml sv reading (`ml_sv_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext3_20261116/mlx_moss_tts_local_transformer_v1_5/ml_sv_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml sw reading (`ml_sw_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext3_20261116/mlx_moss_tts_local_transformer_v1_5/ml_sw_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml th reading (`ml_th_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/moss_tokfix_20261117/mlx_moss_tts_local_transformer_v1_5/ml_th_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml tr reading (`ml_tr_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext3_20261116/mlx_moss_tts_local_transformer_v1_5/ml_tr_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | MOSS 中文显式停顿标记 (`moss_pause_markup_zh`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_moss_tts_local_transformer_v1_5/moss_pause_markup_zh.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文表演式参考音色克隆 (`scenema_clone_tarkin_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_moss_tts_local_transformer_v1_5/scenema_clone_tarkin_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文长文本角色连续性 (`scenema_longform_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_moss_tts_local_transformer_v1_5/scenema_longform_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文参考音色说西语克隆 (`scenema_polyglot_obama_es`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_moss_tts_local_transformer_v1_5/scenema_polyglot_obama_es.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文长文本连续稳定性 (`stress_long_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_moss_tts_local_transformer_v1_5/stress_long_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文长文本连续稳定性 (`stress_long_zh`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_moss_tts_local_transformer_v1_5/stress_long_zh.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文参考音色说日语克隆 (`xling_en_to_ja`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_moss_tts_local_transformer_v1_5/xling_en_to_ja.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文参考音色说中文克隆 (`xling_en_to_zh`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_moss_tts_local_transformer_v1_5/xling_en_to_zh.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文参考音色说英文克隆 (`xling_zh_to_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_moss_tts_local_transformer_v1_5/xling_zh_to_en.wav | 重跑该样本并检查输出路径映射。 |
 
 ## mlx_moss_tts_v15_8b_8bit
 
 | 严重度 | 分类 | 测试项 | 诊断 | 建议 |
 |---|---|---|---|---|
-| medium | 内容错误偏高 | ml fa reading (`ml_fa_reading`) | CER=0.1429，WER=0.3684。 | 复核 ASR 转写与音频；若音频确实错读，调整 prompt、语言参数或模型筛选。 |
-| medium | 内容错误偏高 | ml mk reading (`ml_mk_reading`) | CER=0.2048，WER=0.5。 | 复核 ASR 转写与音频；若音频确实错读，调整 prompt、语言参数或模型筛选。 |
-| medium | 内容错误偏高 | ml sv reading (`ml_sv_reading`) | CER=0.15，WER=0.4706。 | 复核 ASR 转写与音频；若音频确实错读，调整 prompt、语言参数或模型筛选。 |
-| medium | 内容错误偏高 | ml sw reading (`ml_sw_reading`) | CER=0.0761，WER=0.625。 | 复核 ASR 转写与音频；若音频确实错读，调整 prompt、语言参数或模型筛选。 |
-| medium | 内容错误偏高 | ml th reading (`ml_th_reading`) | CER=0.0，WER=1.0。 | 复核 ASR 转写与音频；若音频确实错读，调整 prompt、语言参数或模型筛选。 |
-| medium | 语速异常 | ml th reading (`ml_th_reading`) | 语速偏慢，约 0.2577 token/s，语速分 0.0。 | 复核音频是否过快/过慢；若确认，调整 speed/length/max-token 参数或把该样本标为模型语速控制缺陷。 |
-| medium | 语速异常 | ml tr reading (`ml_tr_reading`) | 语速偏慢，约 1.0031 token/s，语速分 40.31。 | 复核音频是否过快/过慢；若确认，调整 speed/length/max-token 参数或把该样本标为模型语速控制缺陷。 |
-| medium | 疑似底噪/杂音 | ml nl reading (`ml_nl_reading`) | 噪声底约 -31.686 dBFS，语音/底噪差约 16.241 dB。 | 优先试听确认是否有持续底噪、嗡声或电流声；若确认，检查 vocoder、参考音频清洗和后处理增益。 |
-| low | 生成过慢 | 三秒英文短参考音色克隆 (`clone_3s_en`) | RTF=2.2954，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 英文参考音色克隆 (`clone_en_same`) | RTF=2.5565，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 中文参考音色克隆 (`clone_zh_same`) | RTF=2.2234，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 阿拉伯语城市名与数字朗读 (`core_ar_names`) | RTF=2.0659，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 西语疑问句语调与停顿 (`core_es_question`) | RTF=2.0189，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 中文数字、时间与订单号朗读 (`core_zh_numbers`) | RTF=4.0733，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | ml it reading (`ml_it_reading`) | RTF=3.2181，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 英文表演式参考音色克隆 (`scenema_clone_tarkin_en`) | RTF=2.8318，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 英文参考音色说西语克隆 (`scenema_polyglot_obama_es`) | RTF=2.5489，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 英文参考音色说日语克隆 (`xling_en_to_ja`) | RTF=2.414，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 英文参考音色说中文克隆 (`xling_en_to_zh`) | RTF=2.648，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
-| low | 生成过慢 | 中文参考音色说英文克隆 (`xling_zh_to_en`) | RTF=2.6725，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
+| critical | 音频文件缺失 | 三秒英文短参考音色克隆 (`clone_3s_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/tier2_20261128/mlx_moss_tts_v15_8b_8bit/clone_3s_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文参考音色克隆 (`clone_en_same`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/tier2_20261128/mlx_moss_tts_v15_8b_8bit/clone_en_same.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 越南语参考音色克隆 (`clone_vi_same`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/tier2_20261128/mlx_moss_tts_v15_8b_8bit/clone_vi_same.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文参考音色克隆 (`clone_zh_same`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/tier2_20261128/mlx_moss_tts_v15_8b_8bit/clone_zh_same.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 阿拉伯语城市名与数字朗读 (`core_ar_names`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/tier2_20261128/mlx_moss_tts_v15_8b_8bit/core_ar_names.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 德语清晰友好指令朗读 (`core_de_instruction`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/tier2_20261128/mlx_moss_tts_v15_8b_8bit/core_de_instruction.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文缩写词朗读 (`core_en_acronyms`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/tier2_20261128/mlx_moss_tts_v15_8b_8bit/core_en_acronyms.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文日期、时间与单位朗读 (`core_en_date_units`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/tier2_20261128/mlx_moss_tts_v15_8b_8bit/core_en_date_units.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文同形异音词朗读 (`core_en_homographs`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/tier2_20261128/mlx_moss_tts_v15_8b_8bit/core_en_homographs.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文数字、时间与价格朗读 (`core_en_numbers`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/tier2_20261128/mlx_moss_tts_v15_8b_8bit/core_en_numbers.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文普通长句朗读 (`core_en_plain_long`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/tier2_20261128/mlx_moss_tts_v15_8b_8bit/core_en_plain_long.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 西语疑问句语调与停顿 (`core_es_question`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/tier2_20261128/mlx_moss_tts_v15_8b_8bit/core_es_question.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 法语长句呼吸与音色稳定 (`core_fr_long_sentence`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/tier2_20261128/mlx_moss_tts_v15_8b_8bit/core_fr_long_sentence.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 印地语金额、日期和姓名朗读 (`core_hi_amount`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/tier2_20261128/mlx_moss_tts_v15_8b_8bit/core_hi_amount.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 日语汇率新闻朗读 (`core_ja_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/tier2_20261128/mlx_moss_tts_v15_8b_8bit/core_ja_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 韩语客服确认话术朗读 (`core_ko_customer`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/tier2_20261128/mlx_moss_tts_v15_8b_8bit/core_ko_customer.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 越南语无参考文本朗读 (`core_vi_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/tier2_20261128/mlx_moss_tts_v15_8b_8bit/core_vi_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 粤语科普播客方言能力 (`core_yue_dialect`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/tier2_20261128/mlx_moss_tts_v15_8b_8bit/core_yue_dialect.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文地址与人名朗读 (`core_zh_address`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/tier2_20261128/mlx_moss_tts_v15_8b_8bit/core_zh_address.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文日期、时间与单位朗读 (`core_zh_date_units`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/tier2_20261128/mlx_moss_tts_v15_8b_8bit/core_zh_date_units.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中英混读品牌与订单号朗读 (`core_zh_en_codeswitch`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/tier2_20261128/mlx_moss_tts_v15_8b_8bit/core_zh_en_codeswitch.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文数字、时间与订单号朗读 (`core_zh_numbers`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/tier2_20261128/mlx_moss_tts_v15_8b_8bit/core_zh_numbers.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文普通长句朗读 (`core_zh_plain_long`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/tier2_20261128/mlx_moss_tts_v15_8b_8bit/core_zh_plain_long.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文多音字朗读 (`core_zh_polyphone`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/tier2_20261128/mlx_moss_tts_v15_8b_8bit/core_zh_polyphone.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml cs reading (`ml_cs_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/tier2_20261128/mlx_moss_tts_v15_8b_8bit/ml_cs_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml da reading (`ml_da_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/tier2_20261128/mlx_moss_tts_v15_8b_8bit/ml_da_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml el reading (`ml_el_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/tier2_20261128/mlx_moss_tts_v15_8b_8bit/ml_el_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml fa reading (`ml_fa_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/tier2_20261128/mlx_moss_tts_v15_8b_8bit/ml_fa_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml fi reading (`ml_fi_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/tier2_20261128/mlx_moss_tts_v15_8b_8bit/ml_fi_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml fil reading (`ml_fil_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/tier2_20261128/mlx_moss_tts_v15_8b_8bit/ml_fil_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml he reading (`ml_he_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/tier2_20261128/mlx_moss_tts_v15_8b_8bit/ml_he_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml hu reading (`ml_hu_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/tier2_20261128/mlx_moss_tts_v15_8b_8bit/ml_hu_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml it reading (`ml_it_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/tier2_20261128/mlx_moss_tts_v15_8b_8bit/ml_it_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml mk reading (`ml_mk_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/tier2_20261128/mlx_moss_tts_v15_8b_8bit/ml_mk_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml ms reading (`ml_ms_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/tier2_20261128/mlx_moss_tts_v15_8b_8bit/ml_ms_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml nl reading (`ml_nl_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/tier2_20261128/mlx_moss_tts_v15_8b_8bit/ml_nl_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml pl reading (`ml_pl_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/tier2_20261128/mlx_moss_tts_v15_8b_8bit/ml_pl_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml pt reading (`ml_pt_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/tier2_20261128/mlx_moss_tts_v15_8b_8bit/ml_pt_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml ro reading (`ml_ro_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/tier2_20261128/mlx_moss_tts_v15_8b_8bit/ml_ro_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml ru reading (`ml_ru_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/tier2_20261128/mlx_moss_tts_v15_8b_8bit/ml_ru_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml sv reading (`ml_sv_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/tier2_20261128/mlx_moss_tts_v15_8b_8bit/ml_sv_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml sw reading (`ml_sw_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/tier2_20261128/mlx_moss_tts_v15_8b_8bit/ml_sw_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml th reading (`ml_th_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/tier2_20261128/mlx_moss_tts_v15_8b_8bit/ml_th_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml tr reading (`ml_tr_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/tier2_20261128/mlx_moss_tts_v15_8b_8bit/ml_tr_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文表演式参考音色克隆 (`scenema_clone_tarkin_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/tier2_20261128/mlx_moss_tts_v15_8b_8bit/scenema_clone_tarkin_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文长文本角色连续性 (`scenema_longform_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/tier2_20261128/mlx_moss_tts_v15_8b_8bit/scenema_longform_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文参考音色说西语克隆 (`scenema_polyglot_obama_es`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/tier2_20261128/mlx_moss_tts_v15_8b_8bit/scenema_polyglot_obama_es.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文长文本连续稳定性 (`stress_long_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/tier2_20261128/mlx_moss_tts_v15_8b_8bit/stress_long_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文长文本连续稳定性 (`stress_long_zh`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/tier2_20261128/mlx_moss_tts_v15_8b_8bit/stress_long_zh.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文参考音色说日语克隆 (`xling_en_to_ja`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/tier2_20261128/mlx_moss_tts_v15_8b_8bit/xling_en_to_ja.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文参考音色说中文克隆 (`xling_en_to_zh`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/tier2_20261128/mlx_moss_tts_v15_8b_8bit/xling_en_to_zh.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文参考音色说英文克隆 (`xling_zh_to_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/tier2_20261128/mlx_moss_tts_v15_8b_8bit/xling_zh_to_en.wav | 重跑该样本并检查输出路径映射。 |
 
 ## mlx_omnivoice_8bit_trim60
 
 | 严重度 | 分类 | 测试项 | 诊断 | 建议 |
 |---|---|---|---|---|
-| medium | 时长控制偏差 | 中文十秒目标时长控制 (`control_duration_10s`) | 目标时长偏差 0.379，生成时长 6.21s。 | 检查时长控制参数是否被 adapter 传入，必要时按模型支持情况拆分为控制测试或边界外测试。 |
-| medium | 内容错误偏高 | 中文二十秒目标时长控制 (`control_duration_20s`) | CER=0.3，WER=0.3。 | 复核 ASR 转写与音频；若音频确实错读，调整 prompt、语言参数或模型筛选。 |
-| medium | 内容错误偏高 | 中文近讲 ASMR 女声音色设计 (`control_voice_design_asmr`) | CER=0.375，WER=0.3333。 | 复核 ASR 转写与音频；若音频确实错读，调整 prompt、语言参数或模型筛选。 |
-| medium | 内容错误偏高 | ml fa reading (`ml_fa_reading`) | CER=0.1286，WER=0.3684。 | 复核 ASR 转写与音频；若音频确实错读，调整 prompt、语言参数或模型筛选。 |
-| medium | 内容错误偏高 | ml sw reading (`ml_sw_reading`) | CER=0.0435，WER=0.375。 | 复核 ASR 转写与音频；若音频确实错读，调整 prompt、语言参数或模型筛选。 |
-| medium | 内容错误偏高 | ml te reading (`ml_te_reading`) | CER=0.1765，WER=0.8182。 | 复核 ASR 转写与音频；若音频确实错读，调整 prompt、语言参数或模型筛选。 |
-| medium | 内容错误偏高 | ml th reading (`ml_th_reading`) | CER=0.0，WER=1.0。 | 复核 ASR 转写与音频；若音频确实错读，调整 prompt、语言参数或模型筛选。 |
-| medium | 内容错误偏高 | 英文参考音色说西语克隆 (`scenema_polyglot_obama_es`) | CER=0.4545，WER=0.5455。 | 复核 ASR 转写与音频；若音频确实错读，调整 prompt、语言参数或模型筛选。 |
-| medium | 内容错误偏高 | 英文参考音色说日语克隆 (`xling_en_to_ja`) | CER=0.4571，WER=0.4571。 | 复核 ASR 转写与音频；若音频确实错读，调整 prompt、语言参数或模型筛选。 |
-| medium | 内容错误偏高 | 中文参考音色说英文克隆 (`xling_zh_to_en`) | CER=0.25，WER=0.4167。 | 复核 ASR 转写与音频；若音频确实错读，调整 prompt、语言参数或模型筛选。 |
-| medium | 语速异常 | ml th reading (`ml_th_reading`) | 语速偏慢，约 0.3546 token/s，语速分 0.0。 | 复核音频是否过快/过慢；若确认，调整 speed/length/max-token 参数或把该样本标为模型语速控制缺陷。 |
-| medium | 疑似底噪/杂音 | ml ta reading (`ml_ta_reading`) | 噪声底约 -29.467 dBFS，语音/底噪差约 13.753 dB。 | 优先试听确认是否有持续底噪、嗡声或电流声；若确认，检查 vocoder、参考音频清洗和后处理增益。 |
+| critical | 音频文件缺失 | 三秒英文短参考音色克隆 (`clone_3s_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_8bit_trim60/clone_3s_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文参考音色克隆 (`clone_en_same`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_8bit_trim60/clone_en_same.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 越南语参考音色克隆 (`clone_vi_same`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_8bit_trim60/clone_vi_same.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文参考音色克隆 (`clone_zh_same`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_8bit_trim60/clone_zh_same.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文十秒目标时长控制 (`control_duration_10s`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_8bit_trim60/control_duration_10s.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文二十秒目标时长控制 (`control_duration_20s`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_8bit_trim60/control_duration_20s.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文三秒目标时长控制 (`control_duration_3s`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_8bit_trim60/control_duration_3s.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文笑声副语言控制 (`control_token_laugh`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_8bit_trim60/control_token_laugh.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文近讲 ASMR 女声音色设计 (`control_voice_design_asmr`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_8bit_trim60/control_voice_design_asmr.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文儿童故事女声音色设计 (`control_voice_design_child`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_8bit_trim60/control_voice_design_child.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 阿拉伯语城市名与数字朗读 (`core_ar_names`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_8bit_trim60/core_ar_names.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 德语清晰友好指令朗读 (`core_de_instruction`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_8bit_trim60/core_de_instruction.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文缩写词朗读 (`core_en_acronyms`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_8bit_trim60/core_en_acronyms.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文日期、时间与单位朗读 (`core_en_date_units`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_8bit_trim60/core_en_date_units.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文同形异音词朗读 (`core_en_homographs`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_8bit_trim60/core_en_homographs.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文数字、时间与价格朗读 (`core_en_numbers`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_8bit_trim60/core_en_numbers.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文普通长句朗读 (`core_en_plain_long`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_8bit_trim60/core_en_plain_long.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 西语疑问句语调与停顿 (`core_es_question`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_8bit_trim60/core_es_question.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 法语长句呼吸与音色稳定 (`core_fr_long_sentence`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_8bit_trim60/core_fr_long_sentence.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 印地语金额、日期和姓名朗读 (`core_hi_amount`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_8bit_trim60/core_hi_amount.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 日语汇率新闻朗读 (`core_ja_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_8bit_trim60/core_ja_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 韩语客服确认话术朗读 (`core_ko_customer`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_8bit_trim60/core_ko_customer.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 四川话日常沟通方言能力 (`core_sichuan_dialect`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_8bit_trim60/core_sichuan_dialect.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 越南语无参考文本朗读 (`core_vi_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_8bit_trim60/core_vi_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 粤语科普播客方言能力 (`core_yue_dialect`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_8bit_trim60/core_yue_dialect.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文地址与人名朗读 (`core_zh_address`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_8bit_trim60/core_zh_address.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文日期、时间与单位朗读 (`core_zh_date_units`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_8bit_trim60/core_zh_date_units.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中英混读品牌与订单号朗读 (`core_zh_en_codeswitch`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_8bit_trim60/core_zh_en_codeswitch.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文数字、时间与订单号朗读 (`core_zh_numbers`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_8bit_trim60/core_zh_numbers.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文普通长句朗读 (`core_zh_plain_long`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_8bit_trim60/core_zh_plain_long.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文多音字朗读 (`core_zh_polyphone`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_8bit_trim60/core_zh_polyphone.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml bg reading (`ml_bg_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_8bit_trim60/ml_bg_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml cs reading (`ml_cs_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_8bit_trim60/ml_cs_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml da reading (`ml_da_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_8bit_trim60/ml_da_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml el reading (`ml_el_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_8bit_trim60/ml_el_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml et reading (`ml_et_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_8bit_trim60/ml_et_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml fa reading (`ml_fa_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_8bit_trim60/ml_fa_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml fi reading (`ml_fi_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_8bit_trim60/ml_fi_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml fil reading (`ml_fil_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_8bit_trim60/ml_fil_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml he reading (`ml_he_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_8bit_trim60/ml_he_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml hr reading (`ml_hr_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_8bit_trim60/ml_hr_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml hu reading (`ml_hu_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_8bit_trim60/ml_hu_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml id reading (`ml_id_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_8bit_trim60/ml_id_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml it reading (`ml_it_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_8bit_trim60/ml_it_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml lt reading (`ml_lt_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_8bit_trim60/ml_lt_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml lv reading (`ml_lv_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_8bit_trim60/ml_lv_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml mk reading (`ml_mk_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_8bit_trim60/ml_mk_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml ms reading (`ml_ms_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_8bit_trim60/ml_ms_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml nl reading (`ml_nl_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_8bit_trim60/ml_nl_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml no reading (`ml_no_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_8bit_trim60/ml_no_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml pl reading (`ml_pl_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_8bit_trim60/ml_pl_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml pt reading (`ml_pt_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_8bit_trim60/ml_pt_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml ro reading (`ml_ro_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_8bit_trim60/ml_ro_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml ru reading (`ml_ru_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_8bit_trim60/ml_ru_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml sk reading (`ml_sk_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_8bit_trim60/ml_sk_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml sl reading (`ml_sl_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_8bit_trim60/ml_sl_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml sv reading (`ml_sv_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_8bit_trim60/ml_sv_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml sw reading (`ml_sw_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_8bit_trim60/ml_sw_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml ta reading (`ml_ta_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_8bit_trim60/ml_ta_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml te reading (`ml_te_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_8bit_trim60/ml_te_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml th reading (`ml_th_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_8bit_trim60/ml_th_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml tr reading (`ml_tr_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_8bit_trim60/ml_tr_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml uk reading (`ml_uk_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_8bit_trim60/ml_uk_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文表演式参考音色克隆 (`scenema_clone_tarkin_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_8bit_trim60/scenema_clone_tarkin_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文长文本角色连续性 (`scenema_longform_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_8bit_trim60/scenema_longform_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文参考音色说西语克隆 (`scenema_polyglot_obama_es`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_8bit_trim60/scenema_polyglot_obama_es.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文长文本连续稳定性 (`stress_long_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_8bit_trim60/stress_long_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文长文本连续稳定性 (`stress_long_zh`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_8bit_trim60/stress_long_zh.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文参考音色说日语克隆 (`xling_en_to_ja`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_8bit_trim60/xling_en_to_ja.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文参考音色说中文克隆 (`xling_en_to_zh`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_8bit_trim60/xling_en_to_zh.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文参考音色说英文克隆 (`xling_zh_to_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_8bit_trim60/xling_zh_to_en.wav | 重跑该样本并检查输出路径映射。 |
 
 ## mlx_omnivoice_vietnamese_8bit
 
 | 严重度 | 分类 | 测试项 | 诊断 | 建议 |
 |---|---|---|---|---|
-| medium | 时长控制偏差 | 中文二十秒目标时长控制 (`control_duration_20s`) | 目标时长偏差 0.556，生成时长 8.87s。 | 检查时长控制参数是否被 adapter 传入，必要时按模型支持情况拆分为控制测试或边界外测试。 |
-| medium | 内容错误偏高 | ml sw reading (`ml_sw_reading`) | CER=0.0435，WER=0.375。 | 复核 ASR 转写与音频；若音频确实错读，调整 prompt、语言参数或模型筛选。 |
-| medium | 内容错误偏高 | ml te reading (`ml_te_reading`) | CER=0.0882，WER=0.6364。 | 复核 ASR 转写与音频；若音频确实错读，调整 prompt、语言参数或模型筛选。 |
-| medium | 内容错误偏高 | ml th reading (`ml_th_reading`) | CER=0.0，WER=1.0。 | 复核 ASR 转写与音频；若音频确实错读，调整 prompt、语言参数或模型筛选。 |
-| medium | 语速异常 | ml th reading (`ml_th_reading`) | 语速偏慢，约 0.3484 token/s，语速分 0.0。 | 复核音频是否过快/过慢；若确认，调整 speed/length/max-token 参数或把该样本标为模型语速控制缺陷。 |
+| critical | 音频文件缺失 | 三秒英文短参考音色克隆 (`clone_3s_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_vietnamese_8bit/clone_3s_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文参考音色克隆 (`clone_en_same`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_vietnamese_8bit/clone_en_same.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 越南语参考音色克隆 (`clone_vi_same`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_vietnamese_8bit/clone_vi_same.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文参考音色克隆 (`clone_zh_same`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_vietnamese_8bit/clone_zh_same.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文十秒目标时长控制 (`control_duration_10s`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_vietnamese_8bit/control_duration_10s.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文二十秒目标时长控制 (`control_duration_20s`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_vietnamese_8bit/control_duration_20s.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文三秒目标时长控制 (`control_duration_3s`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_vietnamese_8bit/control_duration_3s.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文笑声副语言控制 (`control_token_laugh`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_vietnamese_8bit/control_token_laugh.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文近讲 ASMR 女声音色设计 (`control_voice_design_asmr`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_vietnamese_8bit/control_voice_design_asmr.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文儿童故事女声音色设计 (`control_voice_design_child`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_vietnamese_8bit/control_voice_design_child.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 阿拉伯语城市名与数字朗读 (`core_ar_names`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_vietnamese_8bit/core_ar_names.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 德语清晰友好指令朗读 (`core_de_instruction`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_vietnamese_8bit/core_de_instruction.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文缩写词朗读 (`core_en_acronyms`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_vietnamese_8bit/core_en_acronyms.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文日期、时间与单位朗读 (`core_en_date_units`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_vietnamese_8bit/core_en_date_units.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文同形异音词朗读 (`core_en_homographs`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_vietnamese_8bit/core_en_homographs.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文数字、时间与价格朗读 (`core_en_numbers`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_vietnamese_8bit/core_en_numbers.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文普通长句朗读 (`core_en_plain_long`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_vietnamese_8bit/core_en_plain_long.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 西语疑问句语调与停顿 (`core_es_question`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_vietnamese_8bit/core_es_question.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 法语长句呼吸与音色稳定 (`core_fr_long_sentence`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_vietnamese_8bit/core_fr_long_sentence.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 印地语金额、日期和姓名朗读 (`core_hi_amount`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_vietnamese_8bit/core_hi_amount.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 日语汇率新闻朗读 (`core_ja_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_vietnamese_8bit/core_ja_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 韩语客服确认话术朗读 (`core_ko_customer`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_vietnamese_8bit/core_ko_customer.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 四川话日常沟通方言能力 (`core_sichuan_dialect`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_vietnamese_8bit/core_sichuan_dialect.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 越南语无参考文本朗读 (`core_vi_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_vietnamese_8bit/core_vi_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 粤语科普播客方言能力 (`core_yue_dialect`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_vietnamese_8bit/core_yue_dialect.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文地址与人名朗读 (`core_zh_address`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_vietnamese_8bit/core_zh_address.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文日期、时间与单位朗读 (`core_zh_date_units`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_vietnamese_8bit/core_zh_date_units.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中英混读品牌与订单号朗读 (`core_zh_en_codeswitch`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_vietnamese_8bit/core_zh_en_codeswitch.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文数字、时间与订单号朗读 (`core_zh_numbers`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_vietnamese_8bit/core_zh_numbers.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文普通长句朗读 (`core_zh_plain_long`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_vietnamese_8bit/core_zh_plain_long.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文多音字朗读 (`core_zh_polyphone`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_vietnamese_8bit/core_zh_polyphone.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml bg reading (`ml_bg_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_vietnamese_8bit/ml_bg_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml cs reading (`ml_cs_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_vietnamese_8bit/ml_cs_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml da reading (`ml_da_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_vietnamese_8bit/ml_da_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml el reading (`ml_el_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_vietnamese_8bit/ml_el_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml et reading (`ml_et_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_vietnamese_8bit/ml_et_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml fa reading (`ml_fa_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_vietnamese_8bit/ml_fa_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml fi reading (`ml_fi_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_vietnamese_8bit/ml_fi_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml fil reading (`ml_fil_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_vietnamese_8bit/ml_fil_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml he reading (`ml_he_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_vietnamese_8bit/ml_he_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml hr reading (`ml_hr_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_vietnamese_8bit/ml_hr_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml hu reading (`ml_hu_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_vietnamese_8bit/ml_hu_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml id reading (`ml_id_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_vietnamese_8bit/ml_id_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml it reading (`ml_it_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_vietnamese_8bit/ml_it_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml lt reading (`ml_lt_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_vietnamese_8bit/ml_lt_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml lv reading (`ml_lv_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_vietnamese_8bit/ml_lv_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml mk reading (`ml_mk_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_vietnamese_8bit/ml_mk_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml ms reading (`ml_ms_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_vietnamese_8bit/ml_ms_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml nl reading (`ml_nl_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_vietnamese_8bit/ml_nl_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml no reading (`ml_no_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_vietnamese_8bit/ml_no_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml pl reading (`ml_pl_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_vietnamese_8bit/ml_pl_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml pt reading (`ml_pt_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_vietnamese_8bit/ml_pt_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml ro reading (`ml_ro_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_vietnamese_8bit/ml_ro_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml ru reading (`ml_ru_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_vietnamese_8bit/ml_ru_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml sk reading (`ml_sk_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_vietnamese_8bit/ml_sk_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml sl reading (`ml_sl_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_vietnamese_8bit/ml_sl_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml sv reading (`ml_sv_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_vietnamese_8bit/ml_sv_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml sw reading (`ml_sw_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_vietnamese_8bit/ml_sw_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml ta reading (`ml_ta_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_vietnamese_8bit/ml_ta_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml te reading (`ml_te_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_vietnamese_8bit/ml_te_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml th reading (`ml_th_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_vietnamese_8bit/ml_th_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml tr reading (`ml_tr_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_vietnamese_8bit/ml_tr_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml uk reading (`ml_uk_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_vietnamese_8bit/ml_uk_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文表演式参考音色克隆 (`scenema_clone_tarkin_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_vietnamese_8bit/scenema_clone_tarkin_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文长文本角色连续性 (`scenema_longform_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_vietnamese_8bit/scenema_longform_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文参考音色说西语克隆 (`scenema_polyglot_obama_es`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_vietnamese_8bit/scenema_polyglot_obama_es.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文长文本连续稳定性 (`stress_long_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_vietnamese_8bit/stress_long_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文长文本连续稳定性 (`stress_long_zh`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_vietnamese_8bit/stress_long_zh.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文参考音色说日语克隆 (`xling_en_to_ja`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_vietnamese_8bit/xling_en_to_ja.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文参考音色说中文克隆 (`xling_en_to_zh`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_vietnamese_8bit/xling_en_to_zh.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文参考音色说英文克隆 (`xling_zh_to_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/omni_t5_20261203/mlx_omnivoice_vietnamese_8bit/xling_zh_to_en.wav | 重跑该样本并检查输出路径映射。 |
 
 ## mlx_pocket_tts_v4
 
 | 严重度 | 分类 | 测试项 | 诊断 | 建议 |
 |---|---|---|---|---|
-| high | 内容严重错误 | ml nl reading (`ml_nl_reading`) | CER=0.9565，内容几乎不可对齐。 | 优先人工试听；若确认异常，修正语言/提示词/参考文本或从该模型能力边界移除。 |
-| medium | 内容错误偏高 | 法语长句呼吸与音色稳定 (`core_fr_long_sentence`) | CER=0.3889，WER=0.5625。 | 复核 ASR 转写与音频；若音频确实错读，调整 prompt、语言参数或模型筛选。 |
-| medium | 语速异常 | ml nl reading (`ml_nl_reading`) | 语速偏慢，约 0.9615 token/s，语速分 36.15。 | 复核音频是否过快/过慢；若确认，调整 speed/length/max-token 参数或把该样本标为模型语速控制缺陷。 |
-| medium | 疑似底噪/杂音 | ml nl reading (`ml_nl_reading`) | 噪声底约 -21.885 dBFS，语音/底噪差约 4.296 dB。 | 优先试听确认是否有持续底噪、嗡声或电流声；若确认，检查 vocoder、参考音频清洗和后处理增益。 |
+| critical | 音频文件缺失 | 三秒英文短参考音色克隆 (`clone_3s_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/pocketv4_24l_20261118/mlx_pocket_tts_v4/clone_3s_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文参考音色克隆 (`clone_en_same`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/pocketv4_24l_20261118/mlx_pocket_tts_v4/clone_en_same.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 德语清晰友好指令朗读 (`core_de_instruction`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/pocketv4_24l_20261118/mlx_pocket_tts_v4/core_de_instruction.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文缩写词朗读 (`core_en_acronyms`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/pocketv4_24l_20261118/mlx_pocket_tts_v4/core_en_acronyms.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文日期、时间与单位朗读 (`core_en_date_units`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/pocketv4_24l_20261118/mlx_pocket_tts_v4/core_en_date_units.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文同形异音词朗读 (`core_en_homographs`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/pocketv4_24l_20261118/mlx_pocket_tts_v4/core_en_homographs.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文数字、时间与价格朗读 (`core_en_numbers`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/pocketv4_24l_20261118/mlx_pocket_tts_v4/core_en_numbers.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文普通长句朗读 (`core_en_plain_long`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/pocketv4_24l_20261118/mlx_pocket_tts_v4/core_en_plain_long.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 西语疑问句语调与停顿 (`core_es_question`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/pocketv4_24l_20261118/mlx_pocket_tts_v4/core_es_question.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 法语长句呼吸与音色稳定 (`core_fr_long_sentence`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/pocketv4_24l_20261118/mlx_pocket_tts_v4/core_fr_long_sentence.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml it reading (`ml_it_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/pocketv4_24l_20261118/mlx_pocket_tts_v4/ml_it_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml nl reading (`ml_nl_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/pocketv4_24l_20261118/mlx_pocket_tts_v4/ml_nl_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml pt reading (`ml_pt_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/pocketv4_24l_20261118/mlx_pocket_tts_v4/ml_pt_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文表演式参考音色克隆 (`scenema_clone_tarkin_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/pocketv4_24l_20261118/mlx_pocket_tts_v4/scenema_clone_tarkin_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文长文本角色连续性 (`scenema_longform_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/pocketv4_24l_20261118/mlx_pocket_tts_v4/scenema_longform_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文参考音色说西语克隆 (`scenema_polyglot_obama_es`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/pocketv4_24l_20261118/mlx_pocket_tts_v4/scenema_polyglot_obama_es.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文长文本连续稳定性 (`stress_long_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/pocketv4_24l_20261118/mlx_pocket_tts_v4/stress_long_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文参考音色说英文克隆 (`xling_zh_to_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/pocketv4_24l_20261118/mlx_pocket_tts_v4/xling_zh_to_en.wav | 重跑该样本并检查输出路径映射。 |
 
 ## mlx_qwen3_tts_custom_voice_official_int8
 
 | 严重度 | 分类 | 测试项 | 诊断 | 建议 |
 |---|---|---|---|---|
-| low | 生成过慢 | 英文情绪控制：愤怒 (`control_emotion_en_angry`) | RTF=2.1621，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
+| critical | 音频文件缺失 | 中文愤怒情绪标签控制 (`control_emotion_angry`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_qwen3_tts_custom_voice_official_int8/control_emotion_angry.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文情绪控制：愤怒 (`control_emotion_en_angry`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/gap_qwenvar_20261119/mlx_qwen3_tts_custom_voice_official_int8/control_emotion_en_angry.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文情绪控制：开心 (`control_emotion_en_happy`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/gap_qwenvar_20261119/mlx_qwen3_tts_custom_voice_official_int8/control_emotion_en_happy.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文情绪控制：悲伤 (`control_emotion_en_sad`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/gap_qwenvar_20261119/mlx_qwen3_tts_custom_voice_official_int8/control_emotion_en_sad.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文开心情绪标签控制 (`control_emotion_happy`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_qwen3_tts_custom_voice_official_int8/control_emotion_happy.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文悲伤情绪标签控制 (`control_emotion_sad`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_qwen3_tts_custom_voice_official_int8/control_emotion_sad.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 四川话日常沟通方言能力 (`core_sichuan_dialect`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_qwen3_tts_custom_voice_official_int8/core_sichuan_dialect.wav | 重跑该样本并检查输出路径映射。 |
+
+## mlx_qwen3_tts_official_int8
+
+| 严重度 | 分类 | 测试项 | 诊断 | 建议 |
+|---|---|---|---|---|
+| critical | 音频文件缺失 | 三秒英文短参考音色克隆 (`clone_3s_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_qwen3_tts_official_int8/clone_3s_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文参考音色克隆 (`clone_en_same`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_qwen3_tts_official_int8/clone_en_same.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文参考音色克隆 (`clone_zh_same`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_qwen3_tts_official_int8/clone_zh_same.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 德语清晰友好指令朗读 (`core_de_instruction`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_qwen3_tts_official_int8/core_de_instruction.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文缩写词朗读 (`core_en_acronyms`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/content_ext_b_20261116/mlx_qwen3_tts_official_int8/core_en_acronyms.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文日期、时间与单位朗读 (`core_en_date_units`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/content_ext_b_20261116/mlx_qwen3_tts_official_int8/core_en_date_units.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文同形异音词朗读 (`core_en_homographs`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/content_ext_b_20261116/mlx_qwen3_tts_official_int8/core_en_homographs.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文数字、时间与价格朗读 (`core_en_numbers`) | 文件不存在：/Users/vanch/tts-test-project/results/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_qwen3_tts_official_int8/v02_plus_vieneu_lux_scenema_20260610_091619__core_en_numbers.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文普通长句朗读 (`core_en_plain_long`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/content_ext_b_20261116/mlx_qwen3_tts_official_int8/core_en_plain_long.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 西语疑问句语调与停顿 (`core_es_question`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_qwen3_tts_official_int8/core_es_question.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 法语长句呼吸与音色稳定 (`core_fr_long_sentence`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_qwen3_tts_official_int8/core_fr_long_sentence.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 日语汇率新闻朗读 (`core_ja_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_qwen3_tts_official_int8/core_ja_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 韩语客服确认话术朗读 (`core_ko_customer`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_qwen3_tts_official_int8/core_ko_customer.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 四川话日常沟通方言能力 (`core_sichuan_dialect`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_qwen3_tts_official_int8/core_sichuan_dialect.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 粤语科普播客方言能力 (`core_yue_dialect`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_qwen3_tts_official_int8/core_yue_dialect.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文地址与人名朗读 (`core_zh_address`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/content_ext_b_20261116/mlx_qwen3_tts_official_int8/core_zh_address.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文日期、时间与单位朗读 (`core_zh_date_units`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/content_ext_b_20261116/mlx_qwen3_tts_official_int8/core_zh_date_units.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中英混读品牌与订单号朗读 (`core_zh_en_codeswitch`) | 文件不存在：/Users/vanch/tts-test-project/results/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_qwen3_tts_official_int8/v02_plus_vieneu_lux_scenema_20260610_091619__core_zh_en_codeswitch.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文数字、时间与订单号朗读 (`core_zh_numbers`) | 文件不存在：/Users/vanch/tts-test-project/results/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_qwen3_tts_official_int8/v02_plus_vieneu_lux_scenema_20260610_091619__core_zh_numbers.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文普通长句朗读 (`core_zh_plain_long`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/content_ext_b_20261116/mlx_qwen3_tts_official_int8/core_zh_plain_long.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文多音字朗读 (`core_zh_polyphone`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/content_ext_b_20261116/mlx_qwen3_tts_official_int8/core_zh_polyphone.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml it reading (`ml_it_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext3_20261116/mlx_qwen3_tts_official_int8/ml_it_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml pt reading (`ml_pt_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext3_20261116/mlx_qwen3_tts_official_int8/ml_pt_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml ru reading (`ml_ru_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext3_20261116/mlx_qwen3_tts_official_int8/ml_ru_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文表演式参考音色克隆 (`scenema_clone_tarkin_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_qwen3_tts_official_int8/scenema_clone_tarkin_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文长文本角色连续性 (`scenema_longform_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_qwen3_tts_official_int8/scenema_longform_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文长文本连续稳定性 (`stress_long_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_qwen3_tts_official_int8/stress_long_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文长文本连续稳定性 (`stress_long_zh`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_qwen3_tts_official_int8/stress_long_zh.wav | 重跑该样本并检查输出路径映射。 |
 
 ## mlx_qwen3_tts_voice_design_official_int8
 
 | 严重度 | 分类 | 测试项 | 诊断 | 建议 |
 |---|---|---|---|---|
-| low | 生成过慢 | 英文情绪控制：开心 (`control_emotion_en_happy`) | RTF=3.5291，生成慢于实时 2 倍以上。 | 优先作为性能优化项，不一定代表音频内容异常。 |
+| critical | 音频文件缺失 | 中文愤怒情绪标签控制 (`control_emotion_angry`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_qwen3_tts_voice_design_official_int8/control_emotion_angry.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文情绪控制：愤怒 (`control_emotion_en_angry`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/gap_qwenvar_20261119/mlx_qwen3_tts_voice_design_official_int8/control_emotion_en_angry.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文情绪控制：开心 (`control_emotion_en_happy`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/gap_qwenvar_20261119/mlx_qwen3_tts_voice_design_official_int8/control_emotion_en_happy.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文情绪控制：悲伤 (`control_emotion_en_sad`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/gap_qwenvar_20261119/mlx_qwen3_tts_voice_design_official_int8/control_emotion_en_sad.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文开心情绪标签控制 (`control_emotion_happy`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_qwen3_tts_voice_design_official_int8/control_emotion_happy.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文悲伤情绪标签控制 (`control_emotion_sad`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_qwen3_tts_voice_design_official_int8/control_emotion_sad.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文近讲 ASMR 女声音色设计 (`control_voice_design_asmr`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_qwen3_tts_voice_design_official_int8/control_voice_design_asmr.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文儿童故事女声音色设计 (`control_voice_design_child`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_qwen3_tts_voice_design_official_int8/control_voice_design_child.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 西语体育解说角色音色设计 (`control_voice_design_sports`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_qwen3_tts_voice_design_official_int8/control_voice_design_sports.wav | 重跑该样本并检查输出路径映射。 |
 
 ## mlx_reverb_tts_bf16
 
 | 严重度 | 分类 | 测试项 | 诊断 | 建议 |
 |---|---|---|---|---|
-| medium | 内容错误偏高 | 中文参考音色说英文克隆 (`xling_zh_to_en`) | CER=0.3194，WER=0.4167。 | 复核 ASR 转写与音频；若音频确实错读，调整 prompt、语言参数或模型筛选。 |
+| critical | 音频文件缺失 | 三秒英文短参考音色克隆 (`clone_3s_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/reverb_20261127/mlx_reverb_tts_bf16/clone_3s_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文参考音色克隆 (`clone_en_same`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/reverb_20261127/mlx_reverb_tts_bf16/clone_en_same.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 德语清晰友好指令朗读 (`core_de_instruction`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/reverb_20261127/mlx_reverb_tts_bf16/core_de_instruction.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文缩写词朗读 (`core_en_acronyms`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/reverb_20261127/mlx_reverb_tts_bf16/core_en_acronyms.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文日期、时间与单位朗读 (`core_en_date_units`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/reverb_20261127/mlx_reverb_tts_bf16/core_en_date_units.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文同形异音词朗读 (`core_en_homographs`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/reverb_20261127/mlx_reverb_tts_bf16/core_en_homographs.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文数字、时间与价格朗读 (`core_en_numbers`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/reverb_20261127/mlx_reverb_tts_bf16/core_en_numbers.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文普通长句朗读 (`core_en_plain_long`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/reverb_20261127/mlx_reverb_tts_bf16/core_en_plain_long.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 西语疑问句语调与停顿 (`core_es_question`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/reverb_20261127/mlx_reverb_tts_bf16/core_es_question.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 法语长句呼吸与音色稳定 (`core_fr_long_sentence`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/reverb_20261127/mlx_reverb_tts_bf16/core_fr_long_sentence.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml it reading (`ml_it_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/reverb_20261127/mlx_reverb_tts_bf16/ml_it_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml pl reading (`ml_pl_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/reverb_20261127/mlx_reverb_tts_bf16/ml_pl_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml pt reading (`ml_pt_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/reverb_20261127/mlx_reverb_tts_bf16/ml_pt_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文表演式参考音色克隆 (`scenema_clone_tarkin_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/reverb_20261127/mlx_reverb_tts_bf16/scenema_clone_tarkin_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文长文本角色连续性 (`scenema_longform_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/reverb_20261127/mlx_reverb_tts_bf16/scenema_longform_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文参考音色说西语克隆 (`scenema_polyglot_obama_es`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/reverb_20261127/mlx_reverb_tts_bf16/scenema_polyglot_obama_es.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文长文本连续稳定性 (`stress_long_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/reverb_20261127/mlx_reverb_tts_bf16/stress_long_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文参考音色说英文克隆 (`xling_zh_to_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/reverb_20261127/mlx_reverb_tts_bf16/xling_zh_to_en.wav | 重跑该样本并检查输出路径映射。 |
+
+## mlx_supertonic3_mlx
+
+| 严重度 | 分类 | 测试项 | 诊断 | 建议 |
+|---|---|---|---|---|
+| critical | 音频文件缺失 | 英文笑声副语言控制 (`control_token_laugh`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/gap_supertonic_20261117/mlx_supertonic3_mlx/control_token_laugh.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 阿拉伯语城市名与数字朗读 (`core_ar_names`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_supertonic3_mlx/core_ar_names.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 德语清晰友好指令朗读 (`core_de_instruction`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_supertonic3_mlx/core_de_instruction.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文缩写词朗读 (`core_en_acronyms`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/content_ext_20261116/mlx_supertonic3_mlx/core_en_acronyms.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文日期、时间与单位朗读 (`core_en_date_units`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/content_ext_20261116/mlx_supertonic3_mlx/core_en_date_units.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文同形异音词朗读 (`core_en_homographs`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/content_ext_20261116/mlx_supertonic3_mlx/core_en_homographs.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文数字、时间与价格朗读 (`core_en_numbers`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_supertonic3_mlx/core_en_numbers.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文普通长句朗读 (`core_en_plain_long`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/content_ext_20261116/mlx_supertonic3_mlx/core_en_plain_long.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 西语疑问句语调与停顿 (`core_es_question`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_supertonic3_mlx/core_es_question.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 法语长句呼吸与音色稳定 (`core_fr_long_sentence`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_supertonic3_mlx/core_fr_long_sentence.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 印地语金额、日期和姓名朗读 (`core_hi_amount`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_supertonic3_mlx/core_hi_amount.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 日语汇率新闻朗读 (`core_ja_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_supertonic3_mlx/core_ja_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 韩语客服确认话术朗读 (`core_ko_customer`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_supertonic3_mlx/core_ko_customer.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 越南语无参考文本朗读 (`core_vi_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_supertonic3_mlx/core_vi_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml bg reading (`ml_bg_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext2_20261116/mlx_supertonic3_mlx/ml_bg_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml cs reading (`ml_cs_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext2_20261116/mlx_supertonic3_mlx/ml_cs_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml da reading (`ml_da_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext2_20261116/mlx_supertonic3_mlx/ml_da_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml el reading (`ml_el_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext2_20261116/mlx_supertonic3_mlx/ml_el_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml et reading (`ml_et_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext2_20261116/mlx_supertonic3_mlx/ml_et_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml fi reading (`ml_fi_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext2_20261116/mlx_supertonic3_mlx/ml_fi_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml hr reading (`ml_hr_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext2_20261116/mlx_supertonic3_mlx/ml_hr_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml hu reading (`ml_hu_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext2_20261116/mlx_supertonic3_mlx/ml_hu_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml id reading (`ml_id_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext2_20261116/mlx_supertonic3_mlx/ml_id_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml it reading (`ml_it_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext2_20261116/mlx_supertonic3_mlx/ml_it_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml lt reading (`ml_lt_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext2_20261116/mlx_supertonic3_mlx/ml_lt_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml lv reading (`ml_lv_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext2_20261116/mlx_supertonic3_mlx/ml_lv_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml nl reading (`ml_nl_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext2_20261116/mlx_supertonic3_mlx/ml_nl_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml pl reading (`ml_pl_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext2_20261116/mlx_supertonic3_mlx/ml_pl_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml pt reading (`ml_pt_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext2_20261116/mlx_supertonic3_mlx/ml_pt_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml ro reading (`ml_ro_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext2_20261116/mlx_supertonic3_mlx/ml_ro_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml ru reading (`ml_ru_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext2_20261116/mlx_supertonic3_mlx/ml_ru_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml sk reading (`ml_sk_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext2_20261116/mlx_supertonic3_mlx/ml_sk_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml sl reading (`ml_sl_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext2_20261116/mlx_supertonic3_mlx/ml_sl_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml sv reading (`ml_sv_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext2_20261116/mlx_supertonic3_mlx/ml_sv_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml tr reading (`ml_tr_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext2_20261116/mlx_supertonic3_mlx/ml_tr_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml uk reading (`ml_uk_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext2_20261116/mlx_supertonic3_mlx/ml_uk_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文长文本角色连续性 (`scenema_longform_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_supertonic3_mlx/scenema_longform_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文长文本连续稳定性 (`stress_long_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_supertonic3_mlx/stress_long_en.wav | 重跑该样本并检查输出路径映射。 |
+
+## mlx_vieneu_v3_turbo
+
+| 严重度 | 分类 | 测试项 | 诊断 | 建议 |
+|---|---|---|---|---|
+| critical | 音频文件缺失 | 三秒英文短参考音色克隆 (`clone_3s_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/tier2_20261128/mlx_vieneu_v3_turbo/clone_3s_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文参考音色克隆 (`clone_en_same`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/tier2_20261128/mlx_vieneu_v3_turbo/clone_en_same.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 越南语参考音色克隆 (`clone_vi_same`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/tier2_20261128/mlx_vieneu_v3_turbo/clone_vi_same.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文缩写词朗读 (`core_en_acronyms`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/tier2_20261128/mlx_vieneu_v3_turbo/core_en_acronyms.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文日期、时间与单位朗读 (`core_en_date_units`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/tier2_20261128/mlx_vieneu_v3_turbo/core_en_date_units.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文同形异音词朗读 (`core_en_homographs`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/tier2_20261128/mlx_vieneu_v3_turbo/core_en_homographs.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文数字、时间与价格朗读 (`core_en_numbers`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/tier2_20261128/mlx_vieneu_v3_turbo/core_en_numbers.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文普通长句朗读 (`core_en_plain_long`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/tier2_20261128/mlx_vieneu_v3_turbo/core_en_plain_long.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 越南语无参考文本朗读 (`core_vi_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/tier2_20261128/mlx_vieneu_v3_turbo/core_vi_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文表演式参考音色克隆 (`scenema_clone_tarkin_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/tier2_20261128/mlx_vieneu_v3_turbo/scenema_clone_tarkin_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文长文本角色连续性 (`scenema_longform_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/tier2_20261128/mlx_vieneu_v3_turbo/scenema_longform_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文长文本连续稳定性 (`stress_long_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/tier2_20261128/mlx_vieneu_v3_turbo/stress_long_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文参考音色说英文克隆 (`xling_zh_to_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/tier2_20261128/mlx_vieneu_v3_turbo/xling_zh_to_en.wav | 重跑该样本并检查输出路径映射。 |
 
 ## mlx_voxcpm2_bf16_dit
 
 | 严重度 | 分类 | 测试项 | 诊断 | 建议 |
 |---|---|---|---|---|
-| medium | 内容错误偏高 | ml el reading (`ml_el_reading`) | CER=0.15，WER=0.3636。 | 复核 ASR 转写与音频；若音频确实错读，调整 prompt、语言参数或模型筛选。 |
-| medium | 内容错误偏高 | ml th reading (`ml_th_reading`) | CER=0.0，WER=1.0。 | 复核 ASR 转写与音频；若音频确实错读，调整 prompt、语言参数或模型筛选。 |
-| medium | 语速异常 | ml th reading (`ml_th_reading`) | 语速偏慢，约 0.2907 token/s，语速分 0.0。 | 复核音频是否过快/过慢；若确认，调整 speed/length/max-token 参数或把该样本标为模型语速控制缺陷。 |
+| critical | 音频文件缺失 | 三秒英文短参考音色克隆 (`clone_3s_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_voxcpm2_bf16_dit/clone_3s_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文参考音色克隆 (`clone_en_same`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_voxcpm2_bf16_dit/clone_en_same.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 越南语参考音色克隆 (`clone_vi_same`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_voxcpm2_bf16_dit/clone_vi_same.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文参考音色克隆 (`clone_zh_same`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_voxcpm2_bf16_dit/clone_zh_same.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文愤怒情绪标签控制 (`control_emotion_angry`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_voxcpm2_bf16_dit/control_emotion_angry.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文情绪控制：愤怒 (`control_emotion_en_angry`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/gap_voxcpm2_20261117/mlx_voxcpm2_bf16_dit/control_emotion_en_angry.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文情绪控制：开心 (`control_emotion_en_happy`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/gap_voxcpm2_20261117/mlx_voxcpm2_bf16_dit/control_emotion_en_happy.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文情绪控制：悲伤 (`control_emotion_en_sad`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/gap_voxcpm2_20261117/mlx_voxcpm2_bf16_dit/control_emotion_en_sad.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文开心情绪标签控制 (`control_emotion_happy`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_voxcpm2_bf16_dit/control_emotion_happy.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文疑惑情绪参考迁移 (`control_emotion_prompt_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_voxcpm2_bf16_dit/control_emotion_prompt_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文悲伤情绪标签控制 (`control_emotion_sad`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_voxcpm2_bf16_dit/control_emotion_sad.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文播客节奏参考迁移 (`control_style_transfer`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_voxcpm2_bf16_dit/control_style_transfer.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文近讲 ASMR 女声音色设计 (`control_voice_design_asmr`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_voxcpm2_bf16_dit/control_voice_design_asmr.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文儿童故事女声音色设计 (`control_voice_design_child`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_voxcpm2_bf16_dit/control_voice_design_child.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 西语体育解说角色音色设计 (`control_voice_design_sports`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_voxcpm2_bf16_dit/control_voice_design_sports.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文耳语参考风格迁移 (`control_whisper_style`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_voxcpm2_bf16_dit/control_whisper_style.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 阿拉伯语城市名与数字朗读 (`core_ar_names`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_voxcpm2_bf16_dit/core_ar_names.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 德语清晰友好指令朗读 (`core_de_instruction`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_voxcpm2_bf16_dit/core_de_instruction.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文缩写词朗读 (`core_en_acronyms`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/content_ext_20261116/mlx_voxcpm2_bf16_dit/core_en_acronyms.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文日期、时间与单位朗读 (`core_en_date_units`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/content_ext_20261116/mlx_voxcpm2_bf16_dit/core_en_date_units.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文同形异音词朗读 (`core_en_homographs`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/content_ext_20261116/mlx_voxcpm2_bf16_dit/core_en_homographs.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文数字、时间与价格朗读 (`core_en_numbers`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_voxcpm2_bf16_dit/core_en_numbers.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文普通长句朗读 (`core_en_plain_long`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/content_ext_20261116/mlx_voxcpm2_bf16_dit/core_en_plain_long.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 西语疑问句语调与停顿 (`core_es_question`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_voxcpm2_bf16_dit/core_es_question.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 法语长句呼吸与音色稳定 (`core_fr_long_sentence`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_voxcpm2_bf16_dit/core_fr_long_sentence.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 印地语金额、日期和姓名朗读 (`core_hi_amount`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_voxcpm2_bf16_dit/core_hi_amount.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 日语汇率新闻朗读 (`core_ja_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_voxcpm2_bf16_dit/core_ja_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 韩语客服确认话术朗读 (`core_ko_customer`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_voxcpm2_bf16_dit/core_ko_customer.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 四川话日常沟通方言能力 (`core_sichuan_dialect`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_voxcpm2_bf16_dit/core_sichuan_dialect.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 越南语无参考文本朗读 (`core_vi_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_voxcpm2_bf16_dit/core_vi_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 粤语科普播客方言能力 (`core_yue_dialect`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_voxcpm2_bf16_dit/core_yue_dialect.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文地址与人名朗读 (`core_zh_address`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/content_ext_20261116/mlx_voxcpm2_bf16_dit/core_zh_address.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文日期、时间与单位朗读 (`core_zh_date_units`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/content_ext_20261116/mlx_voxcpm2_bf16_dit/core_zh_date_units.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中英混读品牌与订单号朗读 (`core_zh_en_codeswitch`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_voxcpm2_bf16_dit/core_zh_en_codeswitch.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文数字、时间与订单号朗读 (`core_zh_numbers`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_voxcpm2_bf16_dit/core_zh_numbers.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文普通长句朗读 (`core_zh_plain_long`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/content_ext_20261116/mlx_voxcpm2_bf16_dit/core_zh_plain_long.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文多音字朗读 (`core_zh_polyphone`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/content_ext_20261116/mlx_voxcpm2_bf16_dit/core_zh_polyphone.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml da reading (`ml_da_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext_vox_20261115/mlx_voxcpm2_bf16_dit/ml_da_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml el reading (`ml_el_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext_vox_20261115/mlx_voxcpm2_bf16_dit/ml_el_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml fi reading (`ml_fi_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext_vox_20261115/mlx_voxcpm2_bf16_dit/ml_fi_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml fil reading (`ml_fil_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext_vox_20261115/mlx_voxcpm2_bf16_dit/ml_fil_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml he reading (`ml_he_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext_vox_20261115/mlx_voxcpm2_bf16_dit/ml_he_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml id reading (`ml_id_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext_vox_20261115/mlx_voxcpm2_bf16_dit/ml_id_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml it reading (`ml_it_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext_vox_20261115/mlx_voxcpm2_bf16_dit/ml_it_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml ms reading (`ml_ms_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext_vox_20261115/mlx_voxcpm2_bf16_dit/ml_ms_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml nl reading (`ml_nl_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext_vox_20261115/mlx_voxcpm2_bf16_dit/ml_nl_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml no reading (`ml_no_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext_vox_20261115/mlx_voxcpm2_bf16_dit/ml_no_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml pl reading (`ml_pl_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext_vox_20261115/mlx_voxcpm2_bf16_dit/ml_pl_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml pt reading (`ml_pt_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext_vox_20261115/mlx_voxcpm2_bf16_dit/ml_pt_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml ru reading (`ml_ru_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext_vox_20261115/mlx_voxcpm2_bf16_dit/ml_ru_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml sv reading (`ml_sv_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext_vox_20261115/mlx_voxcpm2_bf16_dit/ml_sv_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml sw reading (`ml_sw_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext_vox_20261115/mlx_voxcpm2_bf16_dit/ml_sw_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml th reading (`ml_th_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext_vox_20261115/mlx_voxcpm2_bf16_dit/ml_th_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml tr reading (`ml_tr_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/ml_ext_vox_20261115/mlx_voxcpm2_bf16_dit/ml_tr_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文表演式参考音色克隆 (`scenema_clone_tarkin_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_voxcpm2_bf16_dit/scenema_clone_tarkin_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文长文本角色连续性 (`scenema_longform_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_voxcpm2_bf16_dit/scenema_longform_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文参考音色说西语克隆 (`scenema_polyglot_obama_es`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_voxcpm2_bf16_dit/scenema_polyglot_obama_es.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文长文本连续稳定性 (`stress_long_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_voxcpm2_bf16_dit/stress_long_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文长文本连续稳定性 (`stress_long_zh`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_voxcpm2_bf16_dit/stress_long_zh.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文流行歌曲风格生成 (`voxcpm2_song_en_pop`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_voxcpm2_bf16_dit/voxcpm2_song_en_pop.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文女声歌曲风格生成 (`voxcpm2_song_zh_female`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_voxcpm2_bf16_dit/voxcpm2_song_zh_female.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文参考音色说日语克隆 (`xling_en_to_ja`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_voxcpm2_bf16_dit/xling_en_to_ja.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文参考音色说中文克隆 (`xling_en_to_zh`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_voxcpm2_bf16_dit/xling_en_to_zh.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文参考音色说英文克隆 (`xling_zh_to_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_voxcpm2_bf16_dit/xling_zh_to_en.wav | 重跑该样本并检查输出路径映射。 |
 
 ## mlx_voxmel_0_3b_8bit
 
 | 严重度 | 分类 | 测试项 | 诊断 | 建议 |
 |---|---|---|---|---|
-| high | 内容严重错误 | 英文表演式参考音色克隆 (`scenema_clone_tarkin_en`) | CER=0.974，内容几乎不可对齐。 | 优先人工试听；若确认异常，修正语言/提示词/参考文本或从该模型能力边界移除。 |
-| high | 内容严重错误 | 英文参考音色说中文克隆 (`xling_en_to_zh`) | CER=1.0，内容几乎不可对齐。 | 优先人工试听；若确认异常，修正语言/提示词/参考文本或从该模型能力边界移除。 |
-| medium | 内容错误偏高 | 中文日期、时间与单位朗读 (`core_zh_date_units`) | CER=0.3243，WER=0.3243。 | 复核 ASR 转写与音频；若音频确实错读，调整 prompt、语言参数或模型筛选。 |
-| medium | 语速异常 | 英文参考音色说中文克隆 (`xling_en_to_zh`) | 语速偏慢，约 0.6665 token/s，语速分 0.0。 | 复核音频是否过快/过慢；若确认，调整 speed/length/max-token 参数或把该样本标为模型语速控制缺陷。 |
+| critical | 音频文件缺失 | 三秒英文短参考音色克隆 (`clone_3s_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/voxmel03b_20261118/mlx_voxmel_0_3b_8bit/clone_3s_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文参考音色克隆 (`clone_en_same`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/voxmel03b_20261118/mlx_voxmel_0_3b_8bit/clone_en_same.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文参考音色克隆 (`clone_zh_same`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/voxmel03b_20261118/mlx_voxmel_0_3b_8bit/clone_zh_same.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文缩写词朗读 (`core_en_acronyms`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/voxmel03b_20261118/mlx_voxmel_0_3b_8bit/core_en_acronyms.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文日期、时间与单位朗读 (`core_en_date_units`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/voxmel03b_20261118/mlx_voxmel_0_3b_8bit/core_en_date_units.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文同形异音词朗读 (`core_en_homographs`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/voxmel03b_20261118/mlx_voxmel_0_3b_8bit/core_en_homographs.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文数字、时间与价格朗读 (`core_en_numbers`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/voxmel03b_20261118/mlx_voxmel_0_3b_8bit/core_en_numbers.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文普通长句朗读 (`core_en_plain_long`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/voxmel03b_20261118/mlx_voxmel_0_3b_8bit/core_en_plain_long.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文地址与人名朗读 (`core_zh_address`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/voxmel03b_20261118/mlx_voxmel_0_3b_8bit/core_zh_address.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文日期、时间与单位朗读 (`core_zh_date_units`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/voxmel03b_20261118/mlx_voxmel_0_3b_8bit/core_zh_date_units.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中英混读品牌与订单号朗读 (`core_zh_en_codeswitch`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/voxmel03b_20261118/mlx_voxmel_0_3b_8bit/core_zh_en_codeswitch.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文数字、时间与订单号朗读 (`core_zh_numbers`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/voxmel03b_20261118/mlx_voxmel_0_3b_8bit/core_zh_numbers.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文普通长句朗读 (`core_zh_plain_long`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/voxmel03b_20261118/mlx_voxmel_0_3b_8bit/core_zh_plain_long.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文多音字朗读 (`core_zh_polyphone`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/voxmel03b_20261118/mlx_voxmel_0_3b_8bit/core_zh_polyphone.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文表演式参考音色克隆 (`scenema_clone_tarkin_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/voxmel03b_20261118/mlx_voxmel_0_3b_8bit/scenema_clone_tarkin_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文长文本角色连续性 (`scenema_longform_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/voxmel03b_20261118/mlx_voxmel_0_3b_8bit/scenema_longform_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文长文本连续稳定性 (`stress_long_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/voxmel03b_20261118/mlx_voxmel_0_3b_8bit/stress_long_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文长文本连续稳定性 (`stress_long_zh`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/voxmel03b_20261118/mlx_voxmel_0_3b_8bit/stress_long_zh.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文参考音色说中文克隆 (`xling_en_to_zh`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/voxmel03b_20261118/mlx_voxmel_0_3b_8bit/xling_en_to_zh.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文参考音色说英文克隆 (`xling_zh_to_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/voxmel03b_20261118/mlx_voxmel_0_3b_8bit/xling_zh_to_en.wav | 重跑该样本并检查输出路径映射。 |
 
 ## mlx_voxmel_0_6b_8bit
 
 | 严重度 | 分类 | 测试项 | 诊断 | 建议 |
 |---|---|---|---|---|
-| high | 内容严重错误 | 中文日期、时间与单位朗读 (`core_zh_date_units`) | CER=0.9722，内容几乎不可对齐。 | 优先人工试听；若确认异常，修正语言/提示词/参考文本或从该模型能力边界移除。 |
-| high | 内容严重错误 | 英文参考音色说中文克隆 (`xling_en_to_zh`) | CER=1.8，内容几乎不可对齐。 | 优先人工试听；若确认异常，修正语言/提示词/参考文本或从该模型能力边界移除。 |
-| medium | 内容错误偏高 | 真实分钟级中文长叙事(故事有声书) (`real_longform_story_zh`) | CER=0.4229，WER=0.4229。 | 复核 ASR 转写与音频；若音频确实错读，调整 prompt、语言参数或模型筛选。 |
-| medium | 内容错误偏高 | 真实分钟级英文科技博客(连续长文本) (`real_longform_tech_en`) | CER=0.2667，WER=0.2927。 | 复核 ASR 转写与音频；若音频确实错读，调整 prompt、语言参数或模型筛选。 |
-| medium | 语速异常 | 真实分钟级中文长叙事(故事有声书) (`real_longform_story_zh`) | 语速偏快，约 7.4337 token/s，语速分 22.652。 | 复核音频是否过快/过慢；若确认，调整 speed/length/max-token 参数或把该样本标为模型语速控制缺陷。 |
+| critical | 音频文件缺失 | 三秒英文短参考音色克隆 (`clone_3s_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_voxmel_0_6b_8bit/clone_3s_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文参考音色克隆 (`clone_en_same`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_voxmel_0_6b_8bit/clone_en_same.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文参考音色克隆 (`clone_zh_same`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_voxmel_0_6b_8bit/clone_zh_same.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文缩写词朗读 (`core_en_acronyms`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/content_ext_20261116/mlx_voxmel_0_6b_8bit/core_en_acronyms.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文日期、时间与单位朗读 (`core_en_date_units`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/content_ext_20261116/mlx_voxmel_0_6b_8bit/core_en_date_units.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文同形异音词朗读 (`core_en_homographs`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/content_ext_20261116/mlx_voxmel_0_6b_8bit/core_en_homographs.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文数字、时间与价格朗读 (`core_en_numbers`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_voxmel_0_6b_8bit/core_en_numbers.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文普通长句朗读 (`core_en_plain_long`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/content_ext_20261116/mlx_voxmel_0_6b_8bit/core_en_plain_long.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文地址与人名朗读 (`core_zh_address`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/content_ext_20261116/mlx_voxmel_0_6b_8bit/core_zh_address.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文日期、时间与单位朗读 (`core_zh_date_units`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/content_ext_20261116/mlx_voxmel_0_6b_8bit/core_zh_date_units.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中英混读品牌与订单号朗读 (`core_zh_en_codeswitch`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_voxmel_0_6b_8bit/core_zh_en_codeswitch.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文数字、时间与订单号朗读 (`core_zh_numbers`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_voxmel_0_6b_8bit/core_zh_numbers.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文普通长句朗读 (`core_zh_plain_long`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/content_ext_20261116/mlx_voxmel_0_6b_8bit/core_zh_plain_long.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文多音字朗读 (`core_zh_polyphone`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/content_ext_20261116/mlx_voxmel_0_6b_8bit/core_zh_polyphone.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文表演式参考音色克隆 (`scenema_clone_tarkin_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_voxmel_0_6b_8bit/scenema_clone_tarkin_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文长文本角色连续性 (`scenema_longform_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_voxmel_0_6b_8bit/scenema_longform_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文长文本连续稳定性 (`stress_long_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_voxmel_0_6b_8bit/stress_long_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文长文本连续稳定性 (`stress_long_zh`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_voxmel_0_6b_8bit/stress_long_zh.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文参考音色说中文克隆 (`xling_en_to_zh`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_voxmel_0_6b_8bit/xling_en_to_zh.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文参考音色说英文克隆 (`xling_zh_to_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/v02_plus_vieneu_lux_scenema_20260610_091619/mlx_voxmel_0_6b_8bit/xling_zh_to_en.wav | 重跑该样本并检查输出路径映射。 |
 
 ## mlx_zonos3_mini_ptq
 
 | 严重度 | 分类 | 测试项 | 诊断 | 建议 |
 |---|---|---|---|---|
-| high | 内容严重错误 | ml te reading (`ml_te_reading`) | CER=1.5882，内容几乎不可对齐。 | 优先人工试听；若确认异常，修正语言/提示词/参考文本或从该模型能力边界移除。 |
-| high | 内容严重错误 | 英文参考音色说日语克隆 (`xling_en_to_ja`) | CER=1.0，内容几乎不可对齐。 | 优先人工试听；若确认异常，修正语言/提示词/参考文本或从该模型能力边界移除。 |
-| high | 内容严重错误 | 中文参考音色说英文克隆 (`xling_zh_to_en`) | CER=1.0，内容几乎不可对齐。 | 优先人工试听；若确认异常，修正语言/提示词/参考文本或从该模型能力边界移除。 |
-| high | 大段静音 | ml te reading (`ml_te_reading`) | 静音占比 1.000，RMS=-71.09 dBFS。 | 检查前后静音裁剪、vocoder 输出和参考音频预处理。 |
-| medium | 内容错误偏高 | ml hu reading (`ml_hu_reading`) | CER=0.1519，WER=0.5714。 | 复核 ASR 转写与音频；若音频确实错读，调整 prompt、语言参数或模型筛选。 |
-| medium | 内容错误偏高 | ml th reading (`ml_th_reading`) | CER=0.0，WER=1.0。 | 复核 ASR 转写与音频；若音频确实错读，调整 prompt、语言参数或模型筛选。 |
-| medium | 语速异常 | ml te reading (`ml_te_reading`) | 语速偏慢，约 0.581 token/s，语速分 0.0。 | 复核音频是否过快/过慢；若确认，调整 speed/length/max-token 参数或把该样本标为模型语速控制缺陷。 |
-| medium | 语速异常 | ml th reading (`ml_th_reading`) | 语速偏慢，约 0.3061 token/s，语速分 0.0。 | 复核音频是否过快/过慢；若确认，调整 speed/length/max-token 参数或把该样本标为模型语速控制缺陷。 |
-| medium | 语速异常 | 英文参考音色说日语克隆 (`xling_en_to_ja`) | 语速偏快，约 22.8266 token/s，语速分 0.0。 | 复核音频是否过快/过慢；若确认，调整 speed/length/max-token 参数或把该样本标为模型语速控制缺陷。 |
+| critical | 音频文件缺失 | 三秒英文短参考音色克隆 (`clone_3s_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/zonos3_ref_20261118/mlx_zonos3_mini_ptq/clone_3s_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文参考音色克隆 (`clone_en_same`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/zonos3_ref_20261118/mlx_zonos3_mini_ptq/clone_en_same.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 越南语参考音色克隆 (`clone_vi_same`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/zonos3_ref_20261118/mlx_zonos3_mini_ptq/clone_vi_same.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文参考音色克隆 (`clone_zh_same`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/zonos3_ref_20261118/mlx_zonos3_mini_ptq/clone_zh_same.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文愤怒情绪标签控制 (`control_emotion_angry`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/zonos3_20261118/mlx_zonos3_mini_ptq/control_emotion_angry.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文情绪控制：愤怒 (`control_emotion_en_angry`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/zonos3_20261118/mlx_zonos3_mini_ptq/control_emotion_en_angry.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文情绪控制：开心 (`control_emotion_en_happy`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/zonos3_20261118/mlx_zonos3_mini_ptq/control_emotion_en_happy.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文情绪控制：悲伤 (`control_emotion_en_sad`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/zonos3_20261118/mlx_zonos3_mini_ptq/control_emotion_en_sad.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文开心情绪标签控制 (`control_emotion_happy`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/zonos3_20261118/mlx_zonos3_mini_ptq/control_emotion_happy.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文悲伤情绪标签控制 (`control_emotion_sad`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/zonos3_20261118/mlx_zonos3_mini_ptq/control_emotion_sad.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 阿拉伯语城市名与数字朗读 (`core_ar_names`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/zonos3_20261118/mlx_zonos3_mini_ptq/core_ar_names.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 德语清晰友好指令朗读 (`core_de_instruction`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/zonos3_20261118/mlx_zonos3_mini_ptq/core_de_instruction.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文缩写词朗读 (`core_en_acronyms`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/zonos3_20261118/mlx_zonos3_mini_ptq/core_en_acronyms.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文日期、时间与单位朗读 (`core_en_date_units`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/zonos3_20261118/mlx_zonos3_mini_ptq/core_en_date_units.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文同形异音词朗读 (`core_en_homographs`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/zonos3_20261118/mlx_zonos3_mini_ptq/core_en_homographs.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文数字、时间与价格朗读 (`core_en_numbers`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/zonos3_20261118/mlx_zonos3_mini_ptq/core_en_numbers.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文普通长句朗读 (`core_en_plain_long`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/zonos3_20261118/mlx_zonos3_mini_ptq/core_en_plain_long.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 西语疑问句语调与停顿 (`core_es_question`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/zonos3_20261118/mlx_zonos3_mini_ptq/core_es_question.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 法语长句呼吸与音色稳定 (`core_fr_long_sentence`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/zonos3_20261118/mlx_zonos3_mini_ptq/core_fr_long_sentence.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 印地语金额、日期和姓名朗读 (`core_hi_amount`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/zonos3_20261118/mlx_zonos3_mini_ptq/core_hi_amount.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 日语汇率新闻朗读 (`core_ja_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/zonos3_20261118/mlx_zonos3_mini_ptq/core_ja_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 韩语客服确认话术朗读 (`core_ko_customer`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/zonos3_20261118/mlx_zonos3_mini_ptq/core_ko_customer.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 越南语无参考文本朗读 (`core_vi_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/zonos3_20261118/mlx_zonos3_mini_ptq/core_vi_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文地址与人名朗读 (`core_zh_address`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/zonos3_20261118/mlx_zonos3_mini_ptq/core_zh_address.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文日期、时间与单位朗读 (`core_zh_date_units`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/zonos3_20261118/mlx_zonos3_mini_ptq/core_zh_date_units.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中英混读品牌与订单号朗读 (`core_zh_en_codeswitch`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/zonos3_20261118/mlx_zonos3_mini_ptq/core_zh_en_codeswitch.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文数字、时间与订单号朗读 (`core_zh_numbers`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/zonos3_20261118/mlx_zonos3_mini_ptq/core_zh_numbers.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文普通长句朗读 (`core_zh_plain_long`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/zonos3_20261118/mlx_zonos3_mini_ptq/core_zh_plain_long.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文多音字朗读 (`core_zh_polyphone`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/zonos3_20261118/mlx_zonos3_mini_ptq/core_zh_polyphone.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml bg reading (`ml_bg_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/zonos3_20261118/mlx_zonos3_mini_ptq/ml_bg_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml cs reading (`ml_cs_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/zonos3_20261118/mlx_zonos3_mini_ptq/ml_cs_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml da reading (`ml_da_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/zonos3_20261118/mlx_zonos3_mini_ptq/ml_da_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml el reading (`ml_el_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/zonos3_20261118/mlx_zonos3_mini_ptq/ml_el_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml fi reading (`ml_fi_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/zonos3_20261118/mlx_zonos3_mini_ptq/ml_fi_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml he reading (`ml_he_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/zonos3_20261118/mlx_zonos3_mini_ptq/ml_he_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml hu reading (`ml_hu_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/zonos3_20261118/mlx_zonos3_mini_ptq/ml_hu_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml id reading (`ml_id_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/zonos3_20261118/mlx_zonos3_mini_ptq/ml_id_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml it reading (`ml_it_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/zonos3_20261118/mlx_zonos3_mini_ptq/ml_it_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml ms reading (`ml_ms_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/zonos3_20261118/mlx_zonos3_mini_ptq/ml_ms_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml nl reading (`ml_nl_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/zonos3_20261118/mlx_zonos3_mini_ptq/ml_nl_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml no reading (`ml_no_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/zonos3_20261118/mlx_zonos3_mini_ptq/ml_no_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml pl reading (`ml_pl_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/zonos3_20261118/mlx_zonos3_mini_ptq/ml_pl_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml pt reading (`ml_pt_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/zonos3_20261118/mlx_zonos3_mini_ptq/ml_pt_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml ro reading (`ml_ro_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/zonos3_20261118/mlx_zonos3_mini_ptq/ml_ro_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml ru reading (`ml_ru_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/zonos3_20261118/mlx_zonos3_mini_ptq/ml_ru_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml sk reading (`ml_sk_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/zonos3_20261118/mlx_zonos3_mini_ptq/ml_sk_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml sv reading (`ml_sv_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/zonos3_20261118/mlx_zonos3_mini_ptq/ml_sv_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml ta reading (`ml_ta_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/zonos3_20261118/mlx_zonos3_mini_ptq/ml_ta_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml te reading (`ml_te_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/zonos3_20261118/mlx_zonos3_mini_ptq/ml_te_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml th reading (`ml_th_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/zonos3_20261118/mlx_zonos3_mini_ptq/ml_th_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml tr reading (`ml_tr_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/zonos3_20261118/mlx_zonos3_mini_ptq/ml_tr_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | ml uk reading (`ml_uk_reading`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/zonos3_20261118/mlx_zonos3_mini_ptq/ml_uk_reading.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文表演式参考音色克隆 (`scenema_clone_tarkin_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/zonos3_ref_20261118/mlx_zonos3_mini_ptq/scenema_clone_tarkin_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文长文本角色连续性 (`scenema_longform_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/zonos3_20261118/mlx_zonos3_mini_ptq/scenema_longform_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文参考音色说西语克隆 (`scenema_polyglot_obama_es`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/zonos3_ref_20261118/mlx_zonos3_mini_ptq/scenema_polyglot_obama_es.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文长文本连续稳定性 (`stress_long_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/zonos3_20261118/mlx_zonos3_mini_ptq/stress_long_en.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文长文本连续稳定性 (`stress_long_zh`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/zonos3_20261118/mlx_zonos3_mini_ptq/stress_long_zh.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文参考音色说日语克隆 (`xling_en_to_ja`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/zonos3_ref_20261118/mlx_zonos3_mini_ptq/xling_en_to_ja.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 英文参考音色说中文克隆 (`xling_en_to_zh`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/zonos3_ref_20261118/mlx_zonos3_mini_ptq/xling_en_to_zh.wav | 重跑该样本并检查输出路径映射。 |
+| critical | 音频文件缺失 | 中文参考音色说英文克隆 (`xling_zh_to_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/zonos3_ref_20261118/mlx_zonos3_mini_ptq/xling_zh_to_en.wav | 重跑该样本并检查输出路径映射。 |
