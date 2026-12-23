@@ -4,7 +4,7 @@
 - 指标 CSV：`/Users/vanch/tts-test-project/results/v02_plus_vieneu_lux_scenema_20260610_091619/metrics.csv`。
 - 标准：`configs/capability_radar_research_zh.json`，9 项研究版 TTS 能力雷达评分；逐样本客观指标仍保留在 metrics/scored CSV。
 - 口径：优先使用新 run 的 manifest/metrics；缺少 `--run-id` 或新 metrics 不存在时回退历史 pilot8/full64。
-- 已从主评分隐藏 1 条能力边界外、诊断或专项记录；这些项目不进入主榜和样本摘要，边界内专项可在试听页按层级查看。
+- 已从主评分隐藏 6 条能力边界外、诊断或专项记录；这些项目不进入主榜和样本摘要，边界内专项可在试听页按层级查看。
 
 ## 榜单
 
@@ -22,28 +22,29 @@
 | 10 | `mlx_zonos3` | 60 | 86.144 | 77.022 | 7/9 | 100.0 | 89.18 | 78.729 | 81.356 | 0.0 | 62.936 | 92.297 | 0.0 | 94.368 | 99.886 | no |
 | 11 | `mlx_moss_tts_8b` | 52 | 85.331 | 70.57 | 7/9 | 100.0 | 91.352 | 86.377 | 77.71 | 37.769 | 72.999 | 0.0 | 0.0 | 96.338 | 34.793 | no |
 | 12 | `mlx_omnivoice` | 71 | 84.882 | 78.633 | 9/9 | 100.0 | 93.796 | 78.413 | 80.82 | 47.36 | 60.746 | 67.087 | 77.467 | 92.998 | 93.468 | no |
-| 13 | `mlx_indextts2.5` | 32 | 83.75 | 76.997 | 7/9 | 100.0 | 88.288 | 77.527 | 86.203 | 0.0 | 77.309 | 86.681 | 0.0 | 92.806 | 35.78 | no |
-| 14 | `mlx_voxcpm2` | 64 | 83.237 | 80.903 | 9/9 | 100.0 | 91.097 | 73.219 | 84.421 | 87.882 | 64.871 | 91.922 | 84.549 | 93.869 | 60.115 | no |
-| 15 | `mlx_ming3_0.5b` | 32 | 81.44 | 81.44 | 9/9 | 100.0 | 90.301 | 79.097 | 71.029 | 24.243 | 77.82 | 92.339 | 88.694 | 89.483 | 87.138 | no |
-| 16 | `mlx_ming3_tiny_7.9b` | 32 | 81.154 | 81.154 | 9/9 | 100.0 | 86.651 | 75.97 | 82.084 | 47.871 | 81.077 | 91.872 | 92.707 | 94.055 | 34.587 | no |
-| 17 | `mlx_dots_tts` | 48 | 80.777 | 76.393 | 8/9 | 100.0 | 87.442 | 65.861 | 85.377 | 79.181 | 70.124 | 90.786 | 0.0 | 90.211 | 63.735 | no |
-| 18 | `mlx_fireredtts3` | 46 | 79.426 | 68.337 | 7/9 | 100.0 | 96.15 | 77.489 | 66.246 | 42.495 | 68.972 | 0.0 | 0.0 | 92.656 | 55.658 | no |
-| 19 | `mlx_drama3_ja` | 42 | 60.775 | 60.804 | 9/9 | 100.0 | 59.393 | 81.458 | 35.546 | 19.09 | 48.031 | 84.363 | 93.75 | 75.645 | 0.0 | no |
-| 20 | `mlx_indextts2_vietnamese` | 16 | 57.08 | 54.056 | 7/9 | 100.0 | 29.93 | 76.502 | 95.0 | 0.0 | 44.694 | 67.781 | 0.0 | 70.418 | 14.877 | no |
-| 21 | `mlx_supertonic` | 38 | 94.387 | 65.736 | 6/9 | 100.0 | 97.034 | 90.486 | 91.021 | 0.0 | 0.0 | 0.0 | 94.353 | 96.348 | 100.0 | no |
-| 22 | `mlx_kitten_tts2_mini` | 22 | 94.123 | 62.105 | 5/9 | 100.0 | 98.06 | 89.754 | 86.075 | 0.0 | 0.0 | 0.0 | 0.0 | 97.167 | 88.557 | no |
-| 23 | `mlx_kitten_tts2_nano` | 14 | 93.44 | 62.279 | 5/9 | 100.0 | 97.78 | 89.466 | 89.629 | 0.0 | 0.0 | 0.0 | 0.0 | 97.183 | 84.561 | no |
-| 24 | `mlx_reverb` | 18 | 92.533 | 75.852 | 6/9 | 100.0 | 97.972 | 90.614 | 95.587 | 0.0 | 74.589 | 0.0 | 0.0 | 97.454 | 80.029 | no |
-| 25 | `mlx_kitten_tts2_pico` | 14 | 90.411 | 59.912 | 5/9 | 100.0 | 96.345 | 83.894 | 84.607 | 0.0 | 0.0 | 0.0 | 0.0 | 95.871 | 80.763 | no |
-| 26 | `mlx_vieneu` | 13 | 87.536 | 73.337 | 6/9 | 100.0 | 92.508 | 87.909 | 93.094 | 0.0 | 71.718 | 0.0 | 0.0 | 94.964 | 91.961 | no |
-| 27 | `mlx_kokoro` | 20 | 87.235 | 58.05 | 5/9 | 100.0 | 85.916 | 83.38 | 90.525 | 0.0 | 0.0 | 0.0 | 0.0 | 95.671 | 86.024 | no |
-| 28 | `mlx_pocket_tts_v4` | 18 | 86.811 | 71.215 | 6/9 | 100.0 | 95.323 | 87.22 | 90.293 | 0.0 | 56.123 | 0.0 | 0.0 | 96.405 | 100.0 | no |
-| 29 | `mlx_fireredaudio` | 22 | 85.773 | 69.354 | 6/9 | 100.0 | 93.313 | 78.679 | 0.0 | 0.0 | 80.541 | 94.289 | 0.0 | 93.629 | 30.455 | no |
-| 30 | `mlx_auk` | 22 | 79.798 | 64.861 | 6/9 | 100.0 | 74.496 | 81.25 | 0.0 | 0.0 | 87.13 | 87.545 | 0.0 | 95.0 | 1.504 | no |
-| 31 | `mlx_magpie` | 24 | 77.582 | 51.46 | 5/9 | 100.0 | 63.984 | 83.388 | 91.218 | 0.0 | 0.0 | 0.0 | 0.0 | 95.844 | 46.022 | no |
-| 32 | `mlx_voxmel` | 20 | 75.43 | 52.754 | 5/9 | 100.0 | 78.509 | 74.982 | 0.0 | 0.0 | 62.429 | 0.0 | 0.0 | 92.594 | 46.259 | no |
-| 33 | `mlx_caramel2` | 10 | 72.287 | 39.758 | 4/9 | 100.0 | 64.311 | 78.291 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 95.341 | 56.307 | no |
-| 34 | `mlx_voxmel_03b` | 20 | 70.644 | 49.183 | 5/9 | 100.0 | 71.606 | 74.153 | 0.0 | 0.0 | 55.407 | 0.0 | 0.0 | 89.572 | 35.653 | no |
+| 13 | `mlx_zonos3_small` | 75 | 84.047 | 65.654 | 6/9 | 100.0 | 87.364 | 75.247 | 80.005 | 0.0 | 65.816 | 0.0 | 0.0 | 94.984 | 57.332 | no |
+| 14 | `mlx_indextts2.5` | 32 | 83.75 | 76.997 | 7/9 | 100.0 | 88.288 | 77.527 | 86.203 | 0.0 | 77.309 | 86.681 | 0.0 | 92.806 | 35.78 | no |
+| 15 | `mlx_voxcpm2` | 64 | 83.237 | 80.903 | 9/9 | 100.0 | 91.097 | 73.219 | 84.421 | 87.882 | 64.871 | 91.922 | 84.549 | 93.869 | 60.115 | no |
+| 16 | `mlx_ming3_0.5b` | 32 | 81.44 | 81.44 | 9/9 | 100.0 | 90.301 | 79.097 | 71.029 | 24.243 | 77.82 | 92.339 | 88.694 | 89.483 | 87.138 | no |
+| 17 | `mlx_ming3_tiny_7.9b` | 32 | 81.154 | 81.154 | 9/9 | 100.0 | 86.651 | 75.97 | 82.084 | 47.871 | 81.077 | 91.872 | 92.707 | 94.055 | 34.587 | no |
+| 18 | `mlx_dots_tts` | 48 | 80.777 | 76.393 | 8/9 | 100.0 | 87.442 | 65.861 | 85.377 | 79.181 | 70.124 | 90.786 | 0.0 | 90.211 | 63.735 | no |
+| 19 | `mlx_fireredtts3` | 46 | 79.426 | 68.337 | 7/9 | 100.0 | 96.15 | 77.489 | 66.246 | 42.495 | 68.972 | 0.0 | 0.0 | 92.656 | 55.658 | no |
+| 20 | `mlx_drama3_ja` | 42 | 60.775 | 60.804 | 9/9 | 100.0 | 59.393 | 81.458 | 35.546 | 19.09 | 48.031 | 84.363 | 93.75 | 75.645 | 0.0 | no |
+| 21 | `mlx_indextts2_vietnamese` | 16 | 57.08 | 54.056 | 7/9 | 100.0 | 29.93 | 76.502 | 95.0 | 0.0 | 44.694 | 67.781 | 0.0 | 70.418 | 14.877 | no |
+| 22 | `mlx_supertonic` | 38 | 94.387 | 65.736 | 6/9 | 100.0 | 97.034 | 90.486 | 91.021 | 0.0 | 0.0 | 0.0 | 94.353 | 96.348 | 100.0 | no |
+| 23 | `mlx_kitten_tts2_mini` | 22 | 94.123 | 62.105 | 5/9 | 100.0 | 98.06 | 89.754 | 86.075 | 0.0 | 0.0 | 0.0 | 0.0 | 97.167 | 88.557 | no |
+| 24 | `mlx_kitten_tts2_nano` | 14 | 93.44 | 62.279 | 5/9 | 100.0 | 97.78 | 89.466 | 89.629 | 0.0 | 0.0 | 0.0 | 0.0 | 97.183 | 84.561 | no |
+| 25 | `mlx_reverb` | 18 | 92.533 | 75.852 | 6/9 | 100.0 | 97.972 | 90.614 | 95.587 | 0.0 | 74.589 | 0.0 | 0.0 | 97.454 | 80.029 | no |
+| 26 | `mlx_kitten_tts2_pico` | 14 | 90.411 | 59.912 | 5/9 | 100.0 | 96.345 | 83.894 | 84.607 | 0.0 | 0.0 | 0.0 | 0.0 | 95.871 | 80.763 | no |
+| 27 | `mlx_vieneu` | 13 | 87.536 | 73.337 | 6/9 | 100.0 | 92.508 | 87.909 | 93.094 | 0.0 | 71.718 | 0.0 | 0.0 | 94.964 | 91.961 | no |
+| 28 | `mlx_kokoro` | 20 | 87.235 | 58.05 | 5/9 | 100.0 | 85.916 | 83.38 | 90.525 | 0.0 | 0.0 | 0.0 | 0.0 | 95.671 | 86.024 | no |
+| 29 | `mlx_pocket_tts_v4` | 18 | 86.811 | 71.215 | 6/9 | 100.0 | 95.323 | 87.22 | 90.293 | 0.0 | 56.123 | 0.0 | 0.0 | 96.405 | 100.0 | no |
+| 30 | `mlx_fireredaudio` | 22 | 85.773 | 69.354 | 6/9 | 100.0 | 93.313 | 78.679 | 0.0 | 0.0 | 80.541 | 94.289 | 0.0 | 93.629 | 30.455 | no |
+| 31 | `mlx_auk` | 22 | 79.798 | 64.861 | 6/9 | 100.0 | 74.496 | 81.25 | 0.0 | 0.0 | 87.13 | 87.545 | 0.0 | 95.0 | 1.504 | no |
+| 32 | `mlx_magpie` | 24 | 77.582 | 51.46 | 5/9 | 100.0 | 63.984 | 83.388 | 91.218 | 0.0 | 0.0 | 0.0 | 0.0 | 95.844 | 46.022 | no |
+| 33 | `mlx_voxmel` | 20 | 75.43 | 52.754 | 5/9 | 100.0 | 78.509 | 74.982 | 0.0 | 0.0 | 62.429 | 0.0 | 0.0 | 92.594 | 46.259 | no |
+| 34 | `mlx_caramel2` | 10 | 72.287 | 39.758 | 4/9 | 100.0 | 64.311 | 78.291 | 0.0 | 0.0 | 0.0 | 0.0 | 0.0 | 95.341 | 56.307 | no |
+| 35 | `mlx_voxmel_03b` | 20 | 70.644 | 49.183 | 5/9 | 100.0 | 71.606 | 74.153 | 0.0 | 0.0 | 55.407 | 0.0 | 0.0 | 89.572 | 35.653 | no |
 
 ## 样本摘要
 
@@ -1227,6 +1228,81 @@
 | `mlx_caramel2_1_1b_bf16` | 英文情绪控制：开心 (control_emotion_en_happy) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.6822 | 1.06 |  |
 | `mlx_caramel2_1_1b_bf16` | 英文情绪控制：悲伤 (control_emotion_en_sad) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 4.0237 | 0.8541 |  |
 | `mlx_caramel2_1_1b_bf16` | 英文情绪控制：愤怒 (control_emotion_en_angry) | success | qwen3_asr_1_7b_8bit | 0.06 |  | 3.8391 | 1.2491 |  |
+| `mlx_zonos3_small_nvfp4` | 中文数字、时间与订单号朗读 (core_zh_numbers) | success | qwen3_asr_1_7b_8bit | 0.0286 |  | 3.4805 | 1.5181 |  |
+| `mlx_zonos3_small_nvfp4` | 英文数字、时间与价格朗读 (core_en_numbers) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 4.5283 | 1.1542 |  |
+| `mlx_zonos3_small_nvfp4` | 中英混读品牌与订单号朗读 (core_zh_en_codeswitch) | success | qwen3_asr_1_7b_8bit | 0.0857 |  | 2.429 | 0.9593 |  |
+| `mlx_zonos3_small_nvfp4` | 日语汇率新闻朗读 (core_ja_reading) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.2492 | 1.0284 |  |
+| `mlx_zonos3_small_nvfp4` | 韩语客服确认话术朗读 (core_ko_customer) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.3941 | 0.9762 |  |
+| `mlx_zonos3_small_nvfp4` | 西语疑问句语调与停顿 (core_es_question) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.9955 | 1.0734 |  |
+| `mlx_zonos3_small_nvfp4` | 法语长句呼吸与音色稳定 (core_fr_long_sentence) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 2.5701 | 1.0515 |  |
+| `mlx_zonos3_small_nvfp4` | 德语清晰友好指令朗读 (core_de_instruction) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.835 | 1.0414 |  |
+| `mlx_zonos3_small_nvfp4` | 越南语无参考文本朗读 (core_vi_reading) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.9855 | 1.06 |  |
+| `mlx_zonos3_small_nvfp4` | 印地语金额、日期和姓名朗读 (core_hi_amount) | success | qwen3_asr_1_7b_8bit | 0.0625 |  | 4.0529 | 1.0521 |  |
+| `mlx_zonos3_small_nvfp4` | 阿拉伯语城市名与数字朗读 (core_ar_names) | success | qwen3_asr_1_7b_8bit | 0.0652 |  | 2.632 | 1.1006 |  |
+| `mlx_zonos3_small_nvfp4` | 英文长文本角色连续性 (scenema_longform_en) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 4.5241 | 0.9874 |  |
+| `mlx_zonos3_small_nvfp4` | 中文开心情绪标签控制 (control_emotion_happy) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 2.5306 | 1.3894 |  |
+| `mlx_zonos3_small_nvfp4` | 中文悲伤情绪标签控制 (control_emotion_sad) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.4008 | 1.0446 |  |
+| `mlx_zonos3_small_nvfp4` | 中文愤怒情绪标签控制 (control_emotion_angry) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 1.3384 | 1.2241 |  |
+| `mlx_zonos3_small_nvfp4` | 中文长文本连续稳定性 (stress_long_zh) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 2.9545 | 0.9729 |  |
+| `mlx_zonos3_small_nvfp4` | 英文长文本连续稳定性 (stress_long_en) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 4.5115 | 0.9984 |  |
+| `mlx_zonos3_small_nvfp4` | ml it reading (ml_it_reading) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.509 | 1.0677 |  |
+| `mlx_zonos3_small_nvfp4` | ml pt reading (ml_pt_reading) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.9319 | 1.0853 |  |
+| `mlx_zonos3_small_nvfp4` | ml ru reading (ml_ru_reading) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.5809 | 1.0449 |  |
+| `mlx_zonos3_small_nvfp4` | ml id reading (ml_id_reading) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 2.5356 | 1.0439 |  |
+| `mlx_zonos3_small_nvfp4` | ml th reading (ml_th_reading) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.1905 | 1.0446 |  |
+| `mlx_zonos3_small_nvfp4` | ml tr reading (ml_tr_reading) | success | qwen3_asr_1_7b_8bit | 0.023 |  | 3.5125 | 1.0656 |  |
+| `mlx_zonos3_small_nvfp4` | ml nl reading (ml_nl_reading) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 2.996 | 1.0736 |  |
+| `mlx_zonos3_small_nvfp4` | ml pl reading (ml_pl_reading) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 2.9682 | 1.0904 |  |
+| `mlx_zonos3_small_nvfp4` | ml sv reading (ml_sv_reading) | success | qwen3_asr_1_7b_8bit | 0.025 |  | 2.9945 | 1.1175 |  |
+| `mlx_zonos3_small_nvfp4` | ml da reading (ml_da_reading) | success | qwen3_asr_1_7b_8bit | 0.0133 |  | 2.9903 | 1.0491 |  |
+| `mlx_zonos3_small_nvfp4` | ml fi reading (ml_fi_reading) | success | qwen3_asr_1_7b_8bit | 0.0366 |  | 3.7855 | 1.0308 |  |
+| `mlx_zonos3_small_nvfp4` | ml no reading (ml_no_reading) | success | mlx_whisper | 0.0 |  | 3.2534 | 1.0529 |  |
+| `mlx_zonos3_small_nvfp4` | ml cs reading (ml_cs_reading) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.1032 | 1.0805 |  |
+| `mlx_zonos3_small_nvfp4` | ml sk reading (ml_sk_reading) | success | mlx_whisper | 0.0 |  | 2.7927 | 1.0678 |  |
+| `mlx_zonos3_small_nvfp4` | ml hu reading (ml_hu_reading) | success | qwen3_asr_1_7b_8bit | 0.0759 |  | 4.2381 | 1.0638 |  |
+| `mlx_zonos3_small_nvfp4` | ml ro reading (ml_ro_reading) | success | qwen3_asr_1_7b_8bit | 0.0111 |  | 3.2652 | 1.0013 |  |
+| `mlx_zonos3_small_nvfp4` | ml bg reading (ml_bg_reading) | success | mlx_whisper | 0.0132 |  | 3.4865 | 1.0448 |  |
+| `mlx_zonos3_small_nvfp4` | ml el reading (ml_el_reading) | success | qwen3_asr_1_7b_8bit | 0.06 |  | 4.0655 | 1.0554 |  |
+| `mlx_zonos3_small_nvfp4` | ml uk reading (ml_uk_reading) | success | mlx_whisper | 0.0 |  | 3.9071 | 1.0855 |  |
+| `mlx_zonos3_small_nvfp4` | ml he reading (ml_he_reading) | success | mlx_whisper | 0.0492 |  | 2.477 | 0.9819 |  |
+| `mlx_zonos3_small_nvfp4` | ml ta reading (ml_ta_reading) | success | mlx_whisper | 0.0732 |  | 3.4393 | 1.0499 |  |
+| `mlx_zonos3_small_nvfp4` | ml te reading (ml_te_reading) | success | mlx_whisper | 0.1618 |  | 1.5417 | 1.0426 |  |
+| `mlx_zonos3_small_nvfp4` | ml ms reading (ml_ms_reading) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.9297 | 1.0344 |  |
+| `mlx_zonos3_small_nvfp4` | 中文日期、时间与单位朗读 (core_zh_date_units) | success | qwen3_asr_1_7b_8bit | 0.027 |  | 1.8378 | 1.0286 |  |
+| `mlx_zonos3_small_nvfp4` | 中文多音字朗读 (core_zh_polyphone) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.3517 | 1.1003 |  |
+| `mlx_zonos3_small_nvfp4` | 中文地址与人名朗读 (core_zh_address) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.5123 | 0.9958 |  |
+| `mlx_zonos3_small_nvfp4` | 中文普通长句朗读 (core_zh_plain_long) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.7529 | 0.9881 |  |
+| `mlx_zonos3_small_nvfp4` | 英文日期、时间与单位朗读 (core_en_date_units) | success | qwen3_asr_1_7b_8bit | 0.0952 |  | 4.5209 | 0.9842 |  |
+| `mlx_zonos3_small_nvfp4` | 英文缩写词朗读 (core_en_acronyms) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.9751 | 0.9546 |  |
+| `mlx_zonos3_small_nvfp4` | 英文同形异音词朗读 (core_en_homographs) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 4.4826 | 1.0275 |  |
+| `mlx_zonos3_small_nvfp4` | 英文普通长句朗读 (core_en_plain_long) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 4.3584 | 1.0006 |  |
+| `mlx_zonos3_small_nvfp4` | 英文情绪控制：开心 (control_emotion_en_happy) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.4558 | 1.0571 |  |
+| `mlx_zonos3_small_nvfp4` | 英文情绪控制：悲伤 (control_emotion_en_sad) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 2.7528 | 1.0943 |  |
+| `mlx_zonos3_small_nvfp4` | 英文情绪控制：愤怒 (control_emotion_en_angry) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.4729 | 1.0793 |  |
+| `mlx_zonos3_small_nvfp4` | 越南语参考音色克隆 (clone_vi_same) | success | qwen3_asr_1_7b_8bit | 0.0 | 0.7929 | 2.6647 | 1.0672 |  |
+| `mlx_zonos3_small_nvfp4` | 英文参考音色克隆 (clone_en_same) | success | qwen3_asr_1_7b_8bit | 0.0 | 0.9359 | 4.2985 | 1.0903 |  |
+| `mlx_zonos3_small_nvfp4` | 中文参考音色克隆 (clone_zh_same) | success | qwen3_asr_1_7b_8bit | 0.0 | 0.9274 | 3.1802 | 1.0252 |  |
+| `mlx_zonos3_small_nvfp4` | 三秒英文短参考音色克隆 (clone_3s_en) | success | qwen3_asr_1_7b_8bit | 0.0 | 0.7829 | 4.4696 | 1.1127 |  |
+| `mlx_zonos3_small_nvfp4` | 英文参考音色说中文克隆 (xling_en_to_zh) | success | qwen3_asr_1_7b_8bit | 0.55 | 0.8023 | 3.8464 | 1.0382 |  |
+| `mlx_zonos3_small_nvfp4` | 英文参考音色说日语克隆 (xling_en_to_ja) | success | qwen3_asr_1_7b_8bit | 0.9714 | 0.7321 | 4.272 | 1.5517 |  |
+| `mlx_zonos3_small_nvfp4` | 中文参考音色说英文克隆 (xling_zh_to_en) | success | qwen3_asr_1_7b_8bit | 1.0 | 0.8405 | 2.5415 | 1.2434 |  |
+| `mlx_zonos3_small_nvfp4` | 英文表演式参考音色克隆 (scenema_clone_tarkin_en) | success | qwen3_asr_1_7b_8bit | 0.0 | 0.8102 | 4.3458 | 1.0786 |  |
+| `mlx_zonos3_small_nvfp4` | 英文参考音色说西语克隆 (scenema_polyglot_obama_es) | success | qwen3_asr_1_7b_8bit | 0.0 | 0.6241 | 3.4074 | 1.2021 |  |
+| `mlx_zonos3_small_nvfp4` | ml sl reading (ml_sl_reading) | success | mlx_whisper | 0.0 |  | 3.2035 | 0.7105 |  |
+| `mlx_zonos3_small_nvfp4` | ml hr reading (ml_hr_reading) | success | mlx_whisper | 0.0 |  | 3.2495 | 0.6584 |  |
+| `mlx_zonos3_small_nvfp4` | ml lt reading (ml_lt_reading) | success | mlx_whisper | 0.0227 |  | 2.298 | 0.632 |  |
+| `mlx_zonos3_small_nvfp4` | ml lv reading (ml_lv_reading) | success | mlx_whisper | 0.0 |  | 3.6393 | 0.6488 |  |
+| `mlx_zonos3_small_nvfp4` | ml et reading (ml_et_reading) | success | mlx_whisper | 0.0247 |  | 3.1517 | 0.6649 |  |
+| `mlx_zonos3_small_nvfp4` | ml mk reading (ml_mk_reading) | success | qwen3_asr_1_7b_8bit | 0.012 |  | 1.8751 | 0.66 |  |
+| `mlx_zonos3_small_nvfp4` | ml fa reading (ml_fa_reading) | success | qwen3_asr_1_7b_8bit | 0.0857 |  | 3.6385 | 0.6606 |  |
+| `mlx_zonos3_small_nvfp4` | ml fil reading (ml_fil_reading) | success | qwen3_asr_1_7b_8bit | 0.02 |  | 3.2514 | 0.6665 |  |
+| `mlx_zonos3_small_nvfp4` | ml sw reading (ml_sw_reading) | success | mlx_whisper | 0.0217 |  | 1.6214 | 0.6183 |  |
+| `mlx_zonos3_small_nvfp4` | 英文儿童故事女声音色设计 (control_voice_design_child) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 4.5289 | 0.6717 |  |
+| `mlx_zonos3_small_nvfp4` | 中文近讲 ASMR 女声音色设计 (control_voice_design_asmr) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 1.3968 | 0.6725 |  |
+| `mlx_zonos3_small_nvfp4` | 西语体育解说角色音色设计 (control_voice_design_sports) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 1.3125 | 0.7709 |  |
+| `mlx_zonos3_small_nvfp4` | MOSS 中文显式停顿标记 (moss_pause_markup_zh) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 3.7313 | 0.7837 |  |
+| `mlx_zonos3_small_nvfp4` | 中文女声歌曲风格生成 (voxcpm2_song_zh_female) | success | qwen3_asr_1_7b_8bit | 0.0357 |  | 2.3192 | 0.6206 |  |
+| `mlx_zonos3_small_nvfp4` | 英文流行歌曲风格生成 (voxcpm2_song_en_pop) | success | qwen3_asr_1_7b_8bit | 0.0 |  | 1.2649 | 0.6867 |  |
 
 ## 本地 TTS 覆盖状态
 
@@ -1260,6 +1336,7 @@
 | `mlx_ming3_0_5b_8bit` | scored | `/Users/vanch/mlx-Ming-3.0-tts` |
 | `mlx_zonos2_bf16` | missing_checkpoint_or_project | `/Users/vanch/mlx-ZONOS2` |
 | `mlx_zonos3_mini_ptq` | scored | `/Users/vanch/mlx-ZONOS3` |
+| `mlx_zonos3_small_nvfp4` | scored | `/Users/vanch/bench_sandbox/zonos3-small-nvfp4` |
 | `mlx_moss_tts_local_transformer_v1_5` | scored | `/Users/vanch/mlx-MOSS-TTS-Local-Transformer-v1.5` |
 | `mlx_moss_tts_v15_8b_8bit` | scored | `/Users/vanch/mlx-moss-tts` |
 | `mlx_fireredaudio_8bit` | scored | `/Users/vanch/mlx-FireRedAudio` |

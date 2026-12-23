@@ -2234,6 +2234,103 @@
       "weakest_axis": "自然度与音频质量"
     },
     {
+      "model_id": "mlx_zonos3_small",
+      "model_version": "project_rollup",
+      "run_id": "v02_plus_vieneu_lux_scenema_20260610_091619",
+      "content_accuracy_score": 87.364,
+      "content_accuracy_coverage_pct": 100.0,
+      "content_accuracy_evidence_coverage_pct": 100.0,
+      "content_accuracy_success_cases": 11,
+      "content_accuracy_evaluated_cases": 11,
+      "content_accuracy_comparable_score": "",
+      "content_accuracy_comparable_cases": 0,
+      "content_accuracy_supported": "yes",
+      "content_accuracy_expected_cases": 11,
+      "naturalness_audio_quality_score": 75.247,
+      "naturalness_audio_quality_coverage_pct": 100.0,
+      "naturalness_audio_quality_evidence_coverage_pct": 100.0,
+      "naturalness_audio_quality_success_cases": 6,
+      "naturalness_audio_quality_evaluated_cases": 6,
+      "naturalness_audio_quality_comparable_score": "",
+      "naturalness_audio_quality_comparable_cases": 0,
+      "naturalness_audio_quality_supported": "yes",
+      "naturalness_audio_quality_expected_cases": 6,
+      "multilingual_score": 80.005,
+      "multilingual_coverage_pct": 100.0,
+      "multilingual_evidence_coverage_pct": 100.0,
+      "multilingual_success_cases": 40,
+      "multilingual_evaluated_cases": 40,
+      "multilingual_comparable_score": 92.044,
+      "multilingual_comparable_cases": 5,
+      "multilingual_supported": "yes",
+      "multilingual_expected_cases": 40,
+      "dialect_score": 0.0,
+      "dialect_coverage_pct": 0.0,
+      "dialect_evidence_coverage_pct": 0.0,
+      "dialect_success_cases": 0,
+      "dialect_evaluated_cases": 0,
+      "dialect_comparable_score": "",
+      "dialect_comparable_cases": 0,
+      "dialect_supported": "no",
+      "dialect_expected_cases": 0,
+      "speaker_clone_robustness_score": 65.816,
+      "speaker_clone_robustness_coverage_pct": 100.0,
+      "speaker_clone_robustness_evidence_coverage_pct": 100.0,
+      "speaker_clone_robustness_success_cases": 9,
+      "speaker_clone_robustness_evaluated_cases": 9,
+      "speaker_clone_robustness_comparable_score": 86.41,
+      "speaker_clone_robustness_comparable_cases": 4,
+      "speaker_clone_robustness_supported": "yes",
+      "speaker_clone_robustness_expected_cases": 9,
+      "expressive_control_score": 0.0,
+      "expressive_control_coverage_pct": 100.0,
+      "expressive_control_evidence_coverage_pct": 0.0,
+      "expressive_control_success_cases": 9,
+      "expressive_control_evaluated_cases": 0,
+      "expressive_control_comparable_score": "",
+      "expressive_control_comparable_cases": 0,
+      "expressive_control_supported": "yes",
+      "expressive_control_expected_cases": 9,
+      "complex_paralinguistic_score": 0.0,
+      "complex_paralinguistic_coverage_pct": 100.0,
+      "complex_paralinguistic_evidence_coverage_pct": 0.0,
+      "complex_paralinguistic_success_cases": 3,
+      "complex_paralinguistic_evaluated_cases": 0,
+      "complex_paralinguistic_comparable_score": "",
+      "complex_paralinguistic_comparable_cases": 0,
+      "complex_paralinguistic_supported": "yes",
+      "complex_paralinguistic_expected_cases": 3,
+      "longform_stability_score": 94.984,
+      "longform_stability_coverage_pct": 100.0,
+      "longform_stability_evidence_coverage_pct": 100.0,
+      "longform_stability_success_cases": 3,
+      "longform_stability_evaluated_cases": 3,
+      "longform_stability_comparable_score": "",
+      "longform_stability_comparable_cases": 0,
+      "longform_stability_supported": "yes",
+      "longform_stability_expected_cases": 3,
+      "rtf_efficiency_score": 57.332,
+      "rtf_efficiency_coverage_pct": 100.0,
+      "rtf_efficiency_evidence_coverage_pct": 100.0,
+      "rtf_efficiency_success_cases": 75,
+      "rtf_efficiency_evaluated_cases": 75,
+      "rtf_efficiency_comparable_score": "",
+      "rtf_efficiency_comparable_cases": 0,
+      "rtf_efficiency_supported": "yes",
+      "rtf_efficiency_expected_cases": 75,
+      "quality_index": 84.047,
+      "quality_index_takes": 1,
+      "quality_index_sd": "",
+      "quality_index_by_take": "84.05",
+      "tested_axis_count": 6,
+      "supported_axis_count": 8,
+      "claimed_untested_axes": "",
+      "hexagon_score": 65.654,
+      "radar_score": 65.654,
+      "strongest_axis": "短段落连续性（分钟级长文待测）",
+      "weakest_axis": "RTF 生成效率"
+    },
+    {
       "model_id": "mlx_auk",
       "model_version": "project_rollup",
       "run_id": "v02_plus_vieneu_lux_scenema_20260610_091619",
@@ -10339,6 +10436,213 @@
       "comparable_case_count": 0,
       "success_cases": "clone_3s_en;clone_en_same;clone_vi_same;clone_zh_same;control_emotion_angry;control_emotion_en_angry;control_emotion_en_happy;control_emotion_en_sad;control_emotion_happy;control_emotion_sad;core_ar_names;core_de_instruction;core_en_acronyms;core_en_date_units;core_en_homographs;core_en_numbers;core_en_plain_long;core_es_question;core_fr_long_sentence;core_hi_amount;core_ja_reading;core_ko_customer;core_vi_reading;core_zh_address;core_zh_date_units;core_zh_en_codeswitch;core_zh_numbers;core_zh_plain_long;core_zh_polyphone;ml_bg_reading;ml_cs_reading;ml_da_reading;ml_el_reading;ml_fi_reading;ml_he_reading;ml_hu_reading;ml_id_reading;ml_it_reading;ml_ms_reading;ml_nl_reading;ml_no_reading;ml_pl_reading;ml_pt_reading;ml_ro_reading;ml_ru_reading;ml_sk_reading;ml_sv_reading;ml_ta_reading;ml_te_reading;ml_th_reading;ml_tr_reading;ml_uk_reading;scenema_clone_tarkin_en;scenema_longform_en;scenema_polyglot_obama_es;stress_long_en;stress_long_zh;xling_en_to_ja;xling_en_to_zh;xling_zh_to_en",
       "missing_cases": ""
+    },
+    {
+      "model_id": "mlx_zonos3_small",
+      "model_version": "project_rollup",
+      "axis_id": "content_accuracy",
+      "axis_title": "内容准确与可懂度",
+      "axis_short_title": "内容准确",
+      "axis_score": 87.364,
+      "quality_score": 87.364,
+      "evaluated_case_count": 11,
+      "evidence_coverage_pct": 100.0,
+      "evidence_status": "proxy_only",
+      "coverage_pct": 100.0,
+      "expected_case_count": 11,
+      "tested_case_count": 11,
+      "success_case_count": 11,
+      "status": "已覆盖",
+      "claim_status": "tested",
+      "attempted_quality_score": 87.364,
+      "comparable_quality_score": "",
+      "comparable_case_count": 0,
+      "success_cases": "core_en_acronyms;core_en_date_units;core_en_homographs;core_en_numbers;core_en_plain_long;core_zh_address;core_zh_date_units;core_zh_en_codeswitch;core_zh_numbers;core_zh_plain_long;core_zh_polyphone",
+      "missing_cases": ""
+    },
+    {
+      "model_id": "mlx_zonos3_small",
+      "model_version": "project_rollup",
+      "axis_id": "naturalness_audio_quality",
+      "axis_title": "自然度与音频质量",
+      "axis_short_title": "自然音质",
+      "axis_score": 75.247,
+      "quality_score": 75.247,
+      "evaluated_case_count": 6,
+      "evidence_coverage_pct": 100.0,
+      "evidence_status": "proxy_only",
+      "coverage_pct": 100.0,
+      "expected_case_count": 6,
+      "tested_case_count": 6,
+      "success_case_count": 6,
+      "status": "已覆盖",
+      "claim_status": "tested",
+      "attempted_quality_score": 75.247,
+      "comparable_quality_score": "",
+      "comparable_case_count": 0,
+      "success_cases": "core_en_numbers;core_zh_en_codeswitch;core_zh_numbers;scenema_longform_en;stress_long_en;stress_long_zh",
+      "missing_cases": ""
+    },
+    {
+      "model_id": "mlx_zonos3_small",
+      "model_version": "project_rollup",
+      "axis_id": "multilingual",
+      "axis_title": "多语种能力",
+      "axis_short_title": "多语种",
+      "axis_score": 80.005,
+      "quality_score": 80.005,
+      "evaluated_case_count": 40,
+      "evidence_coverage_pct": 100.0,
+      "evidence_status": "proxy_only",
+      "coverage_pct": 100.0,
+      "expected_case_count": 40,
+      "tested_case_count": 40,
+      "success_case_count": 40,
+      "status": "已覆盖",
+      "claim_status": "tested",
+      "attempted_quality_score": 92.044,
+      "comparable_quality_score": 92.044,
+      "comparable_case_count": 5,
+      "success_cases": "core_ar_names;core_de_instruction;core_es_question;core_fr_long_sentence;core_hi_amount;core_ja_reading;core_ko_customer;core_vi_reading;ml_bg_reading;ml_cs_reading;ml_da_reading;ml_el_reading;ml_et_reading;ml_fa_reading;ml_fi_reading;ml_fil_reading;ml_he_reading;ml_hr_reading;ml_hu_reading;ml_id_reading;ml_it_reading;ml_lt_reading;ml_lv_reading;ml_mk_reading;ml_ms_reading;ml_nl_reading;ml_no_reading;ml_pl_reading;ml_pt_reading;ml_ro_reading;ml_ru_reading;ml_sk_reading;ml_sl_reading;ml_sv_reading;ml_sw_reading;ml_ta_reading;ml_te_reading;ml_th_reading;ml_tr_reading;ml_uk_reading",
+      "missing_cases": ""
+    },
+    {
+      "model_id": "mlx_zonos3_small",
+      "model_version": "project_rollup",
+      "axis_id": "dialect",
+      "axis_title": "方言能力",
+      "axis_short_title": "方言",
+      "axis_score": 0.0,
+      "quality_score": 0.0,
+      "evaluated_case_count": 0,
+      "evidence_coverage_pct": 0.0,
+      "evidence_status": "proxy_only",
+      "coverage_pct": 0.0,
+      "expected_case_count": 0,
+      "tested_case_count": 0,
+      "success_case_count": 0,
+      "status": "无官方能力",
+      "claim_status": "unsupported",
+      "attempted_quality_score": 0.0,
+      "comparable_quality_score": "",
+      "comparable_case_count": 0,
+      "success_cases": "",
+      "missing_cases": ""
+    },
+    {
+      "model_id": "mlx_zonos3_small",
+      "model_version": "project_rollup",
+      "axis_id": "speaker_clone_robustness",
+      "axis_title": "音色克隆与鲁棒性",
+      "axis_short_title": "音色克隆",
+      "axis_score": 65.816,
+      "quality_score": 65.816,
+      "evaluated_case_count": 9,
+      "evidence_coverage_pct": 100.0,
+      "evidence_status": "proxy_only",
+      "coverage_pct": 100.0,
+      "expected_case_count": 9,
+      "tested_case_count": 9,
+      "success_case_count": 9,
+      "status": "已覆盖",
+      "claim_status": "tested",
+      "attempted_quality_score": 86.41,
+      "comparable_quality_score": 86.41,
+      "comparable_case_count": 4,
+      "success_cases": "clone_3s_en;clone_en_same;clone_vi_same;clone_zh_same;scenema_clone_tarkin_en;scenema_polyglot_obama_es;xling_en_to_ja;xling_en_to_zh;xling_zh_to_en",
+      "missing_cases": ""
+    },
+    {
+      "model_id": "mlx_zonos3_small",
+      "model_version": "project_rollup",
+      "axis_id": "expressive_control",
+      "axis_title": "情绪、风格与韵律控制",
+      "axis_short_title": "表达控制",
+      "axis_score": 0.0,
+      "quality_score": 0.0,
+      "evaluated_case_count": 0,
+      "evidence_coverage_pct": 0.0,
+      "evidence_status": "pending",
+      "coverage_pct": 100.0,
+      "expected_case_count": 9,
+      "tested_case_count": 9,
+      "success_case_count": 9,
+      "status": "已覆盖",
+      "claim_status": "pending",
+      "attempted_quality_score": 0.0,
+      "comparable_quality_score": "",
+      "comparable_case_count": 0,
+      "success_cases": "control_emotion_angry;control_emotion_en_angry;control_emotion_en_happy;control_emotion_en_sad;control_emotion_happy;control_emotion_sad;control_voice_design_asmr;control_voice_design_child;control_voice_design_sports",
+      "missing_cases": ""
+    },
+    {
+      "model_id": "mlx_zonos3_small",
+      "model_version": "project_rollup",
+      "axis_id": "complex_paralinguistic",
+      "axis_title": "复杂文本与副语言能力",
+      "axis_short_title": "复杂副语",
+      "axis_score": 0.0,
+      "quality_score": 0.0,
+      "evaluated_case_count": 0,
+      "evidence_coverage_pct": 0.0,
+      "evidence_status": "pending",
+      "coverage_pct": 100.0,
+      "expected_case_count": 3,
+      "tested_case_count": 3,
+      "success_case_count": 3,
+      "status": "已覆盖",
+      "claim_status": "pending",
+      "attempted_quality_score": 0.0,
+      "comparable_quality_score": "",
+      "comparable_case_count": 0,
+      "success_cases": "moss_pause_markup_zh;voxcpm2_song_en_pop;voxcpm2_song_zh_female",
+      "missing_cases": ""
+    },
+    {
+      "model_id": "mlx_zonos3_small",
+      "model_version": "project_rollup",
+      "axis_id": "longform_stability",
+      "axis_title": "短段落连续性（分钟级长文待测）",
+      "axis_short_title": "段落连续性",
+      "axis_score": 94.984,
+      "quality_score": 94.984,
+      "evaluated_case_count": 3,
+      "evidence_coverage_pct": 100.0,
+      "evidence_status": "proxy_only",
+      "coverage_pct": 100.0,
+      "expected_case_count": 3,
+      "tested_case_count": 3,
+      "success_case_count": 3,
+      "status": "已覆盖",
+      "claim_status": "tested",
+      "attempted_quality_score": 94.984,
+      "comparable_quality_score": "",
+      "comparable_case_count": 0,
+      "success_cases": "scenema_longform_en;stress_long_en;stress_long_zh",
+      "missing_cases": ""
+    },
+    {
+      "model_id": "mlx_zonos3_small",
+      "model_version": "project_rollup",
+      "axis_id": "rtf_efficiency",
+      "axis_title": "RTF 生成效率",
+      "axis_short_title": "RTF效率",
+      "axis_score": 57.332,
+      "quality_score": 57.332,
+      "evaluated_case_count": 75,
+      "evidence_coverage_pct": 100.0,
+      "evidence_status": "proxy_only",
+      "coverage_pct": 100.0,
+      "expected_case_count": 75,
+      "tested_case_count": 75,
+      "success_case_count": 75,
+      "status": "已覆盖",
+      "claim_status": "tested",
+      "attempted_quality_score": 57.332,
+      "comparable_quality_score": "",
+      "comparable_case_count": 0,
+      "success_cases": "clone_3s_en;clone_en_same;clone_vi_same;clone_zh_same;control_emotion_angry;control_emotion_en_angry;control_emotion_en_happy;control_emotion_en_sad;control_emotion_happy;control_emotion_sad;control_voice_design_asmr;control_voice_design_child;control_voice_design_sports;core_ar_names;core_de_instruction;core_en_acronyms;core_en_date_units;core_en_homographs;core_en_numbers;core_en_plain_long;core_es_question;core_fr_long_sentence;core_hi_amount;core_ja_reading;core_ko_customer;core_vi_reading;core_zh_address;core_zh_date_units;core_zh_en_codeswitch;core_zh_numbers;core_zh_plain_long;core_zh_polyphone;ml_bg_reading;ml_cs_reading;ml_da_reading;ml_el_reading;ml_et_reading;ml_fa_reading;ml_fi_reading;ml_fil_reading;ml_he_reading;ml_hr_reading;ml_hu_reading;ml_id_reading;ml_it_reading;ml_lt_reading;ml_lv_reading;ml_mk_reading;ml_ms_reading;ml_nl_reading;ml_no_reading;ml_pl_reading;ml_pt_reading;ml_ro_reading;ml_ru_reading;ml_sk_reading;ml_sl_reading;ml_sv_reading;ml_sw_reading;ml_ta_reading;ml_te_reading;ml_th_reading;ml_tr_reading;ml_uk_reading;moss_pause_markup_zh;scenema_clone_tarkin_en;scenema_longform_en;scenema_polyglot_obama_es;stress_long_en;stress_long_zh;voxcpm2_song_en_pop;voxcpm2_song_zh_female;xling_en_to_ja;xling_en_to_zh;xling_zh_to_en",
+      "missing_cases": ""
     }
   ],
   "cases": [
@@ -10359,8 +10663,8 @@
       "evidence_id": "baseline",
       "human_review_required": "no",
       "control_claim_status": "objective_proxy",
-      "expected_model_count": 25,
-      "expected_models": "mlx_audio8_air;mlx_auk;mlx_breeze_tts2;mlx_confucius4_tts;mlx_cosyvoice3;mlx_dots_tts;mlx_drama3;mlx_drama3_ja;mlx_fireredaudio;mlx_fireredtts3;mlx_higgs_audio;mlx_indextts2.5;mlx_kokoro;mlx_magpie;mlx_ming3_0.5b;mlx_ming3_tiny_7.9b;mlx_moss_tts;mlx_moss_tts_8b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_qwen3_tts;mlx_voxcpm2;mlx_voxmel;mlx_voxmel_03b;mlx_zonos3",
+      "expected_model_count": 26,
+      "expected_models": "mlx_audio8_air;mlx_auk;mlx_breeze_tts2;mlx_confucius4_tts;mlx_cosyvoice3;mlx_dots_tts;mlx_drama3;mlx_drama3_ja;mlx_fireredaudio;mlx_fireredtts3;mlx_higgs_audio;mlx_indextts2.5;mlx_kokoro;mlx_magpie;mlx_ming3_0.5b;mlx_ming3_tiny_7.9b;mlx_moss_tts;mlx_moss_tts_8b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_qwen3_tts;mlx_voxcpm2;mlx_voxmel;mlx_voxmel_03b;mlx_zonos3;mlx_zonos3_small",
       "source_demo": ""
     },
     {
@@ -10380,8 +10684,8 @@
       "evidence_id": "baseline",
       "human_review_required": "no",
       "control_claim_status": "objective_proxy",
-      "expected_model_count": 34,
-      "expected_models": "mlx_audio8_air;mlx_auk;mlx_breeze_tts2;mlx_caramel2;mlx_confucius4_tts;mlx_cosyvoice3;mlx_dots_tts;mlx_drama3;mlx_drama3_ja;mlx_fireredaudio;mlx_fireredtts3;mlx_higgs_audio;mlx_indextts2.5;mlx_indextts2_vietnamese;mlx_kitten_tts2_mini;mlx_kitten_tts2_nano;mlx_kitten_tts2_pico;mlx_kokoro;mlx_magpie;mlx_ming3_0.5b;mlx_ming3_tiny_7.9b;mlx_moss_tts;mlx_moss_tts_8b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_pocket_tts_v4;mlx_qwen3_tts;mlx_reverb;mlx_supertonic;mlx_vieneu;mlx_voxcpm2;mlx_voxmel;mlx_voxmel_03b;mlx_zonos3",
+      "expected_model_count": 35,
+      "expected_models": "mlx_audio8_air;mlx_auk;mlx_breeze_tts2;mlx_caramel2;mlx_confucius4_tts;mlx_cosyvoice3;mlx_dots_tts;mlx_drama3;mlx_drama3_ja;mlx_fireredaudio;mlx_fireredtts3;mlx_higgs_audio;mlx_indextts2.5;mlx_indextts2_vietnamese;mlx_kitten_tts2_mini;mlx_kitten_tts2_nano;mlx_kitten_tts2_pico;mlx_kokoro;mlx_magpie;mlx_ming3_0.5b;mlx_ming3_tiny_7.9b;mlx_moss_tts;mlx_moss_tts_8b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_pocket_tts_v4;mlx_qwen3_tts;mlx_reverb;mlx_supertonic;mlx_vieneu;mlx_voxcpm2;mlx_voxmel;mlx_voxmel_03b;mlx_zonos3;mlx_zonos3_small",
       "source_demo": ""
     },
     {
@@ -10401,8 +10705,8 @@
       "evidence_id": "baseline",
       "human_review_required": "no",
       "control_claim_status": "objective_proxy",
-      "expected_model_count": 25,
-      "expected_models": "mlx_audio8_air;mlx_auk;mlx_breeze_tts2;mlx_confucius4_tts;mlx_cosyvoice3;mlx_dots_tts;mlx_drama3;mlx_drama3_ja;mlx_fireredaudio;mlx_fireredtts3;mlx_higgs_audio;mlx_indextts2.5;mlx_kokoro;mlx_magpie;mlx_ming3_0.5b;mlx_ming3_tiny_7.9b;mlx_moss_tts;mlx_moss_tts_8b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_qwen3_tts;mlx_voxcpm2;mlx_voxmel;mlx_voxmel_03b;mlx_zonos3",
+      "expected_model_count": 26,
+      "expected_models": "mlx_audio8_air;mlx_auk;mlx_breeze_tts2;mlx_confucius4_tts;mlx_cosyvoice3;mlx_dots_tts;mlx_drama3;mlx_drama3_ja;mlx_fireredaudio;mlx_fireredtts3;mlx_higgs_audio;mlx_indextts2.5;mlx_kokoro;mlx_magpie;mlx_ming3_0.5b;mlx_ming3_tiny_7.9b;mlx_moss_tts;mlx_moss_tts_8b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_qwen3_tts;mlx_voxcpm2;mlx_voxmel;mlx_voxmel_03b;mlx_zonos3;mlx_zonos3_small",
       "source_demo": ""
     },
     {
@@ -10422,8 +10726,8 @@
       "evidence_id": "baseline",
       "human_review_required": "no",
       "control_claim_status": "objective_proxy",
-      "expected_model_count": 25,
-      "expected_models": "mlx_audio8_air;mlx_auk;mlx_breeze_tts2;mlx_confucius4_tts;mlx_cosyvoice3;mlx_dots_tts;mlx_drama3;mlx_drama3_ja;mlx_fireredaudio;mlx_fireredtts3;mlx_higgs_audio;mlx_indextts2.5;mlx_kokoro;mlx_magpie;mlx_ming3_0.5b;mlx_ming3_tiny_7.9b;mlx_moss_tts;mlx_moss_tts_8b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_qwen3_tts;mlx_voxcpm2;mlx_voxmel;mlx_voxmel_03b;mlx_zonos3",
+      "expected_model_count": 26,
+      "expected_models": "mlx_audio8_air;mlx_auk;mlx_breeze_tts2;mlx_confucius4_tts;mlx_cosyvoice3;mlx_dots_tts;mlx_drama3;mlx_drama3_ja;mlx_fireredaudio;mlx_fireredtts3;mlx_higgs_audio;mlx_indextts2.5;mlx_kokoro;mlx_magpie;mlx_ming3_0.5b;mlx_ming3_tiny_7.9b;mlx_moss_tts;mlx_moss_tts_8b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_qwen3_tts;mlx_voxcpm2;mlx_voxmel;mlx_voxmel_03b;mlx_zonos3;mlx_zonos3_small",
       "source_demo": ""
     },
     {
@@ -10443,8 +10747,8 @@
       "evidence_id": "baseline",
       "human_review_required": "no",
       "control_claim_status": "objective_proxy",
-      "expected_model_count": 25,
-      "expected_models": "mlx_audio8_air;mlx_auk;mlx_breeze_tts2;mlx_confucius4_tts;mlx_cosyvoice3;mlx_dots_tts;mlx_drama3;mlx_drama3_ja;mlx_fireredaudio;mlx_fireredtts3;mlx_higgs_audio;mlx_indextts2.5;mlx_kokoro;mlx_magpie;mlx_ming3_0.5b;mlx_ming3_tiny_7.9b;mlx_moss_tts;mlx_moss_tts_8b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_qwen3_tts;mlx_voxcpm2;mlx_voxmel;mlx_voxmel_03b;mlx_zonos3",
+      "expected_model_count": 26,
+      "expected_models": "mlx_audio8_air;mlx_auk;mlx_breeze_tts2;mlx_confucius4_tts;mlx_cosyvoice3;mlx_dots_tts;mlx_drama3;mlx_drama3_ja;mlx_fireredaudio;mlx_fireredtts3;mlx_higgs_audio;mlx_indextts2.5;mlx_kokoro;mlx_magpie;mlx_ming3_0.5b;mlx_ming3_tiny_7.9b;mlx_moss_tts;mlx_moss_tts_8b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_qwen3_tts;mlx_voxcpm2;mlx_voxmel;mlx_voxmel_03b;mlx_zonos3;mlx_zonos3_small",
       "source_demo": ""
     },
     {
@@ -10464,8 +10768,8 @@
       "evidence_id": "baseline",
       "human_review_required": "no",
       "control_claim_status": "objective_proxy",
-      "expected_model_count": 25,
-      "expected_models": "mlx_audio8_air;mlx_auk;mlx_breeze_tts2;mlx_confucius4_tts;mlx_cosyvoice3;mlx_dots_tts;mlx_drama3;mlx_drama3_ja;mlx_fireredaudio;mlx_fireredtts3;mlx_higgs_audio;mlx_indextts2.5;mlx_kokoro;mlx_magpie;mlx_ming3_0.5b;mlx_ming3_tiny_7.9b;mlx_moss_tts;mlx_moss_tts_8b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_qwen3_tts;mlx_voxcpm2;mlx_voxmel;mlx_voxmel_03b;mlx_zonos3",
+      "expected_model_count": 26,
+      "expected_models": "mlx_audio8_air;mlx_auk;mlx_breeze_tts2;mlx_confucius4_tts;mlx_cosyvoice3;mlx_dots_tts;mlx_drama3;mlx_drama3_ja;mlx_fireredaudio;mlx_fireredtts3;mlx_higgs_audio;mlx_indextts2.5;mlx_kokoro;mlx_magpie;mlx_ming3_0.5b;mlx_ming3_tiny_7.9b;mlx_moss_tts;mlx_moss_tts_8b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_qwen3_tts;mlx_voxcpm2;mlx_voxmel;mlx_voxmel_03b;mlx_zonos3;mlx_zonos3_small",
       "source_demo": ""
     },
     {
@@ -10485,8 +10789,8 @@
       "evidence_id": "baseline",
       "human_review_required": "no",
       "control_claim_status": "objective_proxy",
-      "expected_model_count": 25,
-      "expected_models": "mlx_audio8_air;mlx_auk;mlx_breeze_tts2;mlx_confucius4_tts;mlx_cosyvoice3;mlx_dots_tts;mlx_drama3;mlx_drama3_ja;mlx_fireredaudio;mlx_fireredtts3;mlx_higgs_audio;mlx_indextts2.5;mlx_kokoro;mlx_magpie;mlx_ming3_0.5b;mlx_ming3_tiny_7.9b;mlx_moss_tts;mlx_moss_tts_8b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_qwen3_tts;mlx_voxcpm2;mlx_voxmel;mlx_voxmel_03b;mlx_zonos3",
+      "expected_model_count": 26,
+      "expected_models": "mlx_audio8_air;mlx_auk;mlx_breeze_tts2;mlx_confucius4_tts;mlx_cosyvoice3;mlx_dots_tts;mlx_drama3;mlx_drama3_ja;mlx_fireredaudio;mlx_fireredtts3;mlx_higgs_audio;mlx_indextts2.5;mlx_kokoro;mlx_magpie;mlx_ming3_0.5b;mlx_ming3_tiny_7.9b;mlx_moss_tts;mlx_moss_tts_8b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_qwen3_tts;mlx_voxcpm2;mlx_voxmel;mlx_voxmel_03b;mlx_zonos3;mlx_zonos3_small",
       "source_demo": ""
     },
     {
@@ -10506,8 +10810,8 @@
       "evidence_id": "baseline",
       "human_review_required": "no",
       "control_claim_status": "objective_proxy",
-      "expected_model_count": 34,
-      "expected_models": "mlx_audio8_air;mlx_auk;mlx_breeze_tts2;mlx_caramel2;mlx_confucius4_tts;mlx_cosyvoice3;mlx_dots_tts;mlx_drama3;mlx_drama3_ja;mlx_fireredaudio;mlx_fireredtts3;mlx_higgs_audio;mlx_indextts2.5;mlx_indextts2_vietnamese;mlx_kitten_tts2_mini;mlx_kitten_tts2_nano;mlx_kitten_tts2_pico;mlx_kokoro;mlx_magpie;mlx_ming3_0.5b;mlx_ming3_tiny_7.9b;mlx_moss_tts;mlx_moss_tts_8b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_pocket_tts_v4;mlx_qwen3_tts;mlx_reverb;mlx_supertonic;mlx_vieneu;mlx_voxcpm2;mlx_voxmel;mlx_voxmel_03b;mlx_zonos3",
+      "expected_model_count": 35,
+      "expected_models": "mlx_audio8_air;mlx_auk;mlx_breeze_tts2;mlx_caramel2;mlx_confucius4_tts;mlx_cosyvoice3;mlx_dots_tts;mlx_drama3;mlx_drama3_ja;mlx_fireredaudio;mlx_fireredtts3;mlx_higgs_audio;mlx_indextts2.5;mlx_indextts2_vietnamese;mlx_kitten_tts2_mini;mlx_kitten_tts2_nano;mlx_kitten_tts2_pico;mlx_kokoro;mlx_magpie;mlx_ming3_0.5b;mlx_ming3_tiny_7.9b;mlx_moss_tts;mlx_moss_tts_8b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_pocket_tts_v4;mlx_qwen3_tts;mlx_reverb;mlx_supertonic;mlx_vieneu;mlx_voxcpm2;mlx_voxmel;mlx_voxmel_03b;mlx_zonos3;mlx_zonos3_small",
       "source_demo": ""
     },
     {
@@ -10527,8 +10831,8 @@
       "evidence_id": "baseline",
       "human_review_required": "no",
       "control_claim_status": "objective_proxy",
-      "expected_model_count": 34,
-      "expected_models": "mlx_audio8_air;mlx_auk;mlx_breeze_tts2;mlx_caramel2;mlx_confucius4_tts;mlx_cosyvoice3;mlx_dots_tts;mlx_drama3;mlx_drama3_ja;mlx_fireredaudio;mlx_fireredtts3;mlx_higgs_audio;mlx_indextts2.5;mlx_indextts2_vietnamese;mlx_kitten_tts2_mini;mlx_kitten_tts2_nano;mlx_kitten_tts2_pico;mlx_kokoro;mlx_magpie;mlx_ming3_0.5b;mlx_ming3_tiny_7.9b;mlx_moss_tts;mlx_moss_tts_8b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_pocket_tts_v4;mlx_qwen3_tts;mlx_reverb;mlx_supertonic;mlx_vieneu;mlx_voxcpm2;mlx_voxmel;mlx_voxmel_03b;mlx_zonos3",
+      "expected_model_count": 35,
+      "expected_models": "mlx_audio8_air;mlx_auk;mlx_breeze_tts2;mlx_caramel2;mlx_confucius4_tts;mlx_cosyvoice3;mlx_dots_tts;mlx_drama3;mlx_drama3_ja;mlx_fireredaudio;mlx_fireredtts3;mlx_higgs_audio;mlx_indextts2.5;mlx_indextts2_vietnamese;mlx_kitten_tts2_mini;mlx_kitten_tts2_nano;mlx_kitten_tts2_pico;mlx_kokoro;mlx_magpie;mlx_ming3_0.5b;mlx_ming3_tiny_7.9b;mlx_moss_tts;mlx_moss_tts_8b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_pocket_tts_v4;mlx_qwen3_tts;mlx_reverb;mlx_supertonic;mlx_vieneu;mlx_voxcpm2;mlx_voxmel;mlx_voxmel_03b;mlx_zonos3;mlx_zonos3_small",
       "source_demo": ""
     },
     {
@@ -10548,8 +10852,8 @@
       "evidence_id": "baseline",
       "human_review_required": "no",
       "control_claim_status": "objective_proxy",
-      "expected_model_count": 34,
-      "expected_models": "mlx_audio8_air;mlx_auk;mlx_breeze_tts2;mlx_caramel2;mlx_confucius4_tts;mlx_cosyvoice3;mlx_dots_tts;mlx_drama3;mlx_drama3_ja;mlx_fireredaudio;mlx_fireredtts3;mlx_higgs_audio;mlx_indextts2.5;mlx_indextts2_vietnamese;mlx_kitten_tts2_mini;mlx_kitten_tts2_nano;mlx_kitten_tts2_pico;mlx_kokoro;mlx_magpie;mlx_ming3_0.5b;mlx_ming3_tiny_7.9b;mlx_moss_tts;mlx_moss_tts_8b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_pocket_tts_v4;mlx_qwen3_tts;mlx_reverb;mlx_supertonic;mlx_vieneu;mlx_voxcpm2;mlx_voxmel;mlx_voxmel_03b;mlx_zonos3",
+      "expected_model_count": 35,
+      "expected_models": "mlx_audio8_air;mlx_auk;mlx_breeze_tts2;mlx_caramel2;mlx_confucius4_tts;mlx_cosyvoice3;mlx_dots_tts;mlx_drama3;mlx_drama3_ja;mlx_fireredaudio;mlx_fireredtts3;mlx_higgs_audio;mlx_indextts2.5;mlx_indextts2_vietnamese;mlx_kitten_tts2_mini;mlx_kitten_tts2_nano;mlx_kitten_tts2_pico;mlx_kokoro;mlx_magpie;mlx_ming3_0.5b;mlx_ming3_tiny_7.9b;mlx_moss_tts;mlx_moss_tts_8b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_pocket_tts_v4;mlx_qwen3_tts;mlx_reverb;mlx_supertonic;mlx_vieneu;mlx_voxcpm2;mlx_voxmel;mlx_voxmel_03b;mlx_zonos3;mlx_zonos3_small",
       "source_demo": ""
     },
     {
@@ -10569,8 +10873,8 @@
       "evidence_id": "baseline",
       "human_review_required": "no",
       "control_claim_status": "objective_proxy",
-      "expected_model_count": 34,
-      "expected_models": "mlx_audio8_air;mlx_auk;mlx_breeze_tts2;mlx_caramel2;mlx_confucius4_tts;mlx_cosyvoice3;mlx_dots_tts;mlx_drama3;mlx_drama3_ja;mlx_fireredaudio;mlx_fireredtts3;mlx_higgs_audio;mlx_indextts2.5;mlx_indextts2_vietnamese;mlx_kitten_tts2_mini;mlx_kitten_tts2_nano;mlx_kitten_tts2_pico;mlx_kokoro;mlx_magpie;mlx_ming3_0.5b;mlx_ming3_tiny_7.9b;mlx_moss_tts;mlx_moss_tts_8b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_pocket_tts_v4;mlx_qwen3_tts;mlx_reverb;mlx_supertonic;mlx_vieneu;mlx_voxcpm2;mlx_voxmel;mlx_voxmel_03b;mlx_zonos3",
+      "expected_model_count": 35,
+      "expected_models": "mlx_audio8_air;mlx_auk;mlx_breeze_tts2;mlx_caramel2;mlx_confucius4_tts;mlx_cosyvoice3;mlx_dots_tts;mlx_drama3;mlx_drama3_ja;mlx_fireredaudio;mlx_fireredtts3;mlx_higgs_audio;mlx_indextts2.5;mlx_indextts2_vietnamese;mlx_kitten_tts2_mini;mlx_kitten_tts2_nano;mlx_kitten_tts2_pico;mlx_kokoro;mlx_magpie;mlx_ming3_0.5b;mlx_ming3_tiny_7.9b;mlx_moss_tts;mlx_moss_tts_8b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_pocket_tts_v4;mlx_qwen3_tts;mlx_reverb;mlx_supertonic;mlx_vieneu;mlx_voxcpm2;mlx_voxmel;mlx_voxmel_03b;mlx_zonos3;mlx_zonos3_small",
       "source_demo": ""
     },
     {
@@ -10590,8 +10894,8 @@
       "evidence_id": "omnivoice;voxcpm2;qwen3",
       "human_review_required": "no",
       "control_claim_status": "objective_proxy",
-      "expected_model_count": 22,
-      "expected_models": "mlx_audio8_air;mlx_confucius4_tts;mlx_cosyvoice3;mlx_dots_tts;mlx_drama3;mlx_drama3_ja;mlx_fireredtts3;mlx_higgs_audio;mlx_indextts2.5;mlx_kitten_tts2_mini;mlx_kokoro;mlx_magpie;mlx_ming3_0.5b;mlx_ming3_tiny_7.9b;mlx_moss_tts;mlx_moss_tts_8b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_qwen3_tts;mlx_supertonic;mlx_voxcpm2;mlx_zonos3",
+      "expected_model_count": 23,
+      "expected_models": "mlx_audio8_air;mlx_confucius4_tts;mlx_cosyvoice3;mlx_dots_tts;mlx_drama3;mlx_drama3_ja;mlx_fireredtts3;mlx_higgs_audio;mlx_indextts2.5;mlx_kitten_tts2_mini;mlx_kokoro;mlx_magpie;mlx_ming3_0.5b;mlx_ming3_tiny_7.9b;mlx_moss_tts;mlx_moss_tts_8b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_qwen3_tts;mlx_supertonic;mlx_voxcpm2;mlx_zonos3;mlx_zonos3_small",
       "source_demo": ""
     },
     {
@@ -10611,8 +10915,8 @@
       "evidence_id": "omnivoice;voxcpm2;qwen3",
       "human_review_required": "no",
       "control_claim_status": "objective_proxy",
-      "expected_model_count": 20,
-      "expected_models": "mlx_audio8_air;mlx_confucius4_tts;mlx_cosyvoice3;mlx_dots_tts;mlx_drama3;mlx_drama3_ja;mlx_fireredtts3;mlx_higgs_audio;mlx_kitten_tts2_mini;mlx_magpie;mlx_ming3_0.5b;mlx_ming3_tiny_7.9b;mlx_moss_tts;mlx_moss_tts_8b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_qwen3_tts;mlx_supertonic;mlx_voxcpm2;mlx_zonos3",
+      "expected_model_count": 21,
+      "expected_models": "mlx_audio8_air;mlx_confucius4_tts;mlx_cosyvoice3;mlx_dots_tts;mlx_drama3;mlx_drama3_ja;mlx_fireredtts3;mlx_higgs_audio;mlx_kitten_tts2_mini;mlx_magpie;mlx_ming3_0.5b;mlx_ming3_tiny_7.9b;mlx_moss_tts;mlx_moss_tts_8b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_qwen3_tts;mlx_supertonic;mlx_voxcpm2;mlx_zonos3;mlx_zonos3_small",
       "source_demo": ""
     },
     {
@@ -10632,8 +10936,8 @@
       "evidence_id": "omnivoice;voxcpm2;qwen3",
       "human_review_required": "no",
       "control_claim_status": "objective_proxy",
-      "expected_model_count": 23,
-      "expected_models": "mlx_audio8_air;mlx_cosyvoice3;mlx_dots_tts;mlx_drama3;mlx_drama3_ja;mlx_fireredtts3;mlx_higgs_audio;mlx_indextts2.5;mlx_kitten_tts2_mini;mlx_kitten_tts2_nano;mlx_kitten_tts2_pico;mlx_kokoro;mlx_magpie;mlx_moss_tts;mlx_moss_tts_8b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_pocket_tts_v4;mlx_qwen3_tts;mlx_reverb;mlx_supertonic;mlx_voxcpm2;mlx_zonos3",
+      "expected_model_count": 24,
+      "expected_models": "mlx_audio8_air;mlx_cosyvoice3;mlx_dots_tts;mlx_drama3;mlx_drama3_ja;mlx_fireredtts3;mlx_higgs_audio;mlx_indextts2.5;mlx_kitten_tts2_mini;mlx_kitten_tts2_nano;mlx_kitten_tts2_pico;mlx_kokoro;mlx_magpie;mlx_moss_tts;mlx_moss_tts_8b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_pocket_tts_v4;mlx_qwen3_tts;mlx_reverb;mlx_supertonic;mlx_voxcpm2;mlx_zonos3;mlx_zonos3_small",
       "source_demo": ""
     },
     {
@@ -10653,8 +10957,8 @@
       "evidence_id": "omnivoice;voxcpm2;qwen3",
       "human_review_required": "no",
       "control_claim_status": "objective_proxy",
-      "expected_model_count": 24,
-      "expected_models": "mlx_audio8_air;mlx_cosyvoice3;mlx_dots_tts;mlx_drama3;mlx_drama3_ja;mlx_fireredtts3;mlx_higgs_audio;mlx_kitten_tts2_mini;mlx_kitten_tts2_nano;mlx_kitten_tts2_pico;mlx_kokoro;mlx_magpie;mlx_ming3_0.5b;mlx_ming3_tiny_7.9b;mlx_moss_tts;mlx_moss_tts_8b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_pocket_tts_v4;mlx_qwen3_tts;mlx_reverb;mlx_supertonic;mlx_voxcpm2;mlx_zonos3",
+      "expected_model_count": 25,
+      "expected_models": "mlx_audio8_air;mlx_cosyvoice3;mlx_dots_tts;mlx_drama3;mlx_drama3_ja;mlx_fireredtts3;mlx_higgs_audio;mlx_kitten_tts2_mini;mlx_kitten_tts2_nano;mlx_kitten_tts2_pico;mlx_kokoro;mlx_magpie;mlx_ming3_0.5b;mlx_ming3_tiny_7.9b;mlx_moss_tts;mlx_moss_tts_8b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_pocket_tts_v4;mlx_qwen3_tts;mlx_reverb;mlx_supertonic;mlx_voxcpm2;mlx_zonos3;mlx_zonos3_small",
       "source_demo": ""
     },
     {
@@ -10674,8 +10978,8 @@
       "evidence_id": "omnivoice;voxcpm2;qwen3",
       "human_review_required": "no",
       "control_claim_status": "objective_proxy",
-      "expected_model_count": 21,
-      "expected_models": "mlx_audio8_air;mlx_cosyvoice3;mlx_dots_tts;mlx_drama3;mlx_drama3_ja;mlx_fireredtts3;mlx_higgs_audio;mlx_kitten_tts2_mini;mlx_kitten_tts2_nano;mlx_kitten_tts2_pico;mlx_magpie;mlx_moss_tts;mlx_moss_tts_8b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_pocket_tts_v4;mlx_qwen3_tts;mlx_reverb;mlx_supertonic;mlx_voxcpm2;mlx_zonos3",
+      "expected_model_count": 22,
+      "expected_models": "mlx_audio8_air;mlx_cosyvoice3;mlx_dots_tts;mlx_drama3;mlx_drama3_ja;mlx_fireredtts3;mlx_higgs_audio;mlx_kitten_tts2_mini;mlx_kitten_tts2_nano;mlx_kitten_tts2_pico;mlx_magpie;mlx_moss_tts;mlx_moss_tts_8b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_pocket_tts_v4;mlx_qwen3_tts;mlx_reverb;mlx_supertonic;mlx_voxcpm2;mlx_zonos3;mlx_zonos3_small",
       "source_demo": ""
     },
     {
@@ -10695,8 +10999,8 @@
       "evidence_id": "omnivoice;voxcpm2",
       "human_review_required": "no",
       "control_claim_status": "objective_proxy",
-      "expected_model_count": 15,
-      "expected_models": "mlx_audio8_air;mlx_confucius4_tts;mlx_dots_tts;mlx_fireredtts3;mlx_higgs_audio;mlx_indextts2_vietnamese;mlx_magpie;mlx_moss_tts;mlx_moss_tts_8b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_supertonic;mlx_vieneu;mlx_voxcpm2;mlx_zonos3",
+      "expected_model_count": 16,
+      "expected_models": "mlx_audio8_air;mlx_confucius4_tts;mlx_dots_tts;mlx_fireredtts3;mlx_higgs_audio;mlx_indextts2_vietnamese;mlx_magpie;mlx_moss_tts;mlx_moss_tts_8b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_supertonic;mlx_vieneu;mlx_voxcpm2;mlx_zonos3;mlx_zonos3_small",
       "source_demo": ""
     },
     {
@@ -10716,8 +11020,8 @@
       "evidence_id": "voxcpm2;omnivoice",
       "human_review_required": "no",
       "control_claim_status": "objective_proxy",
-      "expected_model_count": 16,
-      "expected_models": "mlx_audio8_air;mlx_dots_tts;mlx_fireredtts3;mlx_higgs_audio;mlx_kitten_tts2_mini;mlx_kitten_tts2_nano;mlx_kitten_tts2_pico;mlx_kokoro;mlx_magpie;mlx_moss_tts;mlx_moss_tts_8b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_supertonic;mlx_voxcpm2;mlx_zonos3",
+      "expected_model_count": 17,
+      "expected_models": "mlx_audio8_air;mlx_dots_tts;mlx_fireredtts3;mlx_higgs_audio;mlx_kitten_tts2_mini;mlx_kitten_tts2_nano;mlx_kitten_tts2_pico;mlx_kokoro;mlx_magpie;mlx_moss_tts;mlx_moss_tts_8b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_supertonic;mlx_voxcpm2;mlx_zonos3;mlx_zonos3_small",
       "source_demo": ""
     },
     {
@@ -10737,8 +11041,8 @@
       "evidence_id": "voxcpm2;omnivoice",
       "human_review_required": "no",
       "control_claim_status": "objective_proxy",
-      "expected_model_count": 13,
-      "expected_models": "mlx_audio8_air;mlx_dots_tts;mlx_fireredtts3;mlx_higgs_audio;mlx_indextts2.5;mlx_magpie;mlx_moss_tts;mlx_moss_tts_8b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_supertonic;mlx_voxcpm2;mlx_zonos3",
+      "expected_model_count": 14,
+      "expected_models": "mlx_audio8_air;mlx_dots_tts;mlx_fireredtts3;mlx_higgs_audio;mlx_indextts2.5;mlx_magpie;mlx_moss_tts;mlx_moss_tts_8b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_supertonic;mlx_voxcpm2;mlx_zonos3;mlx_zonos3_small",
       "source_demo": ""
     },
     {
@@ -10758,8 +11062,8 @@
       "evidence_id": "",
       "human_review_required": "",
       "control_claim_status": "",
-      "expected_model_count": 22,
-      "expected_models": "mlx_audio8_air;mlx_cosyvoice3;mlx_dots_tts;mlx_drama3;mlx_drama3_ja;mlx_fireredtts3;mlx_higgs_audio;mlx_kitten_tts2_mini;mlx_kitten_tts2_nano;mlx_kitten_tts2_pico;mlx_kokoro;mlx_magpie;mlx_moss_tts;mlx_moss_tts_8b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_pocket_tts_v4;mlx_qwen3_tts;mlx_reverb;mlx_supertonic;mlx_voxcpm2;mlx_zonos3",
+      "expected_model_count": 23,
+      "expected_models": "mlx_audio8_air;mlx_cosyvoice3;mlx_dots_tts;mlx_drama3;mlx_drama3_ja;mlx_fireredtts3;mlx_higgs_audio;mlx_kitten_tts2_mini;mlx_kitten_tts2_nano;mlx_kitten_tts2_pico;mlx_kokoro;mlx_magpie;mlx_moss_tts;mlx_moss_tts_8b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_pocket_tts_v4;mlx_qwen3_tts;mlx_reverb;mlx_supertonic;mlx_voxcpm2;mlx_zonos3;mlx_zonos3_small",
       "source_demo": ""
     },
     {
@@ -10779,8 +11083,8 @@
       "evidence_id": "",
       "human_review_required": "",
       "control_claim_status": "",
-      "expected_model_count": 21,
-      "expected_models": "mlx_audio8_air;mlx_dots_tts;mlx_drama3;mlx_drama3_ja;mlx_fireredtts3;mlx_higgs_audio;mlx_kitten_tts2_mini;mlx_kitten_tts2_nano;mlx_kitten_tts2_pico;mlx_kokoro;mlx_magpie;mlx_moss_tts;mlx_moss_tts_8b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_pocket_tts_v4;mlx_qwen3_tts;mlx_reverb;mlx_supertonic;mlx_voxcpm2;mlx_zonos3",
+      "expected_model_count": 22,
+      "expected_models": "mlx_audio8_air;mlx_dots_tts;mlx_drama3;mlx_drama3_ja;mlx_fireredtts3;mlx_higgs_audio;mlx_kitten_tts2_mini;mlx_kitten_tts2_nano;mlx_kitten_tts2_pico;mlx_kokoro;mlx_magpie;mlx_moss_tts;mlx_moss_tts_8b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_pocket_tts_v4;mlx_qwen3_tts;mlx_reverb;mlx_supertonic;mlx_voxcpm2;mlx_zonos3;mlx_zonos3_small",
       "source_demo": ""
     },
     {
@@ -10800,8 +11104,8 @@
       "evidence_id": "",
       "human_review_required": "",
       "control_claim_status": "",
-      "expected_model_count": 18,
-      "expected_models": "mlx_audio8_air;mlx_cosyvoice3;mlx_dots_tts;mlx_drama3;mlx_drama3_ja;mlx_fireredtts3;mlx_higgs_audio;mlx_kitten_tts2_mini;mlx_kitten_tts2_nano;mlx_kitten_tts2_pico;mlx_moss_tts;mlx_moss_tts_8b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_qwen3_tts;mlx_supertonic;mlx_voxcpm2;mlx_zonos3",
+      "expected_model_count": 19,
+      "expected_models": "mlx_audio8_air;mlx_cosyvoice3;mlx_dots_tts;mlx_drama3;mlx_drama3_ja;mlx_fireredtts3;mlx_higgs_audio;mlx_kitten_tts2_mini;mlx_kitten_tts2_nano;mlx_kitten_tts2_pico;mlx_moss_tts;mlx_moss_tts_8b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_qwen3_tts;mlx_supertonic;mlx_voxcpm2;mlx_zonos3;mlx_zonos3_small",
       "source_demo": ""
     },
     {
@@ -10821,8 +11125,8 @@
       "evidence_id": "",
       "human_review_required": "",
       "control_claim_status": "",
-      "expected_model_count": 9,
-      "expected_models": "mlx_audio8_air;mlx_dots_tts;mlx_fireredtts3;mlx_higgs_audio;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_supertonic;mlx_voxcpm2;mlx_zonos3",
+      "expected_model_count": 10,
+      "expected_models": "mlx_audio8_air;mlx_dots_tts;mlx_fireredtts3;mlx_higgs_audio;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_supertonic;mlx_voxcpm2;mlx_zonos3;mlx_zonos3_small",
       "source_demo": ""
     },
     {
@@ -10842,8 +11146,8 @@
       "evidence_id": "",
       "human_review_required": "",
       "control_claim_status": "",
-      "expected_model_count": 11,
-      "expected_models": "mlx_audio8_air;mlx_confucius4_tts;mlx_dots_tts;mlx_fireredtts3;mlx_higgs_audio;mlx_moss_tts;mlx_moss_tts_8b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_voxcpm2;mlx_zonos3",
+      "expected_model_count": 12,
+      "expected_models": "mlx_audio8_air;mlx_confucius4_tts;mlx_dots_tts;mlx_fireredtts3;mlx_higgs_audio;mlx_moss_tts;mlx_moss_tts_8b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_voxcpm2;mlx_zonos3;mlx_zonos3_small",
       "source_demo": ""
     },
     {
@@ -10863,8 +11167,8 @@
       "evidence_id": "",
       "human_review_required": "",
       "control_claim_status": "",
-      "expected_model_count": 12,
-      "expected_models": "mlx_audio8_air;mlx_dots_tts;mlx_fireredtts3;mlx_higgs_audio;mlx_kitten_tts2_mini;mlx_moss_tts;mlx_moss_tts_8b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_supertonic;mlx_voxcpm2;mlx_zonos3",
+      "expected_model_count": 13,
+      "expected_models": "mlx_audio8_air;mlx_dots_tts;mlx_fireredtts3;mlx_higgs_audio;mlx_kitten_tts2_mini;mlx_moss_tts;mlx_moss_tts_8b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_supertonic;mlx_voxcpm2;mlx_zonos3;mlx_zonos3_small",
       "source_demo": ""
     },
     {
@@ -10884,8 +11188,8 @@
       "evidence_id": "",
       "human_review_required": "",
       "control_claim_status": "",
-      "expected_model_count": 13,
-      "expected_models": "mlx_audio8_air;mlx_dots_tts;mlx_fireredtts3;mlx_higgs_audio;mlx_kitten_tts2_mini;mlx_moss_tts;mlx_moss_tts_8b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_pocket_tts_v4;mlx_supertonic;mlx_voxcpm2;mlx_zonos3",
+      "expected_model_count": 14,
+      "expected_models": "mlx_audio8_air;mlx_dots_tts;mlx_fireredtts3;mlx_higgs_audio;mlx_kitten_tts2_mini;mlx_moss_tts;mlx_moss_tts_8b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_pocket_tts_v4;mlx_supertonic;mlx_voxcpm2;mlx_zonos3;mlx_zonos3_small",
       "source_demo": ""
     },
     {
@@ -10905,8 +11209,8 @@
       "evidence_id": "",
       "human_review_required": "",
       "control_claim_status": "",
-      "expected_model_count": 12,
-      "expected_models": "mlx_audio8_air;mlx_dots_tts;mlx_fireredtts3;mlx_higgs_audio;mlx_moss_tts;mlx_moss_tts_8b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_reverb;mlx_supertonic;mlx_voxcpm2;mlx_zonos3",
+      "expected_model_count": 13,
+      "expected_models": "mlx_audio8_air;mlx_dots_tts;mlx_fireredtts3;mlx_higgs_audio;mlx_moss_tts;mlx_moss_tts_8b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_reverb;mlx_supertonic;mlx_voxcpm2;mlx_zonos3;mlx_zonos3_small",
       "source_demo": ""
     },
     {
@@ -10926,8 +11230,8 @@
       "evidence_id": "",
       "human_review_required": "",
       "control_claim_status": "",
-      "expected_model_count": 10,
-      "expected_models": "mlx_audio8_air;mlx_higgs_audio;mlx_kitten_tts2_mini;mlx_moss_tts;mlx_moss_tts_8b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_supertonic;mlx_voxcpm2;mlx_zonos3",
+      "expected_model_count": 11,
+      "expected_models": "mlx_audio8_air;mlx_higgs_audio;mlx_kitten_tts2_mini;mlx_moss_tts;mlx_moss_tts_8b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_supertonic;mlx_voxcpm2;mlx_zonos3;mlx_zonos3_small",
       "source_demo": ""
     },
     {
@@ -10947,8 +11251,8 @@
       "evidence_id": "",
       "human_review_required": "",
       "control_claim_status": "",
-      "expected_model_count": 9,
-      "expected_models": "mlx_higgs_audio;mlx_kitten_tts2_mini;mlx_moss_tts;mlx_moss_tts_8b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_supertonic;mlx_voxcpm2;mlx_zonos3",
+      "expected_model_count": 10,
+      "expected_models": "mlx_higgs_audio;mlx_kitten_tts2_mini;mlx_moss_tts;mlx_moss_tts_8b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_supertonic;mlx_voxcpm2;mlx_zonos3;mlx_zonos3_small",
       "source_demo": ""
     },
     {
@@ -10968,8 +11272,8 @@
       "evidence_id": "",
       "human_review_required": "",
       "control_claim_status": "",
-      "expected_model_count": 12,
-      "expected_models": "mlx_audio8_air;mlx_dots_tts;mlx_fireredtts3;mlx_higgs_audio;mlx_kitten_tts2_mini;mlx_moss_tts;mlx_moss_tts_8b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_supertonic;mlx_voxcpm2;mlx_zonos3",
+      "expected_model_count": 13,
+      "expected_models": "mlx_audio8_air;mlx_dots_tts;mlx_fireredtts3;mlx_higgs_audio;mlx_kitten_tts2_mini;mlx_moss_tts;mlx_moss_tts_8b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_supertonic;mlx_voxcpm2;mlx_zonos3;mlx_zonos3_small",
       "source_demo": ""
     },
     {
@@ -10989,8 +11293,8 @@
       "evidence_id": "",
       "human_review_required": "",
       "control_claim_status": "",
-      "expected_model_count": 6,
-      "expected_models": "mlx_audio8_air;mlx_higgs_audio;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_voxcpm2;mlx_zonos3",
+      "expected_model_count": 7,
+      "expected_models": "mlx_audio8_air;mlx_higgs_audio;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_voxcpm2;mlx_zonos3;mlx_zonos3_small",
       "source_demo": ""
     },
     {
@@ -11010,8 +11314,8 @@
       "evidence_id": "",
       "human_review_required": "",
       "control_claim_status": "",
-      "expected_model_count": 9,
-      "expected_models": "mlx_dots_tts;mlx_fireredtts3;mlx_higgs_audio;mlx_moss_tts;mlx_moss_tts_8b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_supertonic;mlx_zonos3",
+      "expected_model_count": 10,
+      "expected_models": "mlx_dots_tts;mlx_fireredtts3;mlx_higgs_audio;mlx_moss_tts;mlx_moss_tts_8b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_supertonic;mlx_zonos3;mlx_zonos3_small",
       "source_demo": ""
     },
     {
@@ -11031,8 +11335,8 @@
       "evidence_id": "",
       "human_review_required": "",
       "control_claim_status": "",
-      "expected_model_count": 5,
-      "expected_models": "mlx_higgs_audio;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_supertonic;mlx_zonos3",
+      "expected_model_count": 6,
+      "expected_models": "mlx_higgs_audio;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_supertonic;mlx_zonos3;mlx_zonos3_small",
       "source_demo": ""
     },
     {
@@ -11052,8 +11356,8 @@
       "evidence_id": "",
       "human_review_required": "",
       "control_claim_status": "",
-      "expected_model_count": 4,
-      "expected_models": "mlx_higgs_audio;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_supertonic",
+      "expected_model_count": 5,
+      "expected_models": "mlx_higgs_audio;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_supertonic;mlx_zonos3_small",
       "source_demo": ""
     },
     {
@@ -11073,8 +11377,8 @@
       "evidence_id": "",
       "human_review_required": "",
       "control_claim_status": "",
-      "expected_model_count": 4,
-      "expected_models": "mlx_higgs_audio;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_supertonic",
+      "expected_model_count": 5,
+      "expected_models": "mlx_higgs_audio;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_supertonic;mlx_zonos3_small",
       "source_demo": ""
     },
     {
@@ -11094,8 +11398,8 @@
       "evidence_id": "",
       "human_review_required": "",
       "control_claim_status": "",
-      "expected_model_count": 7,
-      "expected_models": "mlx_higgs_audio;mlx_moss_tts;mlx_moss_tts_8b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_supertonic;mlx_zonos3",
+      "expected_model_count": 8,
+      "expected_models": "mlx_higgs_audio;mlx_moss_tts;mlx_moss_tts_8b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_supertonic;mlx_zonos3;mlx_zonos3_small",
       "source_demo": ""
     },
     {
@@ -11115,8 +11419,8 @@
       "evidence_id": "",
       "human_review_required": "",
       "control_claim_status": "",
-      "expected_model_count": 9,
-      "expected_models": "mlx_dots_tts;mlx_fireredtts3;mlx_higgs_audio;mlx_moss_tts;mlx_moss_tts_8b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_supertonic;mlx_zonos3",
+      "expected_model_count": 10,
+      "expected_models": "mlx_dots_tts;mlx_fireredtts3;mlx_higgs_audio;mlx_moss_tts;mlx_moss_tts_8b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_supertonic;mlx_zonos3;mlx_zonos3_small",
       "source_demo": ""
     },
     {
@@ -11136,8 +11440,8 @@
       "evidence_id": "",
       "human_review_required": "",
       "control_claim_status": "",
-      "expected_model_count": 5,
-      "expected_models": "mlx_higgs_audio;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_supertonic;mlx_zonos3",
+      "expected_model_count": 6,
+      "expected_models": "mlx_higgs_audio;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_supertonic;mlx_zonos3;mlx_zonos3_small",
       "source_demo": ""
     },
     {
@@ -11157,8 +11461,8 @@
       "evidence_id": "",
       "human_review_required": "",
       "control_claim_status": "",
-      "expected_model_count": 10,
-      "expected_models": "mlx_dots_tts;mlx_fireredtts3;mlx_higgs_audio;mlx_moss_tts;mlx_moss_tts_8b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_supertonic;mlx_voxcpm2;mlx_zonos3",
+      "expected_model_count": 11,
+      "expected_models": "mlx_dots_tts;mlx_fireredtts3;mlx_higgs_audio;mlx_moss_tts;mlx_moss_tts_8b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_supertonic;mlx_voxcpm2;mlx_zonos3;mlx_zonos3_small",
       "source_demo": ""
     },
     {
@@ -11178,8 +11482,8 @@
       "evidence_id": "",
       "human_review_required": "",
       "control_claim_status": "",
-      "expected_model_count": 7,
-      "expected_models": "mlx_dots_tts;mlx_fireredtts3;mlx_higgs_audio;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_supertonic;mlx_zonos3",
+      "expected_model_count": 8,
+      "expected_models": "mlx_dots_tts;mlx_fireredtts3;mlx_higgs_audio;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_supertonic;mlx_zonos3;mlx_zonos3_small",
       "source_demo": ""
     },
     {
@@ -11199,8 +11503,8 @@
       "evidence_id": "",
       "human_review_required": "",
       "control_claim_status": "",
-      "expected_model_count": 4,
-      "expected_models": "mlx_higgs_audio;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_supertonic",
+      "expected_model_count": 5,
+      "expected_models": "mlx_higgs_audio;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_supertonic;mlx_zonos3_small",
       "source_demo": ""
     },
     {
@@ -11220,8 +11524,8 @@
       "evidence_id": "",
       "human_review_required": "",
       "control_claim_status": "",
-      "expected_model_count": 4,
-      "expected_models": "mlx_higgs_audio;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_supertonic",
+      "expected_model_count": 5,
+      "expected_models": "mlx_higgs_audio;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_supertonic;mlx_zonos3_small",
       "source_demo": ""
     },
     {
@@ -11241,8 +11545,8 @@
       "evidence_id": "",
       "human_review_required": "",
       "control_claim_status": "",
-      "expected_model_count": 4,
-      "expected_models": "mlx_higgs_audio;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_supertonic",
+      "expected_model_count": 5,
+      "expected_models": "mlx_higgs_audio;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_supertonic;mlx_zonos3_small",
       "source_demo": ""
     },
     {
@@ -11262,8 +11566,8 @@
       "evidence_id": "",
       "human_review_required": "",
       "control_claim_status": "",
-      "expected_model_count": 5,
-      "expected_models": "mlx_higgs_audio;mlx_moss_tts;mlx_moss_tts_8b;mlx_omnivoice;mlx_omnivoice_vietnamese",
+      "expected_model_count": 6,
+      "expected_models": "mlx_higgs_audio;mlx_moss_tts;mlx_moss_tts_8b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_zonos3_small",
       "source_demo": ""
     },
     {
@@ -11283,8 +11587,8 @@
       "evidence_id": "",
       "human_review_required": "",
       "control_claim_status": "",
-      "expected_model_count": 5,
-      "expected_models": "mlx_higgs_audio;mlx_moss_tts;mlx_moss_tts_8b;mlx_omnivoice;mlx_omnivoice_vietnamese",
+      "expected_model_count": 6,
+      "expected_models": "mlx_higgs_audio;mlx_moss_tts;mlx_moss_tts_8b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_zonos3_small",
       "source_demo": ""
     },
     {
@@ -11304,8 +11608,8 @@
       "evidence_id": "",
       "human_review_required": "",
       "control_claim_status": "",
-      "expected_model_count": 7,
-      "expected_models": "mlx_higgs_audio;mlx_moss_tts;mlx_moss_tts_8b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_voxcpm2;mlx_zonos3",
+      "expected_model_count": 8,
+      "expected_models": "mlx_higgs_audio;mlx_moss_tts;mlx_moss_tts_8b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_voxcpm2;mlx_zonos3;mlx_zonos3_small",
       "source_demo": ""
     },
     {
@@ -11325,8 +11629,8 @@
       "evidence_id": "",
       "human_review_required": "",
       "control_claim_status": "",
-      "expected_model_count": 4,
-      "expected_models": "mlx_higgs_audio;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_zonos3",
+      "expected_model_count": 5,
+      "expected_models": "mlx_higgs_audio;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_zonos3;mlx_zonos3_small",
       "source_demo": ""
     },
     {
@@ -11346,8 +11650,8 @@
       "evidence_id": "",
       "human_review_required": "",
       "control_claim_status": "",
-      "expected_model_count": 4,
-      "expected_models": "mlx_higgs_audio;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_zonos3",
+      "expected_model_count": 5,
+      "expected_models": "mlx_higgs_audio;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_zonos3;mlx_zonos3_small",
       "source_demo": ""
     },
     {
@@ -11367,8 +11671,8 @@
       "evidence_id": "",
       "human_review_required": "",
       "control_claim_status": "",
-      "expected_model_count": 8,
-      "expected_models": "mlx_audio8_air;mlx_higgs_audio;mlx_moss_tts;mlx_moss_tts_8b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_voxcpm2;mlx_zonos3",
+      "expected_model_count": 9,
+      "expected_models": "mlx_audio8_air;mlx_higgs_audio;mlx_moss_tts;mlx_moss_tts_8b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_voxcpm2;mlx_zonos3;mlx_zonos3_small",
       "source_demo": ""
     },
     {
@@ -11388,8 +11692,8 @@
       "evidence_id": "",
       "human_review_required": "",
       "control_claim_status": "",
-      "expected_model_count": 5,
-      "expected_models": "mlx_higgs_audio;mlx_moss_tts_8b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_voxcpm2",
+      "expected_model_count": 6,
+      "expected_models": "mlx_higgs_audio;mlx_moss_tts_8b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_voxcpm2;mlx_zonos3_small",
       "source_demo": ""
     },
     {
@@ -11409,8 +11713,8 @@
       "evidence_id": "",
       "human_review_required": "",
       "control_claim_status": "",
-      "expected_model_count": 7,
-      "expected_models": "mlx_higgs_audio;mlx_kitten_tts2_mini;mlx_moss_tts;mlx_moss_tts_8b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_voxcpm2",
+      "expected_model_count": 8,
+      "expected_models": "mlx_higgs_audio;mlx_kitten_tts2_mini;mlx_moss_tts;mlx_moss_tts_8b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_voxcpm2;mlx_zonos3_small",
       "source_demo": ""
     },
     {
@@ -11472,8 +11776,8 @@
       "evidence_id": "dots",
       "human_review_required": "no",
       "control_claim_status": "objective_proxy",
-      "expected_model_count": 27,
-      "expected_models": "mlx_audio8_air;mlx_auk;mlx_breeze_tts2;mlx_confucius4_tts;mlx_cosyvoice3;mlx_dots_tts;mlx_drama3;mlx_drama3_ja;mlx_fireredaudio;mlx_fireredtts3;mlx_higgs_audio;mlx_indextts2.5;mlx_indextts2_vietnamese;mlx_ming3_0.5b;mlx_ming3_tiny_7.9b;mlx_moss_tts;mlx_moss_tts_8b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_pocket_tts_v4;mlx_qwen3_tts;mlx_reverb;mlx_vieneu;mlx_voxcpm2;mlx_voxmel;mlx_voxmel_03b;mlx_zonos3",
+      "expected_model_count": 28,
+      "expected_models": "mlx_audio8_air;mlx_auk;mlx_breeze_tts2;mlx_confucius4_tts;mlx_cosyvoice3;mlx_dots_tts;mlx_drama3;mlx_drama3_ja;mlx_fireredaudio;mlx_fireredtts3;mlx_higgs_audio;mlx_indextts2.5;mlx_indextts2_vietnamese;mlx_ming3_0.5b;mlx_ming3_tiny_7.9b;mlx_moss_tts;mlx_moss_tts_8b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_pocket_tts_v4;mlx_qwen3_tts;mlx_reverb;mlx_vieneu;mlx_voxcpm2;mlx_voxmel;mlx_voxmel_03b;mlx_zonos3;mlx_zonos3_small",
       "source_demo": ""
     },
     {
@@ -11493,8 +11797,8 @@
       "evidence_id": "dots",
       "human_review_required": "no",
       "control_claim_status": "objective_proxy",
-      "expected_model_count": 23,
-      "expected_models": "mlx_audio8_air;mlx_auk;mlx_breeze_tts2;mlx_confucius4_tts;mlx_cosyvoice3;mlx_dots_tts;mlx_drama3;mlx_drama3_ja;mlx_fireredaudio;mlx_fireredtts3;mlx_higgs_audio;mlx_indextts2.5;mlx_ming3_0.5b;mlx_ming3_tiny_7.9b;mlx_moss_tts;mlx_moss_tts_8b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_qwen3_tts;mlx_voxcpm2;mlx_voxmel;mlx_voxmel_03b;mlx_zonos3",
+      "expected_model_count": 24,
+      "expected_models": "mlx_audio8_air;mlx_auk;mlx_breeze_tts2;mlx_confucius4_tts;mlx_cosyvoice3;mlx_dots_tts;mlx_drama3;mlx_drama3_ja;mlx_fireredaudio;mlx_fireredtts3;mlx_higgs_audio;mlx_indextts2.5;mlx_ming3_0.5b;mlx_ming3_tiny_7.9b;mlx_moss_tts;mlx_moss_tts_8b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_qwen3_tts;mlx_voxcpm2;mlx_voxmel;mlx_voxmel_03b;mlx_zonos3;mlx_zonos3_small",
       "source_demo": ""
     },
     {
@@ -11514,8 +11818,8 @@
       "evidence_id": "qwen3",
       "human_review_required": "no",
       "control_claim_status": "objective_proxy",
-      "expected_model_count": 27,
-      "expected_models": "mlx_audio8_air;mlx_auk;mlx_breeze_tts2;mlx_confucius4_tts;mlx_cosyvoice3;mlx_dots_tts;mlx_drama3;mlx_drama3_ja;mlx_fireredaudio;mlx_fireredtts3;mlx_higgs_audio;mlx_indextts2.5;mlx_indextts2_vietnamese;mlx_ming3_0.5b;mlx_ming3_tiny_7.9b;mlx_moss_tts;mlx_moss_tts_8b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_pocket_tts_v4;mlx_qwen3_tts;mlx_reverb;mlx_vieneu;mlx_voxcpm2;mlx_voxmel;mlx_voxmel_03b;mlx_zonos3",
+      "expected_model_count": 28,
+      "expected_models": "mlx_audio8_air;mlx_auk;mlx_breeze_tts2;mlx_confucius4_tts;mlx_cosyvoice3;mlx_dots_tts;mlx_drama3;mlx_drama3_ja;mlx_fireredaudio;mlx_fireredtts3;mlx_higgs_audio;mlx_indextts2.5;mlx_indextts2_vietnamese;mlx_ming3_0.5b;mlx_ming3_tiny_7.9b;mlx_moss_tts;mlx_moss_tts_8b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_pocket_tts_v4;mlx_qwen3_tts;mlx_reverb;mlx_vieneu;mlx_voxcpm2;mlx_voxmel;mlx_voxmel_03b;mlx_zonos3;mlx_zonos3_small",
       "source_demo": ""
     },
     {
@@ -11535,8 +11839,8 @@
       "evidence_id": "indextts2_local_vi;voxcpm2;omnivoice;dots;higgs",
       "human_review_required": "no",
       "control_claim_status": "objective_proxy",
-      "expected_model_count": 13,
-      "expected_models": "mlx_audio8_air;mlx_confucius4_tts;mlx_dots_tts;mlx_fireredtts3;mlx_higgs_audio;mlx_indextts2_vietnamese;mlx_moss_tts;mlx_moss_tts_8b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_vieneu;mlx_voxcpm2;mlx_zonos3",
+      "expected_model_count": 14,
+      "expected_models": "mlx_audio8_air;mlx_confucius4_tts;mlx_dots_tts;mlx_fireredtts3;mlx_higgs_audio;mlx_indextts2_vietnamese;mlx_moss_tts;mlx_moss_tts_8b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_vieneu;mlx_voxcpm2;mlx_zonos3;mlx_zonos3_small",
       "source_demo": ""
     },
     {
@@ -11556,8 +11860,8 @@
       "evidence_id": "scenema_official_voice_cloning",
       "human_review_required": "no",
       "control_claim_status": "objective_proxy",
-      "expected_model_count": 27,
-      "expected_models": "mlx_audio8_air;mlx_auk;mlx_breeze_tts2;mlx_confucius4_tts;mlx_cosyvoice3;mlx_dots_tts;mlx_drama3;mlx_drama3_ja;mlx_fireredaudio;mlx_fireredtts3;mlx_higgs_audio;mlx_indextts2.5;mlx_indextts2_vietnamese;mlx_ming3_0.5b;mlx_ming3_tiny_7.9b;mlx_moss_tts;mlx_moss_tts_8b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_pocket_tts_v4;mlx_qwen3_tts;mlx_reverb;mlx_vieneu;mlx_voxcpm2;mlx_voxmel;mlx_voxmel_03b;mlx_zonos3",
+      "expected_model_count": 28,
+      "expected_models": "mlx_audio8_air;mlx_auk;mlx_breeze_tts2;mlx_confucius4_tts;mlx_cosyvoice3;mlx_dots_tts;mlx_drama3;mlx_drama3_ja;mlx_fireredaudio;mlx_fireredtts3;mlx_higgs_audio;mlx_indextts2.5;mlx_indextts2_vietnamese;mlx_ming3_0.5b;mlx_ming3_tiny_7.9b;mlx_moss_tts;mlx_moss_tts_8b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_pocket_tts_v4;mlx_qwen3_tts;mlx_reverb;mlx_vieneu;mlx_voxcpm2;mlx_voxmel;mlx_voxmel_03b;mlx_zonos3;mlx_zonos3_small",
       "source_demo": ""
     },
     {
@@ -11577,8 +11881,8 @@
       "evidence_id": "voxcpm2;dots;omnivoice",
       "human_review_required": "no",
       "control_claim_status": "objective_proxy",
-      "expected_model_count": 20,
-      "expected_models": "mlx_audio8_air;mlx_auk;mlx_breeze_tts2;mlx_confucius4_tts;mlx_cosyvoice3;mlx_dots_tts;mlx_drama3;mlx_drama3_ja;mlx_fireredaudio;mlx_fireredtts3;mlx_higgs_audio;mlx_indextts2.5;mlx_moss_tts;mlx_moss_tts_8b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_voxcpm2;mlx_voxmel;mlx_voxmel_03b;mlx_zonos3",
+      "expected_model_count": 21,
+      "expected_models": "mlx_audio8_air;mlx_auk;mlx_breeze_tts2;mlx_confucius4_tts;mlx_cosyvoice3;mlx_dots_tts;mlx_drama3;mlx_drama3_ja;mlx_fireredaudio;mlx_fireredtts3;mlx_higgs_audio;mlx_indextts2.5;mlx_moss_tts;mlx_moss_tts_8b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_voxcpm2;mlx_voxmel;mlx_voxmel_03b;mlx_zonos3;mlx_zonos3_small",
       "source_demo": ""
     },
     {
@@ -11598,8 +11902,8 @@
       "evidence_id": "dots;omnivoice;voxcpm2",
       "human_review_required": "no",
       "control_claim_status": "objective_proxy",
-      "expected_model_count": 15,
-      "expected_models": "mlx_audio8_air;mlx_confucius4_tts;mlx_cosyvoice3;mlx_dots_tts;mlx_drama3;mlx_drama3_ja;mlx_fireredtts3;mlx_higgs_audio;mlx_indextts2.5;mlx_moss_tts;mlx_moss_tts_8b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_voxcpm2;mlx_zonos3",
+      "expected_model_count": 16,
+      "expected_models": "mlx_audio8_air;mlx_confucius4_tts;mlx_cosyvoice3;mlx_dots_tts;mlx_drama3;mlx_drama3_ja;mlx_fireredtts3;mlx_higgs_audio;mlx_indextts2.5;mlx_moss_tts;mlx_moss_tts_8b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_voxcpm2;mlx_zonos3;mlx_zonos3_small",
       "source_demo": ""
     },
     {
@@ -11619,8 +11923,8 @@
       "evidence_id": "voxcpm2;omnivoice",
       "human_review_required": "no",
       "control_claim_status": "objective_proxy",
-      "expected_model_count": 24,
-      "expected_models": "mlx_audio8_air;mlx_auk;mlx_breeze_tts2;mlx_confucius4_tts;mlx_cosyvoice3;mlx_dots_tts;mlx_drama3;mlx_drama3_ja;mlx_fireredaudio;mlx_fireredtts3;mlx_higgs_audio;mlx_indextts2.5;mlx_indextts2_vietnamese;mlx_moss_tts;mlx_moss_tts_8b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_pocket_tts_v4;mlx_reverb;mlx_vieneu;mlx_voxcpm2;mlx_voxmel;mlx_voxmel_03b;mlx_zonos3",
+      "expected_model_count": 25,
+      "expected_models": "mlx_audio8_air;mlx_auk;mlx_breeze_tts2;mlx_confucius4_tts;mlx_cosyvoice3;mlx_dots_tts;mlx_drama3;mlx_drama3_ja;mlx_fireredaudio;mlx_fireredtts3;mlx_higgs_audio;mlx_indextts2.5;mlx_indextts2_vietnamese;mlx_moss_tts;mlx_moss_tts_8b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_pocket_tts_v4;mlx_reverb;mlx_vieneu;mlx_voxcpm2;mlx_voxmel;mlx_voxmel_03b;mlx_zonos3;mlx_zonos3_small",
       "source_demo": ""
     },
     {
@@ -11640,8 +11944,8 @@
       "evidence_id": "scenema_official_polyglot",
       "human_review_required": "no",
       "control_claim_status": "objective_proxy",
-      "expected_model_count": 16,
-      "expected_models": "mlx_audio8_air;mlx_cosyvoice3;mlx_dots_tts;mlx_drama3;mlx_drama3_ja;mlx_fireredtts3;mlx_higgs_audio;mlx_indextts2.5;mlx_moss_tts;mlx_moss_tts_8b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_pocket_tts_v4;mlx_reverb;mlx_voxcpm2;mlx_zonos3",
+      "expected_model_count": 17,
+      "expected_models": "mlx_audio8_air;mlx_cosyvoice3;mlx_dots_tts;mlx_drama3;mlx_drama3_ja;mlx_fireredtts3;mlx_higgs_audio;mlx_indextts2.5;mlx_moss_tts;mlx_moss_tts_8b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_pocket_tts_v4;mlx_reverb;mlx_voxcpm2;mlx_zonos3;mlx_zonos3_small",
       "source_demo": ""
     },
     {
@@ -11661,8 +11965,8 @@
       "evidence_id": "omnivoice;qwen3;voxcpm2",
       "human_review_required": "yes",
       "control_claim_status": "proxy_plus_human_review",
-      "expected_model_count": 10,
-      "expected_models": "mlx_auk;mlx_breeze_tts2;mlx_drama3_ja;mlx_fireredaudio;mlx_ming3_0.5b;mlx_ming3_tiny_7.9b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_qwen3_tts;mlx_voxcpm2",
+      "expected_model_count": 11,
+      "expected_models": "mlx_auk;mlx_breeze_tts2;mlx_drama3_ja;mlx_fireredaudio;mlx_ming3_0.5b;mlx_ming3_tiny_7.9b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_qwen3_tts;mlx_voxcpm2;mlx_zonos3_small",
       "source_demo": ""
     },
     {
@@ -11682,8 +11986,8 @@
       "evidence_id": "voxcpm2;qwen3;omnivoice",
       "human_review_required": "yes",
       "control_claim_status": "proxy_plus_human_review",
-      "expected_model_count": 10,
-      "expected_models": "mlx_auk;mlx_breeze_tts2;mlx_drama3_ja;mlx_fireredaudio;mlx_ming3_0.5b;mlx_ming3_tiny_7.9b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_qwen3_tts;mlx_voxcpm2",
+      "expected_model_count": 11,
+      "expected_models": "mlx_auk;mlx_breeze_tts2;mlx_drama3_ja;mlx_fireredaudio;mlx_ming3_0.5b;mlx_ming3_tiny_7.9b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_qwen3_tts;mlx_voxcpm2;mlx_zonos3_small",
       "source_demo": ""
     },
     {
@@ -11703,8 +12007,8 @@
       "evidence_id": "voxcpm2;qwen3",
       "human_review_required": "yes",
       "control_claim_status": "proxy_plus_human_review",
-      "expected_model_count": 3,
-      "expected_models": "mlx_drama3_ja;mlx_qwen3_tts;mlx_voxcpm2",
+      "expected_model_count": 4,
+      "expected_models": "mlx_drama3_ja;mlx_qwen3_tts;mlx_voxcpm2;mlx_zonos3_small",
       "source_demo": ""
     },
     {
@@ -11724,8 +12028,8 @@
       "evidence_id": "indextts2;voxcpm2;qwen3_voice_design;qwen3_custom_voice;higgs;scenema",
       "human_review_required": "yes",
       "control_claim_status": "proxy_plus_human_review",
-      "expected_model_count": 9,
-      "expected_models": "mlx_cosyvoice3;mlx_drama3_ja;mlx_higgs_audio;mlx_indextts2.5;mlx_ming3_0.5b;mlx_ming3_tiny_7.9b;mlx_qwen3_tts;mlx_voxcpm2;mlx_zonos3",
+      "expected_model_count": 10,
+      "expected_models": "mlx_cosyvoice3;mlx_drama3_ja;mlx_higgs_audio;mlx_indextts2.5;mlx_ming3_0.5b;mlx_ming3_tiny_7.9b;mlx_qwen3_tts;mlx_voxcpm2;mlx_zonos3;mlx_zonos3_small",
       "source_demo": ""
     },
     {
@@ -11745,8 +12049,8 @@
       "evidence_id": "indextts2;voxcpm2;qwen3_voice_design;qwen3_custom_voice;higgs;scenema",
       "human_review_required": "yes",
       "control_claim_status": "proxy_plus_human_review",
-      "expected_model_count": 9,
-      "expected_models": "mlx_cosyvoice3;mlx_drama3_ja;mlx_higgs_audio;mlx_indextts2.5;mlx_ming3_0.5b;mlx_ming3_tiny_7.9b;mlx_qwen3_tts;mlx_voxcpm2;mlx_zonos3",
+      "expected_model_count": 10,
+      "expected_models": "mlx_cosyvoice3;mlx_drama3_ja;mlx_higgs_audio;mlx_indextts2.5;mlx_ming3_0.5b;mlx_ming3_tiny_7.9b;mlx_qwen3_tts;mlx_voxcpm2;mlx_zonos3;mlx_zonos3_small",
       "source_demo": ""
     },
     {
@@ -11766,8 +12070,8 @@
       "evidence_id": "indextts2;voxcpm2;qwen3_voice_design;qwen3_custom_voice;higgs;scenema",
       "human_review_required": "yes",
       "control_claim_status": "proxy_plus_human_review",
-      "expected_model_count": 10,
-      "expected_models": "mlx_cosyvoice3;mlx_drama3;mlx_drama3_ja;mlx_higgs_audio;mlx_indextts2.5;mlx_ming3_0.5b;mlx_ming3_tiny_7.9b;mlx_qwen3_tts;mlx_voxcpm2;mlx_zonos3",
+      "expected_model_count": 11,
+      "expected_models": "mlx_cosyvoice3;mlx_drama3;mlx_drama3_ja;mlx_higgs_audio;mlx_indextts2.5;mlx_ming3_0.5b;mlx_ming3_tiny_7.9b;mlx_qwen3_tts;mlx_voxcpm2;mlx_zonos3;mlx_zonos3_small",
       "source_demo": ""
     },
     {
@@ -11850,8 +12154,8 @@
       "evidence_id": "indextts2;voxcpm2;qwen3_voice_design;qwen3_custom_voice;higgs;scenema",
       "human_review_required": "yes",
       "control_claim_status": "proxy_plus_human_review",
-      "expected_model_count": 11,
-      "expected_models": "mlx_caramel2;mlx_cosyvoice3;mlx_drama3_ja;mlx_higgs_audio;mlx_indextts2.5;mlx_indextts2_vietnamese;mlx_ming3_0.5b;mlx_ming3_tiny_7.9b;mlx_qwen3_tts;mlx_voxcpm2;mlx_zonos3",
+      "expected_model_count": 12,
+      "expected_models": "mlx_caramel2;mlx_cosyvoice3;mlx_drama3_ja;mlx_higgs_audio;mlx_indextts2.5;mlx_indextts2_vietnamese;mlx_ming3_0.5b;mlx_ming3_tiny_7.9b;mlx_qwen3_tts;mlx_voxcpm2;mlx_zonos3;mlx_zonos3_small",
       "source_demo": ""
     },
     {
@@ -11871,8 +12175,8 @@
       "evidence_id": "indextts2;voxcpm2;qwen3_voice_design;qwen3_custom_voice;higgs;scenema",
       "human_review_required": "yes",
       "control_claim_status": "proxy_plus_human_review",
-      "expected_model_count": 11,
-      "expected_models": "mlx_caramel2;mlx_cosyvoice3;mlx_drama3_ja;mlx_higgs_audio;mlx_indextts2.5;mlx_indextts2_vietnamese;mlx_ming3_0.5b;mlx_ming3_tiny_7.9b;mlx_qwen3_tts;mlx_voxcpm2;mlx_zonos3",
+      "expected_model_count": 12,
+      "expected_models": "mlx_caramel2;mlx_cosyvoice3;mlx_drama3_ja;mlx_higgs_audio;mlx_indextts2.5;mlx_indextts2_vietnamese;mlx_ming3_0.5b;mlx_ming3_tiny_7.9b;mlx_qwen3_tts;mlx_voxcpm2;mlx_zonos3;mlx_zonos3_small",
       "source_demo": ""
     },
     {
@@ -11892,8 +12196,8 @@
       "evidence_id": "indextts2;voxcpm2;qwen3_voice_design;qwen3_custom_voice;higgs;scenema",
       "human_review_required": "yes",
       "control_claim_status": "proxy_plus_human_review",
-      "expected_model_count": 12,
-      "expected_models": "mlx_caramel2;mlx_cosyvoice3;mlx_drama3;mlx_drama3_ja;mlx_higgs_audio;mlx_indextts2.5;mlx_indextts2_vietnamese;mlx_ming3_0.5b;mlx_ming3_tiny_7.9b;mlx_qwen3_tts;mlx_voxcpm2;mlx_zonos3",
+      "expected_model_count": 13,
+      "expected_models": "mlx_caramel2;mlx_cosyvoice3;mlx_drama3;mlx_drama3_ja;mlx_higgs_audio;mlx_indextts2.5;mlx_indextts2_vietnamese;mlx_ming3_0.5b;mlx_ming3_tiny_7.9b;mlx_qwen3_tts;mlx_voxcpm2;mlx_zonos3;mlx_zonos3_small",
       "source_demo": ""
     },
     {
@@ -11913,8 +12217,8 @@
       "evidence_id": "voxcpm2_official_demo_60",
       "human_review_required": "yes",
       "control_claim_status": "proxy_plus_human_review",
-      "expected_model_count": 2,
-      "expected_models": "mlx_higgs_audio;mlx_voxcpm2",
+      "expected_model_count": 3,
+      "expected_models": "mlx_higgs_audio;mlx_voxcpm2;mlx_zonos3_small",
       "source_demo": ""
     },
     {
@@ -11934,8 +12238,8 @@
       "evidence_id": "voxcpm2_official_demo_66",
       "human_review_required": "yes",
       "control_claim_status": "proxy_plus_human_review",
-      "expected_model_count": 2,
-      "expected_models": "mlx_higgs_audio;mlx_voxcpm2",
+      "expected_model_count": 3,
+      "expected_models": "mlx_higgs_audio;mlx_voxcpm2;mlx_zonos3_small",
       "source_demo": ""
     },
     {
@@ -11955,8 +12259,8 @@
       "evidence_id": "moss_tts",
       "human_review_required": "yes",
       "control_claim_status": "proxy_plus_human_review",
-      "expected_model_count": 1,
-      "expected_models": "mlx_moss_tts",
+      "expected_model_count": 2,
+      "expected_models": "mlx_moss_tts;mlx_zonos3_small",
       "source_demo": ""
     },
     {
@@ -12060,8 +12364,8 @@
       "evidence_id": "baseline",
       "human_review_required": "no",
       "control_claim_status": "objective_proxy",
-      "expected_model_count": 25,
-      "expected_models": "mlx_audio8_air;mlx_auk;mlx_breeze_tts2;mlx_confucius4_tts;mlx_cosyvoice3;mlx_dots_tts;mlx_drama3;mlx_drama3_ja;mlx_fireredaudio;mlx_fireredtts3;mlx_higgs_audio;mlx_indextts2.5;mlx_kokoro;mlx_magpie;mlx_ming3_0.5b;mlx_ming3_tiny_7.9b;mlx_moss_tts;mlx_moss_tts_8b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_qwen3_tts;mlx_voxcpm2;mlx_voxmel;mlx_voxmel_03b;mlx_zonos3",
+      "expected_model_count": 26,
+      "expected_models": "mlx_audio8_air;mlx_auk;mlx_breeze_tts2;mlx_confucius4_tts;mlx_cosyvoice3;mlx_dots_tts;mlx_drama3;mlx_drama3_ja;mlx_fireredaudio;mlx_fireredtts3;mlx_higgs_audio;mlx_indextts2.5;mlx_kokoro;mlx_magpie;mlx_ming3_0.5b;mlx_ming3_tiny_7.9b;mlx_moss_tts;mlx_moss_tts_8b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_qwen3_tts;mlx_voxcpm2;mlx_voxmel;mlx_voxmel_03b;mlx_zonos3;mlx_zonos3_small",
       "source_demo": ""
     },
     {
@@ -12081,8 +12385,8 @@
       "evidence_id": "baseline",
       "human_review_required": "no",
       "control_claim_status": "objective_proxy",
-      "expected_model_count": 34,
-      "expected_models": "mlx_audio8_air;mlx_auk;mlx_breeze_tts2;mlx_caramel2;mlx_confucius4_tts;mlx_cosyvoice3;mlx_dots_tts;mlx_drama3;mlx_drama3_ja;mlx_fireredaudio;mlx_fireredtts3;mlx_higgs_audio;mlx_indextts2.5;mlx_indextts2_vietnamese;mlx_kitten_tts2_mini;mlx_kitten_tts2_nano;mlx_kitten_tts2_pico;mlx_kokoro;mlx_magpie;mlx_ming3_0.5b;mlx_ming3_tiny_7.9b;mlx_moss_tts;mlx_moss_tts_8b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_pocket_tts_v4;mlx_qwen3_tts;mlx_reverb;mlx_supertonic;mlx_vieneu;mlx_voxcpm2;mlx_voxmel;mlx_voxmel_03b;mlx_zonos3",
+      "expected_model_count": 35,
+      "expected_models": "mlx_audio8_air;mlx_auk;mlx_breeze_tts2;mlx_caramel2;mlx_confucius4_tts;mlx_cosyvoice3;mlx_dots_tts;mlx_drama3;mlx_drama3_ja;mlx_fireredaudio;mlx_fireredtts3;mlx_higgs_audio;mlx_indextts2.5;mlx_indextts2_vietnamese;mlx_kitten_tts2_mini;mlx_kitten_tts2_nano;mlx_kitten_tts2_pico;mlx_kokoro;mlx_magpie;mlx_ming3_0.5b;mlx_ming3_tiny_7.9b;mlx_moss_tts;mlx_moss_tts_8b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_pocket_tts_v4;mlx_qwen3_tts;mlx_reverb;mlx_supertonic;mlx_vieneu;mlx_voxcpm2;mlx_voxmel;mlx_voxmel_03b;mlx_zonos3;mlx_zonos3_small",
       "source_demo": ""
     },
     {
@@ -12102,8 +12406,8 @@
       "evidence_id": "scenema_official_longform",
       "human_review_required": "no",
       "control_claim_status": "objective_proxy",
-      "expected_model_count": 34,
-      "expected_models": "mlx_audio8_air;mlx_auk;mlx_breeze_tts2;mlx_caramel2;mlx_confucius4_tts;mlx_cosyvoice3;mlx_dots_tts;mlx_drama3;mlx_drama3_ja;mlx_fireredaudio;mlx_fireredtts3;mlx_higgs_audio;mlx_indextts2.5;mlx_indextts2_vietnamese;mlx_kitten_tts2_mini;mlx_kitten_tts2_nano;mlx_kitten_tts2_pico;mlx_kokoro;mlx_magpie;mlx_ming3_0.5b;mlx_ming3_tiny_7.9b;mlx_moss_tts;mlx_moss_tts_8b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_pocket_tts_v4;mlx_qwen3_tts;mlx_reverb;mlx_supertonic;mlx_vieneu;mlx_voxcpm2;mlx_voxmel;mlx_voxmel_03b;mlx_zonos3",
+      "expected_model_count": 35,
+      "expected_models": "mlx_audio8_air;mlx_auk;mlx_breeze_tts2;mlx_caramel2;mlx_confucius4_tts;mlx_cosyvoice3;mlx_dots_tts;mlx_drama3;mlx_drama3_ja;mlx_fireredaudio;mlx_fireredtts3;mlx_higgs_audio;mlx_indextts2.5;mlx_indextts2_vietnamese;mlx_kitten_tts2_mini;mlx_kitten_tts2_nano;mlx_kitten_tts2_pico;mlx_kokoro;mlx_magpie;mlx_ming3_0.5b;mlx_ming3_tiny_7.9b;mlx_moss_tts;mlx_moss_tts_8b;mlx_omnivoice;mlx_omnivoice_vietnamese;mlx_pocket_tts_v4;mlx_qwen3_tts;mlx_reverb;mlx_supertonic;mlx_vieneu;mlx_voxcpm2;mlx_voxmel;mlx_voxmel_03b;mlx_zonos3;mlx_zonos3_small",
       "source_demo": ""
     }
   ],
@@ -12709,6 +13013,31 @@
       "specialty_rank_ready": "no"
     },
     {
+      "model_id": "mlx_zonos3_small",
+      "model_version": "project_rollup",
+      "axis_id": "content_accuracy",
+      "axis_title": "内容准确与可懂度",
+      "axis_short_title": "内容准确",
+      "axis_score": 87.364,
+      "quality_score": 87.364,
+      "evaluated_case_count": 11,
+      "evidence_coverage_pct": 100.0,
+      "evidence_status": "proxy_only",
+      "coverage_pct": 100.0,
+      "expected_case_count": 11,
+      "tested_case_count": 11,
+      "success_case_count": 11,
+      "status": "已覆盖",
+      "claim_status": "tested",
+      "attempted_quality_score": 87.364,
+      "comparable_quality_score": "",
+      "comparable_case_count": 0,
+      "success_cases": "core_en_acronyms;core_en_date_units;core_en_homographs;core_en_numbers;core_en_plain_long;core_zh_address;core_zh_date_units;core_zh_en_codeswitch;core_zh_numbers;core_zh_plain_long;core_zh_polyphone",
+      "missing_cases": "",
+      "axis_rank": 25,
+      "specialty_rank_ready": "no"
+    },
+    {
       "model_id": "mlx_ming3_tiny_7.9b",
       "model_version": "project_rollup",
       "axis_id": "content_accuracy",
@@ -12730,7 +13059,7 @@
       "comparable_case_count": 0,
       "success_cases": "core_en_acronyms;core_en_date_units;core_en_homographs;core_en_numbers;core_en_plain_long;core_zh_address;core_zh_date_units;core_zh_en_codeswitch;core_zh_numbers;core_zh_plain_long;core_zh_polyphone",
       "missing_cases": "",
-      "axis_rank": 25,
+      "axis_rank": 26,
       "specialty_rank_ready": "no"
     },
     {
@@ -12755,7 +13084,7 @@
       "comparable_case_count": 0,
       "success_cases": "core_en_acronyms;core_en_date_units;core_en_homographs;core_en_numbers;core_en_plain_long;core_zh_address;core_zh_date_units;core_zh_en_codeswitch;core_zh_numbers;core_zh_plain_long;core_zh_polyphone",
       "missing_cases": "",
-      "axis_rank": 26,
+      "axis_rank": 27,
       "specialty_rank_ready": "no"
     },
     {
@@ -12780,7 +13109,7 @@
       "comparable_case_count": 0,
       "success_cases": "core_en_acronyms;core_en_date_units;core_en_homographs;core_en_numbers;core_en_plain_long;core_zh_address;core_zh_date_units;core_zh_en_codeswitch;core_zh_numbers;core_zh_plain_long;core_zh_polyphone",
       "missing_cases": "",
-      "axis_rank": 27,
+      "axis_rank": 28,
       "specialty_rank_ready": "no"
     },
     {
@@ -12805,7 +13134,7 @@
       "comparable_case_count": 0,
       "success_cases": "core_en_acronyms;core_en_date_units;core_en_homographs;core_en_numbers;core_en_plain_long;core_zh_address;core_zh_date_units;core_zh_en_codeswitch;core_zh_numbers;core_zh_plain_long;core_zh_polyphone",
       "missing_cases": "",
-      "axis_rank": 28,
+      "axis_rank": 29,
       "specialty_rank_ready": "no"
     },
     {
@@ -12830,7 +13159,7 @@
       "comparable_case_count": 0,
       "success_cases": "core_en_acronyms;core_en_date_units;core_en_homographs;core_en_numbers;core_en_plain_long;core_zh_address;core_zh_date_units;core_zh_en_codeswitch;core_zh_numbers;core_zh_plain_long;core_zh_polyphone",
       "missing_cases": "",
-      "axis_rank": 29,
+      "axis_rank": 30,
       "specialty_rank_ready": "no"
     },
     {
@@ -12855,7 +13184,7 @@
       "comparable_case_count": 0,
       "success_cases": "core_en_acronyms;core_en_date_units;core_en_homographs;core_en_numbers;core_en_plain_long;core_zh_address;core_zh_date_units;core_zh_en_codeswitch;core_zh_numbers;core_zh_plain_long;core_zh_polyphone",
       "missing_cases": "",
-      "axis_rank": 30,
+      "axis_rank": 31,
       "specialty_rank_ready": "no"
     },
     {
@@ -12880,7 +13209,7 @@
       "comparable_case_count": 0,
       "success_cases": "core_en_acronyms;core_en_date_units;core_en_homographs;core_en_numbers;core_en_plain_long",
       "missing_cases": "",
-      "axis_rank": 31,
+      "axis_rank": 32,
       "specialty_rank_ready": "no"
     },
     {
@@ -12905,7 +13234,7 @@
       "comparable_case_count": 0,
       "success_cases": "core_en_acronyms;core_en_date_units;core_en_homographs;core_en_numbers;core_en_plain_long;core_zh_address;core_zh_date_units;core_zh_en_codeswitch;core_zh_numbers;core_zh_plain_long;core_zh_polyphone",
       "missing_cases": "",
-      "axis_rank": 32,
+      "axis_rank": 33,
       "specialty_rank_ready": "no"
     },
     {
@@ -12930,7 +13259,7 @@
       "comparable_case_count": 0,
       "success_cases": "core_en_acronyms;core_en_date_units;core_en_homographs;core_en_numbers;core_en_plain_long;core_zh_address;core_zh_date_units;core_zh_en_codeswitch;core_zh_numbers;core_zh_plain_long;core_zh_polyphone",
       "missing_cases": "",
-      "axis_rank": 33,
+      "axis_rank": 34,
       "specialty_rank_ready": "no"
     },
     {
@@ -12955,7 +13284,7 @@
       "comparable_case_count": 0,
       "success_cases": "core_en_acronyms;core_en_date_units;core_en_homographs;core_en_numbers;core_en_plain_long",
       "missing_cases": "",
-      "axis_rank": 34,
+      "axis_rank": 35,
       "specialty_rank_ready": "no"
     },
     {
@@ -13684,6 +14013,31 @@
       "specialty_rank_ready": "no"
     },
     {
+      "model_id": "mlx_zonos3_small",
+      "model_version": "project_rollup",
+      "axis_id": "naturalness_audio_quality",
+      "axis_title": "自然度与音频质量",
+      "axis_short_title": "自然音质",
+      "axis_score": 75.247,
+      "quality_score": 75.247,
+      "evaluated_case_count": 6,
+      "evidence_coverage_pct": 100.0,
+      "evidence_status": "proxy_only",
+      "coverage_pct": 100.0,
+      "expected_case_count": 6,
+      "tested_case_count": 6,
+      "success_case_count": 6,
+      "status": "已覆盖",
+      "claim_status": "tested",
+      "attempted_quality_score": 75.247,
+      "comparable_quality_score": "",
+      "comparable_case_count": 0,
+      "success_cases": "core_en_numbers;core_zh_en_codeswitch;core_zh_numbers;scenema_longform_en;stress_long_en;stress_long_zh",
+      "missing_cases": "",
+      "axis_rank": 30,
+      "specialty_rank_ready": "no"
+    },
+    {
       "model_id": "mlx_confucius4_tts",
       "model_version": "project_rollup",
       "axis_id": "naturalness_audio_quality",
@@ -13705,7 +14059,7 @@
       "comparable_case_count": 0,
       "success_cases": "core_en_numbers;core_zh_en_codeswitch;core_zh_numbers;scenema_longform_en;stress_long_en;stress_long_zh",
       "missing_cases": "",
-      "axis_rank": 30,
+      "axis_rank": 31,
       "specialty_rank_ready": "no"
     },
     {
@@ -13730,7 +14084,7 @@
       "comparable_case_count": 0,
       "success_cases": "core_en_numbers;core_zh_en_codeswitch;core_zh_numbers;scenema_longform_en;stress_long_en;stress_long_zh",
       "missing_cases": "",
-      "axis_rank": 31,
+      "axis_rank": 32,
       "specialty_rank_ready": "no"
     },
     {
@@ -13755,7 +14109,7 @@
       "comparable_case_count": 0,
       "success_cases": "core_en_numbers;core_zh_en_codeswitch;core_zh_numbers;scenema_longform_en;stress_long_en;stress_long_zh",
       "missing_cases": "",
-      "axis_rank": 32,
+      "axis_rank": 33,
       "specialty_rank_ready": "no"
     },
     {
@@ -13780,7 +14134,7 @@
       "comparable_case_count": 0,
       "success_cases": "core_en_numbers;core_zh_en_codeswitch;core_zh_numbers;scenema_longform_en;stress_long_en;stress_long_zh",
       "missing_cases": "",
-      "axis_rank": 33,
+      "axis_rank": 34,
       "specialty_rank_ready": "no"
     },
     {
@@ -13805,7 +14159,7 @@
       "comparable_case_count": 0,
       "success_cases": "core_en_numbers;core_zh_en_codeswitch;core_zh_numbers;scenema_longform_en;stress_long_en;stress_long_zh",
       "missing_cases": "",
-      "axis_rank": 34,
+      "axis_rank": 35,
       "specialty_rank_ready": "no"
     },
     {
@@ -14359,6 +14713,31 @@
       "specialty_rank_ready": "no"
     },
     {
+      "model_id": "mlx_zonos3_small",
+      "model_version": "project_rollup",
+      "axis_id": "multilingual",
+      "axis_title": "多语种能力",
+      "axis_short_title": "多语种",
+      "axis_score": 80.005,
+      "quality_score": 80.005,
+      "evaluated_case_count": 40,
+      "evidence_coverage_pct": 100.0,
+      "evidence_status": "proxy_only",
+      "coverage_pct": 100.0,
+      "expected_case_count": 40,
+      "tested_case_count": 40,
+      "success_case_count": 40,
+      "status": "已覆盖",
+      "claim_status": "tested",
+      "attempted_quality_score": 92.044,
+      "comparable_quality_score": 92.044,
+      "comparable_case_count": 5,
+      "success_cases": "core_ar_names;core_de_instruction;core_es_question;core_fr_long_sentence;core_hi_amount;core_ja_reading;core_ko_customer;core_vi_reading;ml_bg_reading;ml_cs_reading;ml_da_reading;ml_el_reading;ml_et_reading;ml_fa_reading;ml_fi_reading;ml_fil_reading;ml_he_reading;ml_hr_reading;ml_hu_reading;ml_id_reading;ml_it_reading;ml_lt_reading;ml_lv_reading;ml_mk_reading;ml_ms_reading;ml_nl_reading;ml_no_reading;ml_pl_reading;ml_pt_reading;ml_ro_reading;ml_ru_reading;ml_sk_reading;ml_sl_reading;ml_sv_reading;ml_sw_reading;ml_ta_reading;ml_te_reading;ml_th_reading;ml_tr_reading;ml_uk_reading",
+      "missing_cases": "",
+      "axis_rank": 23,
+      "specialty_rank_ready": "no"
+    },
+    {
       "model_id": "mlx_moss_tts",
       "model_version": "project_rollup",
       "axis_id": "multilingual",
@@ -14380,7 +14759,7 @@
       "comparable_case_count": 5,
       "success_cases": "core_ar_names;core_de_instruction;core_es_question;core_fr_long_sentence;core_hi_amount;core_ja_reading;core_ko_customer;core_vi_reading;ml_cs_reading;ml_da_reading;ml_el_reading;ml_fa_reading;ml_fi_reading;ml_he_reading;ml_hu_reading;ml_it_reading;ml_mk_reading;ml_ms_reading;ml_nl_reading;ml_pl_reading;ml_pt_reading;ml_ro_reading;ml_ru_reading;ml_sv_reading;ml_sw_reading;ml_th_reading;ml_tr_reading",
       "missing_cases": "",
-      "axis_rank": 23,
+      "axis_rank": 24,
       "specialty_rank_ready": "no"
     },
     {
@@ -14405,7 +14784,7 @@
       "comparable_case_count": 5,
       "success_cases": "core_ar_names;core_de_instruction;core_es_question;core_fr_long_sentence;core_hi_amount;core_ja_reading;core_ko_customer;core_vi_reading;ml_cs_reading;ml_da_reading;ml_el_reading;ml_fa_reading;ml_fi_reading;ml_fil_reading;ml_he_reading;ml_hu_reading;ml_it_reading;ml_mk_reading;ml_ms_reading;ml_nl_reading;ml_pl_reading;ml_pt_reading;ml_ro_reading;ml_ru_reading;ml_sv_reading;ml_sw_reading;ml_th_reading;ml_tr_reading",
       "missing_cases": "",
-      "axis_rank": 24,
+      "axis_rank": 25,
       "specialty_rank_ready": "no"
     },
     {
@@ -14430,7 +14809,7 @@
       "comparable_case_count": 3,
       "success_cases": "core_fr_long_sentence;core_ja_reading;core_ko_customer",
       "missing_cases": "",
-      "axis_rank": 25,
+      "axis_rank": 26,
       "specialty_rank_ready": "no"
     },
     {
@@ -14455,7 +14834,7 @@
       "comparable_case_count": 5,
       "success_cases": "core_ar_names;core_de_instruction;core_es_question;core_fr_long_sentence;core_hi_amount;core_ja_reading;core_ko_customer;core_vi_reading;ml_cs_reading;ml_el_reading;ml_fi_reading;ml_id_reading;ml_it_reading;ml_nl_reading;ml_pl_reading;ml_pt_reading;ml_ro_reading;ml_ru_reading;ml_th_reading;ml_tr_reading;ml_uk_reading",
       "missing_cases": "",
-      "axis_rank": 26,
+      "axis_rank": 27,
       "specialty_rank_ready": "no"
     },
     {
@@ -14480,7 +14859,7 @@
       "comparable_case_count": 5,
       "success_cases": "core_de_instruction;core_es_question;core_fr_long_sentence;core_ja_reading;core_ko_customer",
       "missing_cases": "ml_it_reading;ml_pt_reading;ml_ru_reading",
-      "axis_rank": 27,
+      "axis_rank": 28,
       "specialty_rank_ready": "no"
     },
     {
@@ -14505,7 +14884,7 @@
       "comparable_case_count": 5,
       "success_cases": "core_de_instruction;core_es_question;core_fr_long_sentence;core_ja_reading;core_ko_customer;ml_it_reading;ml_pt_reading;ml_ru_reading",
       "missing_cases": "",
-      "axis_rank": 28,
+      "axis_rank": 29,
       "specialty_rank_ready": "no"
     },
     {
@@ -15309,6 +15688,31 @@
       "specialty_rank_ready": "no"
     },
     {
+      "model_id": "mlx_zonos3_small",
+      "model_version": "project_rollup",
+      "axis_id": "speaker_clone_robustness",
+      "axis_title": "音色克隆与鲁棒性",
+      "axis_short_title": "音色克隆",
+      "axis_score": 65.816,
+      "quality_score": 65.816,
+      "evaluated_case_count": 9,
+      "evidence_coverage_pct": 100.0,
+      "evidence_status": "proxy_only",
+      "coverage_pct": 100.0,
+      "expected_case_count": 9,
+      "tested_case_count": 9,
+      "success_case_count": 9,
+      "status": "已覆盖",
+      "claim_status": "tested",
+      "attempted_quality_score": 86.41,
+      "comparable_quality_score": 86.41,
+      "comparable_case_count": 4,
+      "success_cases": "clone_3s_en;clone_en_same;clone_vi_same;clone_zh_same;scenema_clone_tarkin_en;scenema_polyglot_obama_es;xling_en_to_ja;xling_en_to_zh;xling_zh_to_en",
+      "missing_cases": "",
+      "axis_rank": 20,
+      "specialty_rank_ready": "no"
+    },
+    {
       "model_id": "mlx_voxcpm2",
       "model_version": "project_rollup",
       "axis_id": "speaker_clone_robustness",
@@ -15330,7 +15734,7 @@
       "comparable_case_count": 4,
       "success_cases": "clone_3s_en;clone_en_same;clone_vi_same;clone_zh_same;scenema_clone_tarkin_en;scenema_polyglot_obama_es;xling_en_to_ja;xling_en_to_zh;xling_zh_to_en",
       "missing_cases": "",
-      "axis_rank": 20,
+      "axis_rank": 21,
       "specialty_rank_ready": "no"
     },
     {
@@ -15355,7 +15759,7 @@
       "comparable_case_count": 4,
       "success_cases": "clone_3s_en;clone_en_same;clone_vi_same;clone_zh_same;scenema_clone_tarkin_en;scenema_polyglot_obama_es;xling_en_to_ja;xling_en_to_zh;xling_zh_to_en",
       "missing_cases": "",
-      "axis_rank": 21,
+      "axis_rank": 22,
       "specialty_rank_ready": "no"
     },
     {
@@ -15380,7 +15784,7 @@
       "comparable_case_count": 4,
       "success_cases": "clone_3s_en;clone_en_same;clone_zh_same;scenema_clone_tarkin_en;xling_en_to_zh;xling_zh_to_en",
       "missing_cases": "",
-      "axis_rank": 22,
+      "axis_rank": 23,
       "specialty_rank_ready": "no"
     },
     {
@@ -15405,7 +15809,7 @@
       "comparable_case_count": 4,
       "success_cases": "clone_3s_en;clone_en_same;clone_vi_same;clone_zh_same;scenema_clone_tarkin_en;scenema_polyglot_obama_es;xling_en_to_ja;xling_en_to_zh;xling_zh_to_en",
       "missing_cases": "",
-      "axis_rank": 23,
+      "axis_rank": 24,
       "specialty_rank_ready": "no"
     },
     {
@@ -15430,7 +15834,7 @@
       "comparable_case_count": 3,
       "success_cases": "clone_3s_en;clone_en_same;scenema_clone_tarkin_en;scenema_polyglot_obama_es;xling_zh_to_en",
       "missing_cases": "",
-      "axis_rank": 24,
+      "axis_rank": 25,
       "specialty_rank_ready": "no"
     },
     {
@@ -15455,7 +15859,7 @@
       "comparable_case_count": 4,
       "success_cases": "clone_3s_en;clone_en_same;clone_zh_same;scenema_clone_tarkin_en;xling_en_to_zh;xling_zh_to_en",
       "missing_cases": "",
-      "axis_rank": 25,
+      "axis_rank": 26,
       "specialty_rank_ready": "no"
     },
     {
@@ -15480,7 +15884,7 @@
       "comparable_case_count": 4,
       "success_cases": "clone_3s_en;clone_en_same;clone_zh_same;scenema_clone_tarkin_en;scenema_polyglot_obama_es;xling_en_to_ja;xling_en_to_zh;xling_zh_to_en",
       "missing_cases": "",
-      "axis_rank": 26,
+      "axis_rank": 27,
       "specialty_rank_ready": "no"
     },
     {
@@ -15505,7 +15909,7 @@
       "comparable_case_count": 3,
       "success_cases": "clone_3s_en;clone_en_same;clone_vi_same;scenema_clone_tarkin_en;xling_zh_to_en",
       "missing_cases": "",
-      "axis_rank": 27,
+      "axis_rank": 28,
       "specialty_rank_ready": "no"
     },
     {
@@ -16009,6 +16413,31 @@
       "specialty_rank_ready": "no"
     },
     {
+      "model_id": "mlx_zonos3_small",
+      "model_version": "project_rollup",
+      "axis_id": "expressive_control",
+      "axis_title": "情绪、风格与韵律控制",
+      "axis_short_title": "表达控制",
+      "axis_score": 0.0,
+      "quality_score": 0.0,
+      "evaluated_case_count": 0,
+      "evidence_coverage_pct": 0.0,
+      "evidence_status": "pending",
+      "coverage_pct": 100.0,
+      "expected_case_count": 9,
+      "tested_case_count": 9,
+      "success_case_count": 9,
+      "status": "已覆盖",
+      "claim_status": "pending",
+      "attempted_quality_score": 0.0,
+      "comparable_quality_score": "",
+      "comparable_case_count": 0,
+      "success_cases": "control_emotion_angry;control_emotion_en_angry;control_emotion_en_happy;control_emotion_en_sad;control_emotion_happy;control_emotion_sad;control_voice_design_asmr;control_voice_design_child;control_voice_design_sports",
+      "missing_cases": "",
+      "axis_rank": 21,
+      "specialty_rank_ready": "no"
+    },
+    {
       "model_id": "mlx_moss_tts",
       "model_version": "project_rollup",
       "axis_id": "complex_paralinguistic",
@@ -16281,6 +16710,31 @@
       "success_cases": "control_token_laugh",
       "missing_cases": "",
       "axis_rank": 11,
+      "specialty_rank_ready": "no"
+    },
+    {
+      "model_id": "mlx_zonos3_small",
+      "model_version": "project_rollup",
+      "axis_id": "complex_paralinguistic",
+      "axis_title": "复杂文本与副语言能力",
+      "axis_short_title": "复杂副语",
+      "axis_score": 0.0,
+      "quality_score": 0.0,
+      "evaluated_case_count": 0,
+      "evidence_coverage_pct": 0.0,
+      "evidence_status": "pending",
+      "coverage_pct": 100.0,
+      "expected_case_count": 3,
+      "tested_case_count": 3,
+      "success_case_count": 3,
+      "status": "已覆盖",
+      "claim_status": "pending",
+      "attempted_quality_score": 0.0,
+      "comparable_quality_score": "",
+      "comparable_case_count": 0,
+      "success_cases": "moss_pause_markup_zh;voxcpm2_song_en_pop;voxcpm2_song_zh_female",
+      "missing_cases": "",
+      "axis_rank": 12,
       "specialty_rank_ready": "no"
     },
     {
@@ -16659,6 +17113,31 @@
       "specialty_rank_ready": "no"
     },
     {
+      "model_id": "mlx_zonos3_small",
+      "model_version": "project_rollup",
+      "axis_id": "longform_stability",
+      "axis_title": "短段落连续性（分钟级长文待测）",
+      "axis_short_title": "段落连续性",
+      "axis_score": 94.984,
+      "quality_score": 94.984,
+      "evaluated_case_count": 3,
+      "evidence_coverage_pct": 100.0,
+      "evidence_status": "proxy_only",
+      "coverage_pct": 100.0,
+      "expected_case_count": 3,
+      "tested_case_count": 3,
+      "success_case_count": 3,
+      "status": "已覆盖",
+      "claim_status": "tested",
+      "attempted_quality_score": 94.984,
+      "comparable_quality_score": "",
+      "comparable_case_count": 0,
+      "success_cases": "scenema_longform_en;stress_long_en;stress_long_zh",
+      "missing_cases": "",
+      "axis_rank": 16,
+      "specialty_rank_ready": "no"
+    },
+    {
       "model_id": "mlx_vieneu",
       "model_version": "project_rollup",
       "axis_id": "longform_stability",
@@ -16680,7 +17159,7 @@
       "comparable_case_count": 0,
       "success_cases": "scenema_longform_en;stress_long_en",
       "missing_cases": "",
-      "axis_rank": 16,
+      "axis_rank": 17,
       "specialty_rank_ready": "no"
     },
     {
@@ -16705,7 +17184,7 @@
       "comparable_case_count": 0,
       "success_cases": "scenema_longform_en;stress_long_en;stress_long_zh",
       "missing_cases": "",
-      "axis_rank": 17,
+      "axis_rank": 18,
       "specialty_rank_ready": "no"
     },
     {
@@ -16730,7 +17209,7 @@
       "comparable_case_count": 0,
       "success_cases": "scenema_longform_en;stress_long_en;stress_long_zh",
       "missing_cases": "",
-      "axis_rank": 18,
+      "axis_rank": 19,
       "specialty_rank_ready": "no"
     },
     {
@@ -16755,7 +17234,7 @@
       "comparable_case_count": 0,
       "success_cases": "scenema_longform_en;stress_long_en;stress_long_zh",
       "missing_cases": "",
-      "axis_rank": 19,
+      "axis_rank": 20,
       "specialty_rank_ready": "no"
     },
     {
@@ -16780,7 +17259,7 @@
       "comparable_case_count": 0,
       "success_cases": "scenema_longform_en;stress_long_en;stress_long_zh",
       "missing_cases": "",
-      "axis_rank": 20,
+      "axis_rank": 21,
       "specialty_rank_ready": "no"
     },
     {
@@ -16805,7 +17284,7 @@
       "comparable_case_count": 0,
       "success_cases": "scenema_longform_en;stress_long_en;stress_long_zh",
       "missing_cases": "",
-      "axis_rank": 21,
+      "axis_rank": 22,
       "specialty_rank_ready": "no"
     },
     {
@@ -16830,7 +17309,7 @@
       "comparable_case_count": 0,
       "success_cases": "scenema_longform_en;stress_long_en;stress_long_zh",
       "missing_cases": "",
-      "axis_rank": 22,
+      "axis_rank": 23,
       "specialty_rank_ready": "no"
     },
     {
@@ -16855,7 +17334,7 @@
       "comparable_case_count": 0,
       "success_cases": "scenema_longform_en;stress_long_en;stress_long_zh",
       "missing_cases": "",
-      "axis_rank": 23,
+      "axis_rank": 24,
       "specialty_rank_ready": "no"
     },
     {
@@ -16880,7 +17359,7 @@
       "comparable_case_count": 0,
       "success_cases": "scenema_longform_en;stress_long_en;stress_long_zh",
       "missing_cases": "",
-      "axis_rank": 24,
+      "axis_rank": 25,
       "specialty_rank_ready": "no"
     },
     {
@@ -16905,7 +17384,7 @@
       "comparable_case_count": 0,
       "success_cases": "scenema_longform_en;stress_long_en;stress_long_zh",
       "missing_cases": "",
-      "axis_rank": 25,
+      "axis_rank": 26,
       "specialty_rank_ready": "no"
     },
     {
@@ -16930,7 +17409,7 @@
       "comparable_case_count": 0,
       "success_cases": "scenema_longform_en;stress_long_en;stress_long_zh",
       "missing_cases": "",
-      "axis_rank": 26,
+      "axis_rank": 27,
       "specialty_rank_ready": "no"
     },
     {
@@ -16955,7 +17434,7 @@
       "comparable_case_count": 0,
       "success_cases": "scenema_longform_en;stress_long_en;stress_long_zh",
       "missing_cases": "",
-      "axis_rank": 27,
+      "axis_rank": 28,
       "specialty_rank_ready": "no"
     },
     {
@@ -16980,7 +17459,7 @@
       "comparable_case_count": 0,
       "success_cases": "scenema_longform_en;stress_long_en;stress_long_zh",
       "missing_cases": "",
-      "axis_rank": 28,
+      "axis_rank": 29,
       "specialty_rank_ready": "no"
     },
     {
@@ -17005,7 +17484,7 @@
       "comparable_case_count": 0,
       "success_cases": "scenema_longform_en;stress_long_en;stress_long_zh",
       "missing_cases": "",
-      "axis_rank": 29,
+      "axis_rank": 30,
       "specialty_rank_ready": "no"
     },
     {
@@ -17030,7 +17509,7 @@
       "comparable_case_count": 0,
       "success_cases": "scenema_longform_en;stress_long_en;stress_long_zh",
       "missing_cases": "",
-      "axis_rank": 30,
+      "axis_rank": 31,
       "specialty_rank_ready": "no"
     },
     {
@@ -17055,7 +17534,7 @@
       "comparable_case_count": 0,
       "success_cases": "scenema_longform_en;stress_long_en;stress_long_zh",
       "missing_cases": "",
-      "axis_rank": 31,
+      "axis_rank": 32,
       "specialty_rank_ready": "no"
     },
     {
@@ -17080,7 +17559,7 @@
       "comparable_case_count": 0,
       "success_cases": "scenema_longform_en;stress_long_en;stress_long_zh",
       "missing_cases": "",
-      "axis_rank": 32,
+      "axis_rank": 33,
       "specialty_rank_ready": "no"
     },
     {
@@ -17105,7 +17584,7 @@
       "comparable_case_count": 0,
       "success_cases": "scenema_longform_en;stress_long_en;stress_long_zh",
       "missing_cases": "",
-      "axis_rank": 33,
+      "axis_rank": 34,
       "specialty_rank_ready": "no"
     },
     {
@@ -17130,7 +17609,7 @@
       "comparable_case_count": 0,
       "success_cases": "scenema_longform_en;stress_long_en",
       "missing_cases": "",
-      "axis_rank": 34,
+      "axis_rank": 35,
       "specialty_rank_ready": "no"
     },
     {
@@ -17534,6 +18013,31 @@
       "specialty_rank_ready": "no"
     },
     {
+      "model_id": "mlx_zonos3_small",
+      "model_version": "project_rollup",
+      "axis_id": "rtf_efficiency",
+      "axis_title": "RTF 生成效率",
+      "axis_short_title": "RTF效率",
+      "axis_score": 57.332,
+      "quality_score": 57.332,
+      "evaluated_case_count": 75,
+      "evidence_coverage_pct": 100.0,
+      "evidence_status": "proxy_only",
+      "coverage_pct": 100.0,
+      "expected_case_count": 75,
+      "tested_case_count": 75,
+      "success_case_count": 75,
+      "status": "已覆盖",
+      "claim_status": "tested",
+      "attempted_quality_score": 57.332,
+      "comparable_quality_score": "",
+      "comparable_case_count": 0,
+      "success_cases": "clone_3s_en;clone_en_same;clone_vi_same;clone_zh_same;control_emotion_angry;control_emotion_en_angry;control_emotion_en_happy;control_emotion_en_sad;control_emotion_happy;control_emotion_sad;control_voice_design_asmr;control_voice_design_child;control_voice_design_sports;core_ar_names;core_de_instruction;core_en_acronyms;core_en_date_units;core_en_homographs;core_en_numbers;core_en_plain_long;core_es_question;core_fr_long_sentence;core_hi_amount;core_ja_reading;core_ko_customer;core_vi_reading;core_zh_address;core_zh_date_units;core_zh_en_codeswitch;core_zh_numbers;core_zh_plain_long;core_zh_polyphone;ml_bg_reading;ml_cs_reading;ml_da_reading;ml_el_reading;ml_et_reading;ml_fa_reading;ml_fi_reading;ml_fil_reading;ml_he_reading;ml_hr_reading;ml_hu_reading;ml_id_reading;ml_it_reading;ml_lt_reading;ml_lv_reading;ml_mk_reading;ml_ms_reading;ml_nl_reading;ml_no_reading;ml_pl_reading;ml_pt_reading;ml_ro_reading;ml_ru_reading;ml_sk_reading;ml_sl_reading;ml_sv_reading;ml_sw_reading;ml_ta_reading;ml_te_reading;ml_th_reading;ml_tr_reading;ml_uk_reading;moss_pause_markup_zh;scenema_clone_tarkin_en;scenema_longform_en;scenema_polyglot_obama_es;stress_long_en;stress_long_zh;voxcpm2_song_en_pop;voxcpm2_song_zh_female;xling_en_to_ja;xling_en_to_zh;xling_zh_to_en",
+      "missing_cases": "",
+      "axis_rank": 17,
+      "specialty_rank_ready": "no"
+    },
+    {
       "model_id": "mlx_caramel2",
       "model_version": "project_rollup",
       "axis_id": "rtf_efficiency",
@@ -17555,7 +18059,7 @@
       "comparable_case_count": 0,
       "success_cases": "control_emotion_en_angry;control_emotion_en_happy;control_emotion_en_sad;core_en_acronyms;core_en_date_units;core_en_homographs;core_en_numbers;core_en_plain_long;scenema_longform_en;stress_long_en",
       "missing_cases": "",
-      "axis_rank": 17,
+      "axis_rank": 18,
       "specialty_rank_ready": "no"
     },
     {
@@ -17580,7 +18084,7 @@
       "comparable_case_count": 0,
       "success_cases": "clone_3s_en;clone_en_same;clone_vi_same;clone_zh_same;core_ar_names;core_de_instruction;core_en_acronyms;core_en_date_units;core_en_homographs;core_en_numbers;core_en_plain_long;core_es_question;core_fr_long_sentence;core_hi_amount;core_ja_reading;core_ko_customer;core_sichuan_dialect;core_vi_reading;core_yue_dialect;core_zh_address;core_zh_date_units;core_zh_en_codeswitch;core_zh_numbers;core_zh_plain_long;core_zh_polyphone;ml_cs_reading;ml_el_reading;ml_fi_reading;ml_id_reading;ml_it_reading;ml_nl_reading;ml_pl_reading;ml_pt_reading;ml_ro_reading;ml_ru_reading;ml_th_reading;ml_tr_reading;ml_uk_reading;scenema_clone_tarkin_en;scenema_longform_en;scenema_polyglot_obama_es;stress_long_en;stress_long_zh;xling_en_to_ja;xling_en_to_zh;xling_zh_to_en",
       "missing_cases": "",
-      "axis_rank": 18,
+      "axis_rank": 19,
       "specialty_rank_ready": "no"
     },
     {
@@ -17605,7 +18109,7 @@
       "comparable_case_count": 0,
       "success_cases": "clone_3s_en;clone_en_same;clone_zh_same;control_token_laugh;control_voice_design_asmr;control_voice_design_child;core_en_acronyms;core_en_date_units;core_en_homographs;core_en_numbers;core_en_plain_long;core_zh_address;core_zh_date_units;core_zh_en_codeswitch;core_zh_numbers;core_zh_plain_long;core_zh_polyphone;scenema_clone_tarkin_en;scenema_longform_en;stress_long_en;stress_long_zh;xling_en_to_zh;xling_zh_to_en",
       "missing_cases": "",
-      "axis_rank": 19,
+      "axis_rank": 20,
       "specialty_rank_ready": "no"
     },
     {
@@ -17630,7 +18134,7 @@
       "comparable_case_count": 0,
       "success_cases": "clone_3s_en;clone_en_same;clone_zh_same;core_en_acronyms;core_en_date_units;core_en_homographs;core_en_numbers;core_en_plain_long;core_zh_address;core_zh_date_units;core_zh_en_codeswitch;core_zh_numbers;core_zh_plain_long;core_zh_polyphone;scenema_clone_tarkin_en;scenema_longform_en;stress_long_en;stress_long_zh;xling_en_to_zh;xling_zh_to_en",
       "missing_cases": "",
-      "axis_rank": 20,
+      "axis_rank": 21,
       "specialty_rank_ready": "no"
     },
     {
@@ -17655,7 +18159,7 @@
       "comparable_case_count": 0,
       "success_cases": "core_ar_names;core_de_instruction;core_en_acronyms;core_en_date_units;core_en_homographs;core_en_numbers;core_en_plain_long;core_es_question;core_fr_long_sentence;core_hi_amount;core_ja_reading;core_ko_customer;core_vi_reading;core_zh_address;core_zh_date_units;core_zh_en_codeswitch;core_zh_numbers;core_zh_plain_long;core_zh_polyphone;ml_it_reading;ml_pt_reading;scenema_longform_en;stress_long_en;stress_long_zh",
       "missing_cases": "",
-      "axis_rank": 21,
+      "axis_rank": 22,
       "specialty_rank_ready": "no"
     },
     {
@@ -17680,7 +18184,7 @@
       "comparable_case_count": 0,
       "success_cases": "clone_3s_en;clone_en_same;clone_vi_same;clone_zh_same;control_emotion_prompt_en;control_style_transfer;control_whisper_style;core_en_acronyms;core_en_date_units;core_en_homographs;core_en_numbers;core_en_plain_long;core_ja_reading;core_ko_customer;core_vi_reading;core_zh_address;core_zh_date_units;core_zh_en_codeswitch;core_zh_numbers;core_zh_plain_long;core_zh_polyphone;ml_th_reading;scenema_clone_tarkin_en;scenema_longform_en;stress_long_en;stress_long_zh;xling_en_to_ja;xling_en_to_zh;xling_zh_to_en",
       "missing_cases": "",
-      "axis_rank": 22,
+      "axis_rank": 23,
       "specialty_rank_ready": "no"
     },
     {
@@ -17705,7 +18209,7 @@
       "comparable_case_count": 0,
       "success_cases": "clone_3s_en;clone_en_same;clone_vi_same;clone_zh_same;core_ar_names;core_de_instruction;core_en_acronyms;core_en_date_units;core_en_homographs;core_en_numbers;core_en_plain_long;core_es_question;core_fr_long_sentence;core_hi_amount;core_ja_reading;core_ko_customer;core_vi_reading;core_yue_dialect;core_zh_address;core_zh_date_units;core_zh_en_codeswitch;core_zh_numbers;core_zh_plain_long;core_zh_polyphone;ml_fi_reading;ml_id_reading;ml_it_reading;ml_ms_reading;ml_nl_reading;ml_no_reading;ml_pl_reading;ml_pt_reading;ml_ru_reading;ml_sv_reading;ml_th_reading;ml_tr_reading;scenema_clone_tarkin_en;scenema_longform_en;scenema_polyglot_obama_es;stress_long_en;stress_long_zh;xling_en_to_ja;xling_en_to_zh;xling_zh_to_en",
       "missing_cases": "",
-      "axis_rank": 23,
+      "axis_rank": 24,
       "specialty_rank_ready": "no"
     },
     {
@@ -17730,7 +18234,7 @@
       "comparable_case_count": 0,
       "success_cases": "clone_3s_en;clone_en_same;clone_vi_same;clone_zh_same;control_duration_10s;control_duration_20s;control_duration_3s;core_ar_names;core_de_instruction;core_en_acronyms;core_en_date_units;core_en_homographs;core_en_numbers;core_en_plain_long;core_es_question;core_fr_long_sentence;core_hi_amount;core_ja_reading;core_ko_customer;core_vi_reading;core_yue_dialect;core_zh_address;core_zh_date_units;core_zh_en_codeswitch;core_zh_numbers;core_zh_plain_long;core_zh_polyphone;ml_cs_reading;ml_da_reading;ml_el_reading;ml_fa_reading;ml_fi_reading;ml_he_reading;ml_hu_reading;ml_it_reading;ml_mk_reading;ml_ms_reading;ml_nl_reading;ml_pl_reading;ml_pt_reading;ml_ro_reading;ml_ru_reading;ml_sv_reading;ml_sw_reading;ml_th_reading;ml_tr_reading;moss_pause_markup_zh;scenema_clone_tarkin_en;scenema_longform_en;scenema_polyglot_obama_es;stress_long_en;stress_long_zh;xling_en_to_ja;xling_en_to_zh;xling_zh_to_en",
       "missing_cases": "",
-      "axis_rank": 24,
+      "axis_rank": 25,
       "specialty_rank_ready": "no"
     },
     {
@@ -17755,7 +18259,7 @@
       "comparable_case_count": 0,
       "success_cases": "clone_3s_en;clone_en_same;clone_zh_same;control_emotion_angry;control_emotion_en_angry;control_emotion_en_happy;control_emotion_en_sad;control_emotion_happy;control_emotion_sad;core_de_instruction;core_en_acronyms;core_en_date_units;core_en_homographs;core_en_numbers;core_en_plain_long;core_es_question;core_fr_long_sentence;core_ja_reading;core_ko_customer;core_zh_address;core_zh_date_units;core_zh_en_codeswitch;core_zh_numbers;core_zh_plain_long;core_zh_polyphone;ml_it_reading;ml_ru_reading;scenema_clone_tarkin_en;scenema_longform_en;scenema_polyglot_obama_es;stress_long_en;stress_long_zh;xling_en_to_ja;xling_en_to_zh;xling_zh_to_en",
       "missing_cases": "",
-      "axis_rank": 25,
+      "axis_rank": 26,
       "specialty_rank_ready": "no"
     },
     {
@@ -17780,7 +18284,7 @@
       "comparable_case_count": 0,
       "success_cases": "clone_3s_en;clone_en_same;clone_zh_same;control_emotion_angry;control_emotion_en_angry;control_emotion_en_happy;control_emotion_en_sad;control_emotion_happy;control_emotion_prompt_en;control_emotion_sad;core_ar_names;core_en_acronyms;core_en_date_units;core_en_homographs;core_en_numbers;core_en_plain_long;core_es_question;core_ja_reading;core_zh_address;core_zh_date_units;core_zh_en_codeswitch;core_zh_numbers;core_zh_plain_long;core_zh_polyphone;scenema_clone_tarkin_en;scenema_longform_en;scenema_polyglot_obama_es;stress_long_en;stress_long_zh;xling_en_to_ja;xling_en_to_zh;xling_zh_to_en",
       "missing_cases": "",
-      "axis_rank": 26,
+      "axis_rank": 27,
       "specialty_rank_ready": "no"
     },
     {
@@ -17805,7 +18309,7 @@
       "comparable_case_count": 0,
       "success_cases": "clone_3s_en;clone_en_same;clone_zh_same;core_en_acronyms;core_en_date_units;core_en_homographs;core_en_numbers;core_en_plain_long;core_zh_address;core_zh_date_units;core_zh_en_codeswitch;core_zh_numbers;core_zh_plain_long;core_zh_polyphone;scenema_clone_tarkin_en;scenema_longform_en;stress_long_en;stress_long_zh;xling_en_to_zh;xling_zh_to_en",
       "missing_cases": "",
-      "axis_rank": 27,
+      "axis_rank": 28,
       "specialty_rank_ready": "no"
     },
     {
@@ -17830,7 +18334,7 @@
       "comparable_case_count": 0,
       "success_cases": "clone_3s_en;clone_en_same;clone_vi_same;clone_zh_same;core_ar_names;core_de_instruction;core_en_acronyms;core_en_date_units;core_en_homographs;core_en_numbers;core_en_plain_long;core_es_question;core_fr_long_sentence;core_hi_amount;core_ja_reading;core_ko_customer;core_vi_reading;core_yue_dialect;core_zh_address;core_zh_date_units;core_zh_en_codeswitch;core_zh_numbers;core_zh_plain_long;core_zh_polyphone;ml_cs_reading;ml_da_reading;ml_el_reading;ml_fa_reading;ml_fi_reading;ml_fil_reading;ml_he_reading;ml_hu_reading;ml_it_reading;ml_mk_reading;ml_ms_reading;ml_nl_reading;ml_pl_reading;ml_pt_reading;ml_ro_reading;ml_ru_reading;ml_sv_reading;ml_sw_reading;ml_th_reading;ml_tr_reading;scenema_clone_tarkin_en;scenema_longform_en;scenema_polyglot_obama_es;stress_long_en;stress_long_zh;xling_en_to_ja;xling_en_to_zh;xling_zh_to_en",
       "missing_cases": "",
-      "axis_rank": 28,
+      "axis_rank": 29,
       "specialty_rank_ready": "no"
     },
     {
@@ -17855,7 +18359,7 @@
       "comparable_case_count": 0,
       "success_cases": "clone_3s_en;clone_en_same;clone_zh_same;control_emotion_angry;control_emotion_en_angry;control_emotion_en_happy;control_emotion_en_sad;control_emotion_happy;control_emotion_sad;control_token_laugh;control_voice_design_asmr;control_voice_design_child;core_en_acronyms;core_en_date_units;core_en_homographs;core_en_numbers;core_en_plain_long;core_fr_long_sentence;core_ja_reading;core_ko_customer;core_sichuan_dialect;core_yue_dialect;core_zh_address;core_zh_date_units;core_zh_en_codeswitch;core_zh_numbers;core_zh_plain_long;core_zh_polyphone;scenema_clone_tarkin_en;scenema_longform_en;stress_long_en;stress_long_zh",
       "missing_cases": "",
-      "axis_rank": 29,
+      "axis_rank": 30,
       "specialty_rank_ready": "no"
     },
     {
@@ -17880,7 +18384,7 @@
       "comparable_case_count": 0,
       "success_cases": "clone_3s_en;clone_en_same;clone_zh_same;control_voice_design_asmr;control_voice_design_child;core_en_acronyms;core_en_date_units;core_en_homographs;core_en_numbers;core_en_plain_long;core_zh_address;core_zh_date_units;core_zh_en_codeswitch;core_zh_numbers;core_zh_plain_long;core_zh_polyphone;scenema_clone_tarkin_en;scenema_longform_en;stress_long_en;stress_long_zh;xling_en_to_zh;xling_zh_to_en",
       "missing_cases": "",
-      "axis_rank": 30,
+      "axis_rank": 31,
       "specialty_rank_ready": "no"
     },
     {
@@ -17905,7 +18409,7 @@
       "comparable_case_count": 0,
       "success_cases": "clone_3s_en;clone_en_same;clone_vi_same;control_emotion_en_angry;control_emotion_en_happy;control_emotion_en_sad;core_en_acronyms;core_en_date_units;core_en_homographs;core_en_numbers;core_en_plain_long;core_vi_reading;scenema_clone_tarkin_en;scenema_longform_en;stress_long_en;xling_zh_to_en",
       "missing_cases": "",
-      "axis_rank": 31,
+      "axis_rank": 32,
       "specialty_rank_ready": "no"
     },
     {
@@ -17930,7 +18434,7 @@
       "comparable_case_count": 0,
       "success_cases": "clone_3s_en;clone_en_same;clone_zh_same;control_voice_design_asmr;control_voice_design_child;core_en_acronyms;core_en_date_units;core_en_homographs;core_en_numbers;core_en_plain_long;core_zh_address;core_zh_date_units;core_zh_en_codeswitch;core_zh_numbers;core_zh_plain_long;core_zh_polyphone;scenema_clone_tarkin_en;scenema_longform_en;stress_long_en;stress_long_zh;xling_en_to_zh;xling_zh_to_en",
       "missing_cases": "",
-      "axis_rank": 32,
+      "axis_rank": 33,
       "specialty_rank_ready": "no"
     },
     {
@@ -17955,7 +18459,7 @@
       "comparable_case_count": 0,
       "success_cases": "clone_3s_en;clone_en_same;clone_zh_same;control_emotion_angry;control_emotion_en_angry;control_emotion_en_happy;control_emotion_en_sad;control_emotion_happy;control_emotion_sad;control_token_laugh;control_voice_design_asmr;control_voice_design_child;control_voice_design_sports;control_whisper_style;core_de_instruction;core_en_acronyms;core_en_date_units;core_en_homographs;core_en_numbers;core_en_plain_long;core_es_question;core_fr_long_sentence;core_ja_reading;core_ko_customer;core_yue_dialect;core_zh_address;core_zh_date_units;core_zh_en_codeswitch;core_zh_numbers;core_zh_plain_long;core_zh_polyphone;ml_it_reading;ml_pt_reading;ml_ru_reading;scenema_clone_tarkin_en;scenema_longform_en;scenema_polyglot_obama_es;stress_long_en;stress_long_zh;xling_en_to_ja;xling_en_to_zh;xling_zh_to_en",
       "missing_cases": "",
-      "axis_rank": 33,
+      "axis_rank": 34,
       "specialty_rank_ready": "no"
     },
     {
@@ -17980,7 +18484,7 @@
       "comparable_case_count": 0,
       "success_cases": "clone_3s_en;clone_en_same;clone_zh_same;control_emotion_angry;control_emotion_en_angry;control_token_laugh;control_whisper_style;core_de_instruction;core_en_acronyms;core_en_date_units;core_en_homographs;core_en_numbers;core_en_plain_long;core_es_question;core_fr_long_sentence;core_ja_reading;core_ko_customer;core_yue_dialect;core_zh_address;core_zh_date_units;core_zh_en_codeswitch;core_zh_numbers;core_zh_plain_long;core_zh_polyphone;scenema_clone_tarkin_en;scenema_longform_en;scenema_polyglot_obama_es;stress_long_en;stress_long_zh;xling_en_to_ja;xling_en_to_zh;xling_zh_to_en",
       "missing_cases": "ml_it_reading;ml_pt_reading;ml_ru_reading",
-      "axis_rank": 34,
+      "axis_rank": 35,
       "specialty_rank_ready": "no"
     }
   ]

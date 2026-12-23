@@ -1,7 +1,7 @@
 # mlx-tts-benchmark - 音频异常分类报告
 
 - Run ID：`v02_plus_vieneu_lux_scenema_20260610_091619`
-- 音频异常样本数：`1169`
+- 音频异常样本数：`1185`
 - 性能提示样本数：`0`
 - 说明：`slow_generation` 只表示生成慢，不计入音频听感/内容异常；`high_content_error` 需要结合试听和 ASR 复核。
 
@@ -45,6 +45,7 @@
 | `mlx_voxmel_0_3b_8bit` | 20 | 0 | 0 | 0 | 音频文件缺失=20 |
 | `mlx_voxmel_0_6b_8bit` | 20 | 0 | 0 | 0 | 音频文件缺失=20 |
 | `mlx_zonos3_mini_ptq` | 60 | 0 | 0 | 0 | 音频文件缺失=60 |
+| `mlx_zonos3_small_nvfp4` | 0 | 5 | 11 | 0 | 疑似底噪/杂音=4；大段静音=3；内容错误偏高=3；内容严重错误=2；音量过低=2；语速异常=2 |
 
 ## mlx_audio8_realistic_air_bf16
 
@@ -1394,3 +1395,24 @@
 | critical | 音频文件缺失 | 英文参考音色说日语克隆 (`xling_en_to_ja`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/zonos3_ref_20261118/mlx_zonos3_mini_ptq/xling_en_to_ja.wav | 重跑该样本并检查输出路径映射。 |
 | critical | 音频文件缺失 | 英文参考音色说中文克隆 (`xling_en_to_zh`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/zonos3_ref_20261118/mlx_zonos3_mini_ptq/xling_en_to_zh.wav | 重跑该样本并检查输出路径映射。 |
 | critical | 音频文件缺失 | 中文参考音色说英文克隆 (`xling_zh_to_en`) | 文件不存在：/Users/vanch/tts-test-project/results/generated/zonos3_ref_20261118/mlx_zonos3_mini_ptq/xling_zh_to_en.wav | 重跑该样本并检查输出路径映射。 |
+
+## mlx_zonos3_small_nvfp4
+
+| 严重度 | 分类 | 测试项 | 诊断 | 建议 |
+|---|---|---|---|---|
+| high | 内容严重错误 | 英文参考音色说日语克隆 (`xling_en_to_ja`) | CER=0.9714，内容几乎不可对齐。 | 优先人工试听；若确认异常，修正语言/提示词/参考文本或从该模型能力边界移除。 |
+| high | 内容严重错误 | 中文参考音色说英文克隆 (`xling_zh_to_en`) | CER=1.0，内容几乎不可对齐。 | 优先人工试听；若确认异常，修正语言/提示词/参考文本或从该模型能力边界移除。 |
+| high | 大段静音 | 日语汇率新闻朗读 (`core_ja_reading`) | 静音占比 0.787，RMS=-49.95 dBFS。 | 检查前后静音裁剪、vocoder 输出和参考音频预处理。 |
+| high | 大段静音 | ml sw reading (`ml_sw_reading`) | 静音占比 0.951，RMS=-57.883 dBFS。 | 检查前后静音裁剪、vocoder 输出和参考音频预处理。 |
+| high | 大段静音 | ml te reading (`ml_te_reading`) | 静音占比 0.913，RMS=-55.506 dBFS。 | 检查前后静音裁剪、vocoder 输出和参考音频预处理。 |
+| medium | 内容错误偏高 | ml te reading (`ml_te_reading`) | CER=0.1618，WER=0.7273。 | 复核 ASR 转写与音频；若音频确实错读，调整 prompt、语言参数或模型筛选。 |
+| medium | 内容错误偏高 | ml th reading (`ml_th_reading`) | CER=0.0，WER=1.0。 | 复核 ASR 转写与音频；若音频确实错读，调整 prompt、语言参数或模型筛选。 |
+| medium | 内容错误偏高 | 英文参考音色说中文克隆 (`xling_en_to_zh`) | CER=0.55，WER=0.55。 | 复核 ASR 转写与音频；若音频确实错读，调整 prompt、语言参数或模型筛选。 |
+| medium | 音量过低 | 英文情绪控制：悲伤 (`control_emotion_en_sad`) | RMS=-37.878 dBFS，整体音量偏低。 | 在适配器后处理阶段做峰值/RMS 归一化，避免过低音量影响听测和 ASR。 |
+| medium | 音量过低 | 阿拉伯语城市名与数字朗读 (`core_ar_names`) | RMS=-42.989 dBFS，整体音量偏低。 | 在适配器后处理阶段做峰值/RMS 归一化，避免过低音量影响听测和 ASR。 |
+| medium | 语速异常 | ml th reading (`ml_th_reading`) | 语速偏慢，约 0.2564 token/s，语速分 0.0。 | 复核音频是否过快/过慢；若确认，调整 speed/length/max-token 参数或把该样本标为模型语速控制缺陷。 |
+| medium | 语速异常 | 英文参考音色说日语克隆 (`xling_en_to_ja`) | 语速偏快，约 22.8266 token/s，语速分 0.0。 | 复核音频是否过快/过慢；若确认，调整 speed/length/max-token 参数或把该样本标为模型语速控制缺陷。 |
+| medium | 疑似底噪/杂音 | 西语体育解说角色音色设计 (`control_voice_design_sports`) | 噪声底约 -30.825 dBFS，语音/底噪差约 17.059 dB。 | 优先试听确认是否有持续底噪、嗡声或电流声；若确认，检查 vocoder、参考音频清洗和后处理增益。 |
+| medium | 疑似底噪/杂音 | ml hr reading (`ml_hr_reading`) | 噪声底约 -21.428 dBFS，语音/底噪差约 13.1 dB。 | 优先试听确认是否有持续底噪、嗡声或电流声；若确认，检查 vocoder、参考音频清洗和后处理增益。 |
+| medium | 疑似底噪/杂音 | 英文流行歌曲风格生成 (`voxcpm2_song_en_pop`) | 噪声底约 -23.13 dBFS，语音/底噪差约 8.578 dB。 | 优先试听确认是否有持续底噪、嗡声或电流声；若确认，检查 vocoder、参考音频清洗和后处理增益。 |
+| medium | 疑似底噪/杂音 | 中文女声歌曲风格生成 (`voxcpm2_song_zh_female`) | 噪声底约 -29.357 dBFS，语音/底噪差约 16.181 dB。 | 优先试听确认是否有持续底噪、嗡声或电流声；若确认，检查 vocoder、参考音频清洗和后处理增益。 |
