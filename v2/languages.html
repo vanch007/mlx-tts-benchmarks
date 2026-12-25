@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-zh="按语言查看 · MLX TTS 本地横评" data-en="By language · MLX TTS Local Benchmark">By language · MLX TTS Local Benchmark</title>
+<link rel="stylesheet" href="site.css">
+<script src="i18n.js"></script>
+<style>
+.lbar { display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin:6px 0 12px; }
+.lbar select { min-width:260px; font-size:15px; }
+.podium { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:12px; margin:14px 0; }
+.podium .panel b.big { display:block; font-size:19px; margin:2px 0 2px; }
+.podium .score { font-size:28px; font-weight:700; color:var(--accent); font-variant-numeric:tabular-nums; line-height:1.1; }
+.podium .medal { font-size:22px; }
+td.num, th.num { text-align:right; font-variant-numeric:tabular-nums; }
+th.sortable { cursor:pointer; user-select:none; } th.sortable.on { color:var(--accent); }
+.callout { border-left:3px solid var(--accent); padding:8px 14px; background:var(--soft); border-radius:0 10px 10px 0; margin:12px 0; }
+.callout.warn { border-left-color:var(--pend); background:var(--pend-bg); }
+.items { display:flex; flex-wrap:wrap; gap:8px; margin:8px 0; }
+.items a { text-decoration:none; }
+tr.unranked td { color:var(--muted); }
+.pcase { border:1px solid var(--line); border-radius:10px; padding:6px 12px; margin:8px 0; }
+.pcase summary { cursor:pointer; font-weight:600; padding:4px 0; }
+.pgrid { display:grid; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); gap:10px; margin:8px 0; }
+.pgrid audio, .pcase .refa { width:100%; height:34px; }
+.pgrid .hint { margin:2px 0; }
+</style>
+</head>
+<body>
+<main>
+<nav class="top"><a href="../index.html" style="font-weight:700;color:var(--accent)">← v3</a><b>MLX TTS Local Benchmark</b>
+  <a href="index.html"><span class="zh">总览与选型</span><span class="en">Overview &amp; picks</span></a>
+  <a class="on" href="languages.html"><span class="zh">按语言查看</span><span class="en">By language</span></a>
+  <a href="compare.html"><span class="zh">多维对比</span><span class="en">Compare</span></a>
+  <a href="listen.html"><span class="zh">试听</span><span class="en">Listen</span></a>
+  <a href="benchmarks.html"><span class="zh">公开口径评测</span><span class="en">Public-metric benchmarks</span></a>
+  <a href="about.html"><span class="zh">关于</span><span class="en">About</span></a></nav>
+
+<h1><span class="zh">按语言查看</span><span class="en">By language</span></h1>
+<p class="lead"><span class="zh">选一种语言，看哪个模型在这种语言上最好，以及它在这种语言上各方面的分数：朗读、克隆、方言等（该语言实际有题的能力）、朗读错误率、自然度、速度。</span><span class="en">Pick a language to see which model is best at it and how each scores on every aspect that language has items for: reading, cloning, dialect and so on, plus reading error, naturalness and speed.</span></p>
+
+<div class="lbar"><select id="lang" aria-label="language"></select><span class="chips" id="quick"></span></div>
+<div id="headline"></div>
+<div id="evidence"></div>
+<div class="scroll"><table id="tbl"></table></div>
+<div class="hint" id="notes"></div>
+<h2 id="itemsH" style="margin-top:26px"><span class="zh">这种语言有哪些题</span><span class="en">Items for this language</span></h2>
+<div class="items" id="items"></div>
+<section id="pilot" hidden></section>
+
+<footer><span class="zh">分数是各题在其所属能力上的 0–100 分，与总榜同一套打分；这里只取该语言的题。</span><span class="en">Scores are each item's 0–100 score on its own ability, the same scoring as the main board; only this language's items are used.</span> <a href="index.html">←</a></footer>
+</main>
+<script src="site_data.js"></script>
+<script src="common.js"></script>
+<script>
+(function () {
+  const K = window.SiteKit, S = K.S, t = K.t, esc = K.esc, fmt = K.fmt, byModel = K.byModel;
+  const $ = id => document.getElementById(id);
+  const MEDAL = ["🥇", "🥈", "🥉"];
+  const READ = new Set(["content_accuracy", "multilingual"]);
+  const CER = new Set(["zh", "ja", "ko", "yue", "th", "wuu", "nan"]);
+  const state = {lang: K.params().get("lang") || "", key: "score", dir: -1};
+
+  // language -> case ids (a mixed "zh_en" item belongs to neither language)
+  const byLang = {};
+  Object.entries(S.cases).forEach(([id, c]) => { const l = c.lang || ""; if (l && !l.includes("_")) (byLang[l] = byLang[l] || []).push(id); });
+  const samplesByCase = {};
+  S.samples.forEach(s => { (samplesByCase[s.c] = samplesByCase[s.c] || []).push(s); });
+  const modelsOf = l => { const set = new Set(); (byLang[l] || []).forEach(c => (samplesByCase[c] || []).forEach(s => { if (s.s !== null) set.add(s.m); })); return set; };
+  const mainLangs = Object.keys(byLang).filter(l => modelsOf(l).size > 0).sort((a, b) => modelsOf(b).size - modelsOf(a).size || a.localeCompare(b));
+  // languages that exist only in the deep-dive pilot (not on the main board): listed after the board languages
+  const pilotOnly = Object.keys((S.pilot && S.pilot.langs) || {}).filter(l => !mainLangs.includes(l)).sort();
+  const langs = mainLangs.concat(pilotOnly);
+  if (!state.lang || !langs.includes(state.lang)) state.lang = langs.includes("vi") ? "vi" : langs[0];
+  const axisOrder = S.axes.map(a => a.id);
+  // on a single-language page the "multilingual" items are simply this language's reading items
+  const axName = a => a === "multilingual" ? t("朗读", "Reading") : K.axisName(a);
+  // ties broken within this language only (reading error, then name), never by a cross-language score
+  const tie = (a, b) => ((a.err ?? 9) - (b.err ?? 9)) || a.m.label.localeCompare(b.m.label);
+
+  const mean = a => { const v = a.filter(x => x !== null && x !== undefined && !Number.isNaN(x)); return v.length ? v.reduce((x, y) => x + y, 0) / v.length : null; };
+  function compute(lang) {
+    const cs = byLang[lang] || [];
+    const axes = [...new Set(cs.map(c => S.cases[c].axis))].sort((a, b) => axisOrder.indexOf(a) - axisOrder.indexOf(b));
+    const rows = [...modelsOf(lang)].map(mid => {
+      const per = {}; let covered = 0;
+      axes.forEach(ax => {
+        const sc = []; cs.filter(c => S.cases[c].axis === ax).forEach(c => { const s = (samplesByCase[c] || []).find(x => x.m === mid); if (s) sc.push(s.mean !== null && s.mean !== undefined ? s.mean : s.s); });
+        per[ax] = mean(sc); if (per[ax] !== null) covered++;
+      });
+      const mine = cs.flatMap(c => (samplesByCase[c] || []).filter(s => s.m === mid));
+      const reading = mine.filter(s => READ.has(S.cases[s.c].axis));
+      const itemsCovered = new Set(mine.filter(s => s.s !== null).map(s => s.c)).size;
+      return {id: mid, m: byModel[mid], per, covered, complete: covered === axes.length, score: mean(axes.map(a => per[a])),
+        err: mean(reading.map(s => s.err)), utmos: mean(mine.map(s => s.utmos)), rtf: mean(mine.map(s => s.rtf)), items: itemsCovered, nItems: cs.length};
+    });
+    return {cs, axes, rows};
+  }
+
+  function medals(rows, key, better, only) {
+    const ok = rows.filter(r => (!only || only(r)) && r[key] !== null && r[key] !== undefined).sort((a, b) => better === "max" ? b[key] - a[key] : a[key] - b[key]);
+    const out = {}; let tier = -1, prev = null;
+    ok.forEach(r => { const v = Math.round(r[key] * 1e4); if (prev === null || v !== prev) { tier++; prev = v; } if (tier < 3) out[r.id] = MEDAL[tier]; });
+    return out;
+  }
+
+  function render() {
+    const lang = state.lang, name = K.langName(lang);
+    // selector
+    $("lang").innerHTML = langs.map(l => `<option value="${l}"${l === lang ? " selected" : ""}>${esc(K.langName(l))} · ${pilotOnly.includes(l) ? t("深度试点", "pilot only") : `${modelsOf(l).size} ${t("个模型", "models")} · ${byLang[l].length} ${t("道题", "items")}`}</option>`).join("");
+    $("lang").onchange = e => { state.lang = e.target.value; state.key = "score"; state.dir = -1; K.setParams({lang: state.lang}); render(); };
+    $("quick").innerHTML = langs.slice(0, 10).map(l => `<button class="chip" data-l="${l}" style="${l === lang ? "background:var(--accent);color:var(--panel);border-color:var(--accent)" : ""}">${esc(K.langName(l))}</button>`).join("");
+    $("quick").querySelectorAll("button").forEach(b => b.onclick = () => { state.lang = b.dataset.l; state.key = "score"; state.dir = -1; K.setParams({lang: state.lang}); render(); });
+
+    if (pilotOnly.includes(lang)) {  // no board data: only the deep-dive pilot block
+      ["headline", "evidence", "tbl", "notes", "items"].forEach(i => { $(i).innerHTML = ""; });
+      $("itemsH").hidden = true;
+      renderPilot(lang, name);
+      return;
+    }
+    $("itemsH").hidden = false;
+    const {cs, axes, rows} = compute(lang);
+    const ranked = rows.filter(r => r.complete).sort((a, b) => (Math.round(b.score * 1e4) - Math.round(a.score * 1e4)) || tie(a, b));
+    const rankOf = {}; ranked.forEach((r, i) => { rankOf[r.id] = i + 1; });
+
+    // headline podium
+    const top = ranked.slice(0, 3);
+    $("headline").innerHTML = top.length ? `<div class="podium">` + top.map((r, i) => `<div class="panel"><span class="medal">${MEDAL[i]}</span> <span class="muted">${i === 0 ? t(`${name}最好`, `Best for ${name}`) : t(`第 ${i + 1} 名`, `#${i + 1}`)}</span><b class="big"><a href="compare.html?m=${encodeURIComponent(r.id)}">${esc(r.m.label)}</a></b><div class="score">${fmt(r.score, 1)}</div><div class="hint" style="margin:2px 0 0">${axes.map(a => `${esc(axName(a))} ${fmt(r.per[a], 0)}`).join(" · ")}</div></div>`).join("") + `</div>` : `<div class="callout warn">${t("没有模型同时覆盖这种语言的全部能力，下表按覆盖情况列出。", "No model covers every ability this language has items for; the table lists models by coverage.")}</div>`;
+
+    // evidence warning
+    const nAxes = axes.length, nItems = cs.length;
+    $("evidence").innerHTML = `<div class="callout${nItems < 3 ? " warn" : ""}"><b>${t("证据有多少：", "How much evidence: ")}</b>${t(`${name}共 ${nItems} 道题（${axes.map(a => axName(a)).join("、")}），${modelsOf(lang).size} 个模型有数据。`, `${name} has ${nItems} item${nItems === 1 ? "" : "s"} (${axes.map(a => axName(a)).join(", ")}) and ${modelsOf(lang).size} models with data.`)} ${nItems < 3 ? t("题少，每个能力只有一道题的一次生成（克隆类取 3 次平均），分差只能看大致；", "With so few items each ability rests on one prompt (cloning averages 3 takes), so gaps are indicative only; ") : ""}${t("“语言分”是各能力分数的简单平均，只有覆盖全部这些能力的模型才有名次。", "The language score is the plain mean of the ability scores, and only models covering all of them get a rank.")}</div>`;
+
+    // table
+    const cols = [{k: "score", z: "语言分", e: "Language score", b: "max", d: 1, tip: t("各能力分数的平均", "mean of the ability scores")}]
+      .concat(axes.map(a => ({k: "ax:" + a, z: axName(a), e: axName(a), b: "max", d: 1, ax: a, tip: t("该能力在这种语言上的分数", "score on this ability in this language")})))
+      .concat([{k: "err", z: `朗读错误率 % (${CER.has(lang) ? "CER" : "WER"})`, e: `Reading error % (${CER.has(lang) ? "CER" : "WER"})`, b: "min", d: 1, tip: t("朗读题的 ASR 错误率，越低越好", "ASR error on reading items; lower is better"), scale: 100},
+               {k: "utmos", z: "UTMOS", e: "UTMOS", b: "max", d: 2, tip: t("预测自然度（1–5，未做参考音质折算）；UTMOS 只在英文上训练，其他语言只能粗略参考", "predicted naturalness (1-5, not reference-corrected); UTMOS is English-trained, so rough elsewhere")},
+               {k: "rtf", z: "RTF", e: "RTF", b: "min", d: 2, tip: t("生成耗时÷音频时长，越低越快", "generation time ÷ audio duration; lower is faster")}]);
+    const val = (r, c) => c.k === "score" ? r.score : c.k.startsWith("ax:") ? r.per[c.ax] : (c.scale ? (r[c.k] === null ? null : r[c.k] * c.scale) : r[c.k]);
+    const view = rows.map(r => Object.assign({}, r));
+    const med = {}; cols.forEach(c => { const tmp = view.map(r => ({id: r.id, v: val(r, c), complete: r.complete})); med[c.k] = medals(tmp, "v", c.b, c.k === "score" ? r => r.complete : null); });
+    const sortCol = cols.find(c => c.k === state.key) || cols[0];
+    view.sort((a, b) => {
+      if (a.complete !== b.complete && state.key === "score") return a.complete ? -1 : 1;
+      const av = val(a, sortCol), bv = val(b, sortCol);
+      if (av === null || av === undefined) return 1; if (bv === null || bv === undefined) return -1;
+      return (Math.round(av * 1e4) - Math.round(bv * 1e4)) * state.dir || tie(a, b);
+    });
+    $("tbl").innerHTML = `<thead><tr><th class="num">#</th><th>${t("模型", "Model")}</th>` + cols.map(c => `<th class="num sortable${state.key === c.k ? " on" : ""}" data-k="${c.k}" title="${esc(c.tip)}">${t(c.z, c.e)}${state.key === c.k ? (state.dir < 0 ? " ▾" : " ▴") : ""}</th>`).join("") + `<th class="num">${t("覆盖", "Items")}</th></tr></thead><tbody>` +
+      view.map(r => `<tr class="${r.complete ? "" : "unranked"}"><td class="num">${rankOf[r.id] || "–"}</td><td><a href="compare.html?m=${encodeURIComponent(r.id)}"><b>${esc(r.m.label)}</b></a></td>` +
+        cols.map(c => { const v = val(r, c); return `<td class="num">${med[c.k][r.id] ? med[c.k][r.id] + " " : ""}${v === null || v === undefined ? "–" : fmt(v, c.d)}</td>`; }).join("") + `<td class="num">${r.items}/${r.nItems}</td></tr>`).join("") + "</tbody>";
+    $("tbl").querySelectorAll("th.sortable").forEach(h => h.onclick = () => { const k = h.dataset.k; if (state.key === k) state.dir = -state.dir; else { state.key = k; state.dir = (k === "err" || k === "rtf") ? 1 : -1; } render(); });
+    $("notes").innerHTML = t("表中所有分数只来自这种语言的题，不含模型在其他语言上的成绩；“朗读”是这种语言的朗读题分数。🥇🥈🥉 是该列前三名，并列共享；“语言分”的奖牌和名次只给覆盖全部能力的模型，灰色行是只覆盖部分能力的模型，排在后面。点模型名进入多维对比。", "Every score here comes only from this language's items, never from the model's results in other languages; “Reading” is the score on this language's reading items. 🥇🥈🥉 mark the top three in a column and ties share; medals and ranks on the language score go only to models covering every ability, greyed rows cover only some and are listed after. Click a model for the full comparison.");
+    // long silences are dropped before speaker scoring, so say which clone clips here have them
+    const gapped = cs.flatMap(c => (samplesByCase[c] || []).filter(s => s.gap).map(s => ({c, s}))).sort((a, b) => b.s.gap - a.s.gap);
+    if (gapped.length) $("notes").innerHTML += `<div class="callout warn" style="margin-top:10px">⚠️ ${t("以下克隆音频含异常长静音。声纹打分前已去掉，克隆分只衡量像不像参考人，不反映这一缺陷：", "These clone clips contain long silences. They are dropped before speaker scoring, so the clone score only measures voice match and does not reflect this defect: ")}${gapped.map(g => `<a href="listen.html?case=${encodeURIComponent(g.c)}">${esc((byModel[g.s.m] || {}).label || g.s.m)} · ${esc(K.caseName(S.cases[g.c]))}</a> ${t(`约 ${fmt(g.s.gap, 1)} 秒`, `about ${fmt(g.s.gap, 1)} s`)}`).join(t("；", "; "))}</div>`;
+
+    // items with listen links
+    $("items").innerHTML = cs.map(c => `<a class="btn" href="listen.html?case=${encodeURIComponent(c)}">▶ ${esc(K.caseName(S.cases[c]))} <span class="muted">· ${esc(axName(S.cases[c].axis))}</span></a>`).join("");
+    renderPilot(lang, name);
+  }
+
+  // vi / id / th pilot: 8 items per language, its own measurement, not part of the language score above.
+  const pstate = {key: "err", dir: 1};
+  function renderPilot(lang, name) {
+    const box = $("pilot"), P = S.pilot, L = P && P.langs[lang];
+    if (!L) { box.hidden = true; box.innerHTML = ""; return; }
+    box.hidden = false;
+    const pct = v => v === null || v === undefined ? null : v * 100;
+    const cols = [
+      {k: "err", z: `朗读错误率 % (${L.metric})`, e: `Reading error % (${L.metric})`, b: "min", d: 1, v: r => pct(r.err), tip: t("8 道题的平均，每题封顶 100%", "mean of the 8 items, each capped at 100%")},
+      {k: "num_err", z: "数字题错误率 %", e: "Numbers item error %", b: "min", d: 1, v: r => pct(r.num_err), tip: t("订单号、时间、日期、金额那道题", "the order-number / time / date / amount item")},
+      {k: "digits", z: "数字读对 %", e: "Numbers read right %", b: "max", d: 0, v: r => pct(r.digits), tip: t("数字题里每组数字是否被原样读出", "share of number groups in the numbers item read back exactly")},
+      {k: "clone_native", z: "克隆·同语种参考", e: "Clone, same-language ref", b: "max", d: 1, v: r => r.clone_native, tip: t("0–100，与总榜同一套克隆分", "0-100, same clone score as the main board")},
+      {k: "clone_cross", z: "克隆·中文参考", e: "Clone, Chinese ref", b: "max", d: 1, v: r => r.clone_cross, tip: t("中文参考音说这种语言", "Chinese reference speaking this language")},
+      {k: "clone", z: "克隆分", e: "Clone score", b: "max", d: 1, v: r => r.clone, tip: t("两道克隆题的平均", "mean of the two clone items")},
+      {k: "rtf", z: "RTF", e: "RTF", b: "min", d: 2, v: r => r.rtf, tip: t("生成耗时÷音频时长，空闲机器重测的中位数；含每次加载模型（* 为常驻进程，不含加载）", "generation time ÷ audio duration, median of an idle-machine rerun; includes model load each call (* resident process, no load)")},
+    ];
+    const hasRtf = L.models.some(r => r.rtf !== null && r.rtf !== undefined);
+    if (!hasRtf) cols.pop();  // wave-2 languages were generated on a busy machine: no timing shown
+    const rows = L.models.map(r => Object.assign({m: byModel[r.id]}, r));
+    const med = {}; cols.forEach(c => { med[c.k] = medals(rows.map(r => ({id: r.id, v: c.v(r)})), "v", c.b, null); });
+    const sc = cols.find(c => c.k === pstate.key) || cols[0];
+    rows.sort((a, b) => { const av = sc.v(a), bv = sc.v(b); if (av === null || av === undefined) return 1; if (bv === null || bv === undefined) return -1; return (av - bv) * pstate.dir; });
+    const flagText = f => f.map(x => { const [cs, fl] = x.split(":"); const c = P.cases[`pilot_${lang}_${cs}`]; return `${c ? t(c.name, c.name_en) : cs}: ${fl.split("+").map(k => ({silent: t("无声", "silent"), long_trail: t("尾部长静音", "long trailing silence"), dur_outlier: t("时长异常", "odd duration"), asr_loop: t("重复/卡住", "repeats"), overlong: t("多读", "extra speech")}[k] || k)).join("、")}`; }).join("；");
+    const floor = L.floor;
+    if (L.unscorable) {  // the ASR cannot read back even human speech here, so no model scores are published
+      box.innerHTML = `<h2 style="margin-top:30px">${t(`${name}：暂无法评分`, `${name}: cannot be scored yet`)}</h2>
+        <div class="callout warn">${t(
+          `${L.date} 我们用 OmniVoice 和 ZONOS3 生成过这种语言的 8 道题，但没有发布分数：用来听写的 ${L.asr || P.asr} 听真人录音（FLEURS，${floor.n} 条）的错误率就有 ${fmt(floor.mean * 100, 0)}%（中位数 ${fmt(floor.median * 100, 0)}%），模型生成的音频错多少已经分不清是模型错还是听写错；克隆分里“读错太多就封顶”的规则也会被这个噪声压低。等有更准的听写方式再评。`,
+          `On ${L.date} we generated the 8 items in this language with OmniVoice and ZONOS3 but publish no scores: the ASR used for read-back (${L.asr || P.asr}) already errs on ${fmt(floor.mean * 100, 0)}% of human recordings (FLEURS, ${floor.n} clips; median ${fmt(floor.median * 100, 0)}%), so a model's error cannot be told apart from the ASR's, and the clone score's "misread too much, cap it" rule would be driven by that noise. We will score it once there is a more reliable transcription route.`)}</div>
+        ${L.human ? `<h3 style="margin-top:18px">${t("真人朗读", "Human reading")}</h3><div class="hint">${t("FLEURS 真人录音（CC-BY-4.0）。", "A FLEURS human recording (CC-BY-4.0).")}</div><p lang="${lang}">${esc(L.human.text)}</p><audio class="refa" controls preload="none" src="${esc(L.human.a)}"></audio>` : ""}`;
+      return;
+    }
+    box.innerHTML = `<h2 style="margin-top:30px">${t(`${name}深度试点：8 道题`, `${name} deep-dive pilot: 8 items`)}</h2>
+      <div class="callout warn"><b>${t("单独测量，不计入上面的语言分。", "Measured separately; not part of the language score above.")}</b> ${t(
+        `${L.date} 的试点：4 道朗读（短句、数字、夹英文、长段）、2 道自然表达、2 道克隆，${L.models.length} 个模型各生成一次。朗读错误率用 ${L.asr || P.asr} 听写，与总榜的 Qwen3-ASR 不同；同一套 ASR 听真人录音（FLEURS，${floor.n} 条）的错误率是 ${fmt(floor.mean * 100, 1)}%（中位数 ${fmt(floor.median * 100, 1)}%），低于这个数的差距多半是 ASR 噪声。${floor.mean > 0.2 ? `这个语言的 ASR 本身就不准（真人也错 ${fmt(floor.mean * 100, 0)}%），错误率只能看相对高低。` : ""}克隆分与总榜同一公式（ECAPA、CAM++、WavLM 平均，声纹判不像或读错太多会封顶）。自然度没有放：单条打分的评审几乎给所有音频满分，分不出高低。${hasRtf ? "" : "速度也没放：这批在机器忙碌时生成，计时不可比。"}`,
+        `Pilot of ${L.date}: 4 reading items (short, numbers, English brand names, long), 2 expressive items and 2 clone items, one take per model for ${L.models.length} models. Reading error is ${L.asr || P.asr} read-back, not the main board's Qwen3-ASR; the same ASR on human recordings (FLEURS, ${floor.n} clips) scores ${fmt(floor.mean * 100, 1)}% (median ${fmt(floor.median * 100, 1)}%), so gaps below that are mostly ASR noise.${floor.mean > 0.2 ? ` This language is hard for the ASR itself (humans score ${fmt(floor.mean * 100, 0)}% too), so read the error rates as relative only.` : ""} The clone score uses the main board's formula (mean of ECAPA, CAM++ and WavLM, capped when a voiceprint model says no match or the text is misread). Naturalness is left out: the single-clip judge gave almost every clip full marks.${hasRtf ? "" : " Speed is left out too: this batch was generated on a busy machine, so timings are not comparable."}`)}</div>
+      <div class="scroll"><table><thead><tr><th>${t("模型", "Model")}</th>` + cols.map(c => `<th class="num sortable${pstate.key === c.k ? " on" : ""}" data-pk="${c.k}" title="${esc(c.tip)}">${t(c.z, c.e)}${pstate.key === c.k ? (pstate.dir < 0 ? " ▾" : " ▴") : ""}</th>`).join("") + `<th>${t("异常", "Flags")}</th></tr></thead><tbody>` +
+      rows.map(r => `<tr><td><a href="compare.html?m=${encodeURIComponent(r.id)}"><b>${esc(r.label)}</b></a></td>` + cols.map(c => { const v = c.v(r); return `<td class="num">${med[c.k][r.id] ? med[c.k][r.id] + " " : ""}${v === null || v === undefined ? (c.k.startsWith("clone") ? `<span class="muted" title="${esc(t("不支持参考音克隆", "no reference cloning"))}">–</span>` : "–") : fmt(v, c.d)}${c.k === "rtf" && r.resident ? "*" : ""}</td>`; }).join("") + `<td class="hint" style="margin:0">${esc(flagText(r.flags))}</td></tr>`).join("") + `</tbody></table></div>
+      <div class="hint">${t("点表头排序。🥇🥈🥉 是该列前三名。克隆分被封顶的原因见下方各题试听。", "Click a header to sort. 🥇🥈🥉 mark each column's top three. Why a clone score was capped is shown per clip below.")}</div>
+      ${L.human ? `<h3 style="margin-top:18px">${t("真人朗读对照", "Human reading for comparison")}</h3><div class="hint">${t("FLEURS 真人录音（CC-BY-4.0），不是上面题目的同一句话，只用来听真人的发音、语速和韵律作参照。", "A FLEURS human recording (CC-BY-4.0). It is not the same sentence as the items below; it is only a reference for how a person sounds.")}</div><p lang="${lang}">${esc(L.human.text)}</p><audio class="refa" controls preload="none" src="${esc(L.human.a)}"></audio>` : ""}
+      <h3 style="margin-top:18px">${t("逐题试听", "Listen item by item")}</h3>` +
+      L.cases.map(cid => { const c = P.cases[cid]; const ss = P.samples.filter(s => s.c === cid).sort((a, b) => c.clone ? (b.clone ?? -1) - (a.clone ?? -1) : (a.err ?? 9) - (b.err ?? 9));
+        return `<details class="pcase"><summary>${esc(t(c.name, c.name_en))} <span class="muted">· ${ss.length} ${t("条", "clips")}</span></summary><p lang="${lang}">${esc(c.text)}</p>` +
+          (c.ref ? `<div class="hint">${t("参考音：", "Reference: ")}</div><audio class="refa" controls preload="none" src="${esc(c.ref)}"></audio>` : "") +
+          `<div class="pgrid">` + ss.map(s => `<div><b>${esc(byModel[s.m] ? byModel[s.m].label : s.m)}</b><audio controls preload="none" src="${esc(s.a)}"></audio><div class="hint">${t("错误率", "Error")} ${fmt(pct(s.err), 1)}%${s.clone !== null ? ` · ${t("克隆分", "Clone")} ${fmt(s.clone, 1)}` : ""} · RTF ${fmt(s.rtf, 2)}</div>${s.cap ? `<div class="hint">${t("封顶：", "Capped: ")}${esc(s.cap.split(";").map(x => x.startsWith("content") ? t("读错太多", "too many misread words") : x.replace("ecapa", "ECAPA").replace("campplus", "CAM++").replace(":not_usable", t(" 判不像", " says no match")).replace(":borderline", t(" 判边缘", " borderline"))).join("、"))}</div>` : ""}${s.asr ? `<details><summary style="font-size:12px;font-weight:500">${t("ASR 听写", "ASR transcript")}</summary><div class="hint" lang="${lang}">${esc(s.asr)}</div></details>` : ""}</div>`).join("") + `</div></details>`; }).join("");
+    box.querySelectorAll("th.sortable").forEach(h => h.onclick = () => { const k = h.dataset.pk; if (pstate.key === k) pstate.dir = -pstate.dir; else { pstate.key = k; pstate.dir = cols.find(c => c.k === k).b === "min" ? 1 : -1; } renderPilot(lang, name); });
+  }
+  document.addEventListener("langchange", render);
+  render();
+})();
+</script>
+</body>
+</html>

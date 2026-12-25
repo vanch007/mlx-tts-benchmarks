@@ -2,6 +2,10 @@
 
 [English](#english) · [中文](#中文)
 
+> **v3.1 Published (2026-12-25) / v3.1 已发布**：首页 [`index.html`](index.html) 已切换至 **Benchmark v3.1**（34 模型、2,444 条实测音频、17 赛道 `CI × CQ × DP` 三维评测、相对死静音扣分、T10 `longform_sim_mean` 护栏、纯本地三审栈 `SpeechJudge-GRM-MLX-8bit` + `WeMM-Video` + `Qwen-Audio-3.1-Jev`）。详见双语方法论 [`docs/methodology_v3.md`](docs/methodology_v3.md)。原 **v2** 页面已完整归档至 [`v2/index.html`](v2/index.html)（音频与报告复用根目录，v2 与 v3.1 分数不可直接比较）。
+>
+> Below is the preserved v2 documentation / 以下保留原 v2 说明文档：
+
 ---
 
 ## English

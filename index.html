@@ -1,199 +1,512 @@
 <!doctype html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title data-zh="MLX TTS 本地横评" data-en="MLX TTS Local Benchmark">MLX TTS Local Benchmark</title>
-<meta name="description" content="A unified benchmark of open-source TTS models running locally with MLX on Apple Silicon: leaderboard, scoring method and listening reports. 在 Apple Silicon 上用 MLX 本地运行开源 TTS 模型的统一横评。">
-<link rel="stylesheet" href="site.css">
-<script src="i18n.js"></script>
+<title>MLX TTS Benchmark v3.1 — Local Apple Silicon Leaderboard</title>
 <style>
-thead th small { display:block; font-weight:400; }
-td.rank { color:var(--muted); width:28px; } td.model b { font-weight:600; } td.model a { color:inherit; text-decoration:none; } td.model a:hover b { color:var(--accent); }
-td.total { font-weight:700; font-size:16px; font-variant-numeric:tabular-nums; }
-td.cov, td.num { font-variant-numeric:tabular-nums; color:var(--muted); white-space:nowrap; }
-td.ax { position:relative; min-width:58px; font-size:13px; font-variant-numeric:tabular-nums; }
-td.ax span { position:relative; z-index:1; }
-td.ax i { position:absolute; left:6px; bottom:5px; height:3px; border-radius:2px; background:var(--bar); max-width:calc(100% - 12px); }
-td.pending { background:var(--pend-bg); color:var(--pend); font-size:12px; }
-td.miss { background:var(--miss-bg); color:var(--miss); font-size:12px; }
-small.sd { color:var(--na); font-weight:400; font-size:11px; }
-td.tier { font-weight:700; text-align:center; }
-td.untested { color:var(--pend); font-size:12px; font-style:italic; }
-td.na { color:var(--na); font-size:12px; }
-.why { font-size:12px; color:var(--muted); }
-details { margin-top:12px; }
-.legend { display:flex; gap:14px; flex-wrap:wrap; font-size:12px; color:var(--muted); margin:10px 0 0; }
-.legend span::before { content:""; display:inline-block; width:10px; height:10px; border-radius:2px; margin-right:5px; vertical-align:-1px; }
-.l-ok::before { background:var(--bar); } .l-p::before { background:var(--pend-bg); border:1px solid var(--pend); }
-.l-m::before { background:var(--miss-bg); border:1px solid var(--miss); } .l-n::before { border:1px solid var(--na); }
-.flow { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-top:12px; counter-reset:s; }
-.flow div { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:14px 16px; font-size:14px; }
-.flow div::before { counter-increment:s; content:counter(s); display:inline-grid; place-items:center; width:24px; height:24px; border-radius:50%; background:var(--accent); color:var(--panel); font-size:12px; font-weight:700; margin-right:6px; }
-.flow b { font-size:15px; } .flow p { margin:6px 0 0; color:var(--muted); }
-.formula { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:12px 16px; margin-top:12px; font-size:14px; }
-.formula code { font:13px ui-monospace,SFMono-Regular,Menlo,monospace; }
-.cards { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:12px; margin-top:12px; }
-.card { display:block; background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:14px; color:inherit; text-decoration:none; }
-.card:hover { border-color:var(--accent); } .card b { color:var(--accent); display:block; margin-bottom:4px; }
-.card span { color:var(--muted); font-size:14px; }
-ul.limits { padding-left:20px; color:var(--muted); } ul.limits li { margin:4px 0; }
-@media (max-width:760px) { .flow { grid-template-columns:repeat(2,1fr); } }
+:root {
+  --ink:#17202b; --muted:#5f6b7a; --line:#e2e6ec; --bg:#f7f8fa; --panel:#fff;
+  --accent:#0f766e; --bar:#99d5cc; --soft:#eef7f5;
+  --pend-bg:#fff6e5; --pend:#8a4b00; --miss-bg:#fdeeee; --miss:#9b1c1c;
+  --na:#a0aab6; --good:#0f766e; --bad:#b42318;
+  --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s4:#eda100;
+  color-scheme:light;
+}
+:root[data-theme="dark"] {
+  --ink:#e6eaf0; --muted:#9aa5b4; --line:#2b333d; --bg:#11161c; --panel:#171e26;
+  --accent:#4fd1c0; --bar:#1f5f57; --soft:#15302c;
+  --pend-bg:#3a2a0f; --pend:#f5c46b; --miss-bg:#3b1616; --miss:#f19a9a;
+  --na:#5d6876; --good:#4fd1c0; --bad:#f19a9a;
+  --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500;
+  color-scheme:dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --ink:#e6eaf0; --muted:#9aa5b4; --line:#2b333d; --bg:#11161c; --panel:#171e26;
+    --accent:#4fd1c0; --bar:#1f5f57; --soft:#15302c;
+    --pend-bg:#3a2a0f; --pend:#f5c46b; --miss-bg:#3b1616; --miss:#f19a9a;
+    --na:#5d6876; --good:#4fd1c0; --bad:#f19a9a;
+    --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500;
+    color-scheme:dark;
+  }
+}
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:14.5px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Segoe UI",sans-serif; }
+main { max-width:1280px; margin:0 auto; padding:22px 18px 64px; }
+html[lang="zh-CN"] .en { display:none !important; }
+html:not([lang="zh-CN"]) .zh { display:none !important; }
+nav.top { display:flex; gap:8px; flex-wrap:wrap; align-items:center; border-bottom:1px solid var(--line); margin:0 0 20px; padding-bottom:10px; }
+nav.top b { font-size:15px; margin-right:8px; }
+nav.top a { color:var(--muted); text-decoration:none; padding:4px 10px; border-radius:8px; font-size:13.5px; }
+nav.top a:hover { color:var(--accent); background:var(--soft); }
+.sw-group { margin-left:auto; display:flex; gap:8px; align-items:center; }
+.seg { display:inline-flex; border:1px solid var(--line); border-radius:8px; overflow:hidden; background:var(--panel); }
+.seg button { font:inherit; font-size:12.5px; font-weight:600; border:0; background:transparent; color:var(--muted); padding:4px 10px; cursor:pointer; }
+.seg button + button { border-left:1px solid var(--line); }
+.seg button[aria-pressed="true"] { background:var(--accent); color:var(--panel); }
+.hero { padding:24px 26px; border:1px solid var(--line); border-radius:16px; background:linear-gradient(135deg, var(--soft), var(--panel) 65%); }
+.hero h1 { font-size:30px; margin:0 0 8px; letter-spacing:-.015em; }
+.hero p { color:var(--muted); margin:0 0 12px; max-width:860px; }
+.stats { display:flex; gap:10px; flex-wrap:wrap; margin-top:12px; }
+.stats div { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:8px 14px; min-width:110px; }
+.stats b { display:block; font-size:21px; line-height:1.2; font-variant-numeric:tabular-nums; color:var(--accent); }
+.stats span { color:var(--muted); font-size:12px; }
+.warnbox { margin-top:14px; padding:10px 14px; border-radius:10px; border:1px solid var(--pend); background:var(--pend-bg); color:var(--pend); font-size:12.5px; line-height:1.5; }
+.sec { margin:38px 0 0; }
+.eyebrow { color:var(--accent); font-size:11.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
+h2 { font-size:22px; margin:2px 0 6px; }
+.hint { color:var(--muted); font-size:13px; margin:0 0 12px; }
+.controls { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin:10px 0 12px; }
+input[type=search], select { font:inherit; font-size:13.5px; padding:6px 10px; border:1px solid var(--line); border-radius:8px; background:var(--panel); color:var(--ink); }
+.chip { border:1px solid var(--line); background:var(--panel); color:var(--ink); border-radius:999px; padding:3px 11px; font-size:12.5px; cursor:pointer; }
+.chip[aria-pressed="true"] { background:var(--accent); color:var(--panel); border-color:transparent; font-weight:600; }
+.panel { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:14px 16px; }
+.scroll { overflow-x:auto; border:1px solid var(--line); border-radius:12px; background:var(--panel); }
+table { border-collapse:collapse; width:100%; }
+th, td { padding:7px 9px; border-bottom:1px solid var(--line); text-align:left; vertical-align:middle; font-size:13px; }
+thead th { font-size:12px; color:var(--muted); font-weight:600; white-space:nowrap; background:var(--panel); position:sticky; top:0; z-index:2; }
+tbody tr:last-child td { border-bottom:0; }
+tbody tr:hover { background:color-mix(in oklab, var(--soft) 60%, transparent); }
+th.sortable { cursor:pointer; user-select:none; }
+th.sortable.on { color:var(--accent); }
+th.num, td.num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.tier-tag { display:inline-block; font-size:11px; font-weight:700; padding:1px 6px; border-radius:5px; border:1px solid var(--line); text-transform:uppercase; }
+.t-tiny { color:var(--s3); border-color:var(--s3); }
+.t-small { color:var(--s1); border-color:var(--s1); }
+.t-medium { color:var(--s4); border-color:var(--s4); }
+.t-large { color:var(--s2); border-color:var(--s2); }
+.pill-warn { display:inline-block; padding:1px 6px; border-radius:999px; font-size:11.5px; background:var(--pend-bg); color:var(--pend); font-weight:600; }
+.pill-bad { display:inline-block; padding:1px 6px; border-radius:999px; font-size:11.5px; background:var(--miss-bg); color:var(--miss); font-weight:600; }
+.pill-ok { display:inline-block; padding:1px 6px; border-radius:999px; font-size:11.5px; background:var(--soft); color:var(--good); font-weight:600; }
+.pos { color:var(--good); font-weight:600; }
+.neg { color:var(--bad); font-weight:600; }
+.muted { color:var(--muted); }
+.cards { display:grid; gap:12px; grid-template-columns:repeat(auto-fill, minmax(310px, 1fr)); }
+.lr { display:grid; grid-template-columns:22px minmax(0,1fr) 86px 46px; gap:8px; align-items:center; padding:4px 0; font-size:12.5px; }
+.lr .pk { width:20px; height:20px; border-radius:50%; display:grid; place-items:center; font-size:11px; font-weight:700; background:var(--soft); color:var(--accent); }
+.lr:first-child .pk { background:var(--accent); color:var(--panel); }
+.barbg { height:6px; border-radius:3px; background:var(--line); overflow:hidden; }
+.barbg i { display:block; height:100%; background:var(--accent); border-radius:3px; }
+.hmwrap { overflow-x:auto; border:1px solid var(--line); border-radius:12px; background:var(--panel); padding:10px; }
+.hm { min-width:1060px; }
+.hm-row { display:grid; grid-template-columns:190px repeat(17, minmax(0,1fr)) 54px; gap:2px; margin-bottom:2px; align-items:stretch; }
+.hm-head div { font-size:10.5px; color:var(--muted); font-weight:600; text-align:center; padding:2px; }
+.hm .nm { display:flex; align-items:center; gap:5px; font-size:12px; padding:0 4px; overflow:hidden; white-space:nowrap; }
+.hm .nm b { overflow:hidden; text-overflow:ellipsis; font-weight:600; }
+.hm .c { height:26px; display:grid; place-items:center; border-radius:4px; font-size:10.5px; font-variant-numeric:tabular-nums;
+  background:color-mix(in oklab, var(--accent) var(--p, 0%), var(--panel)); color:var(--ink); cursor:pointer; }
+.hm .c.hot { color:var(--panel); font-weight:600; }
+.hm .c.na { background:repeating-linear-gradient(135deg, transparent 0 4px, var(--line) 4px 5px); color:var(--na); font-size:9.5px; }
+.hm .c.gap { background:var(--pend-bg); color:var(--pend); font-size:9.5px; font-weight:700; }
+.hm .c.unv { background:transparent; border:1px dashed var(--line); color:var(--na); font-size:9.5px; }
+.hm .c:hover { outline:2px solid var(--ink); z-index:3; }
+.hm .ci { display:grid; place-items:center; font-size:12px; font-weight:700; font-variant-numeric:tabular-nums; }
+.legend { display:flex; gap:14px; flex-wrap:wrap; font-size:12px; color:var(--muted); margin-top:8px; }
+.sw { display:inline-block; width:13px; height:11px; border-radius:3px; margin-right:4px; vertical-align:-1px; border:1px solid var(--line); }
+.tip { position:fixed; z-index:60; display:none; max-width:320px; background:var(--panel); color:var(--ink); border:1px solid var(--line); border-radius:10px; padding:8px 11px; font-size:12.5px; line-height:1.45; box-shadow:0 8px 24px rgba(0,0,0,.22); pointer-events:none; }
+.two-col { display:grid; gap:14px; grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
+@media (max-width:900px) { .two-col { grid-template-columns:minmax(0,1fr); } }
+footer { margin-top:44px; color:var(--muted); font-size:12px; border-top:1px solid var(--line); padding-top:12px; }
 </style>
 </head>
 <body>
 <main>
-<nav class="top"><b>MLX TTS Local Benchmark</b><a class="on" href="index.html"><span class="zh">总览与选型</span><span class="en">Overview &amp; picks</span></a><a href="languages.html"><span class="zh">按语言查看</span><span class="en">By language</span></a><a href="compare.html"><span class="zh">多维对比</span><span class="en">Compare</span></a><a href="listen.html"><span class="zh">试听</span><span class="en">Listen</span></a><a href="benchmarks.html"><span class="zh">公开口径评测</span><span class="en">Public-metric benchmarks</span></a><a href="about.html"><span class="zh">关于</span><span class="en">About</span></a></nav>
-<section class="hero">
-<div class="hero-top"><div>
-<h1><span class="zh">MLX TTS 本地横评</span><span class="en">MLX TTS Local Benchmark</span></h1>
-<span class="badge" style="margin:0 0 10px"><span class="zh">探索性 · 非正式排名</span><span class="en">Exploratory · not an official ranking</span></span>
-<p class="lead"><span class="zh">在 Apple Silicon 上用 MLX 本地运行 35 个开源 TTS 模型，同一套题、同一套自动指标。先看下面的地图，再按你的需求挑模型。</span><span class="en">35 open-source TTS models run locally with MLX on Apple Silicon, on the same items and the same automatic metrics. Read the map below, then pick a model for your need.</span></p>
-<div class="quick"><a class="btn primary" href="#pick"><span class="zh">按需求选模型</span><span class="en">Pick by need</span></a><a class="btn primary" href="languages.html"><span class="zh">按语言查看排行</span><span class="en">Rankings by language</span></a><a class="btn" href="#heat"><span class="zh">能力热力图</span><span class="en">Ability heatmap</span></a><a class="btn" href="compare.html"><span class="zh">多维对比 →</span><span class="en">Compare →</span></a><a class="btn" href="listen.html"><span class="zh">试听 →</span><span class="en">Listen →</span></a></div>
-</div>
-<div class="stats"><div><b>35</b><span><span class="zh">项目</span><span class="en">projects</span></span></div><div><b>84</b><span><span class="zh">测试题</span><span class="en">test items</span></span></div><div><b>1245</b><span><span class="zh">计分样本</span><span class="en">scored samples</span></span></div><div><b>9</b><span><span class="zh">能力</span><span class="en">abilities</span></span></div></div>
-</div>
-<div class="panel mapbox">
-<div class="mapbar"><b><span class="zh">模型地图</span><span class="en">Model map</span></b><span class="seg"><button data-mapx="full" aria-pressed="true"><span class="zh">质量 × 全能</span><span class="en">Quality × breadth</span></button><button data-mapx="rtf" aria-pressed="false"><span class="zh">质量 × 速度</span><span class="en">Quality × speed</span></button></span></div>
-<div id="scatter"></div>
-<div class="maplegend" id="scatter-legend"></div>
-<div class="hint" style="margin:0 6px 6px"><span class="zh">每个点是一个模型，悬停看详情，点击进入对比。越靠右上越好；轻量模型质量高但能力少，所以全能分偏左。</span><span class="en">Each point is a model: hover for details, click to compare. Up and to the right is better; lightweight models score high on quality but cover fewer abilities, so they sit to the left on breadth.</span></div>
-</div>
-</section>
+  <nav class="top">
+    <b>MLX TTS Benchmark v3</b>
+    <a href="#leaderboard"><span class="zh">总榜</span><span class="en">Leaderboard</span></a>
+    <a href="#scenarios"><span class="zh">场景榜</span><span class="en">Scenarios</span></a>
+    <a href="#pareto"><span class="zh">帕累托前沿</span><span class="en">Pareto</span></a>
+    <a href="#passport"><span class="zh">能力护照</span><span class="en">Passport</span></a>
+    <a href="#diagnostics"><span class="zh">长文与裁判诊断</span><span class="en">Diagnostics</span></a>
+    <a href="docs/methodology_v3.md"><span class="zh">方法论</span><span class="en">Methodology</span></a>
+    <a href="v2/index.html" style="font-weight:600;color:var(--accent)"><span class="zh">v2 归档 →</span><span class="en">v2 Archive →</span></a>
+    <div class="sw-group">
+      <div class="seg" role="group" aria-label="Language">
+        <button id="lang-zh" aria-pressed="true" onclick="setLang('zh-CN')">中文</button>
+        <button id="lang-en" aria-pressed="false" onclick="setLang('en')">EN</button>
+      </div>
+      <div class="seg" role="group" aria-label="Theme">
+        <button id="th-light" aria-pressed="false" onclick="setTheme('light')">☀</button>
+        <button id="th-dark" aria-pressed="false" onclick="setTheme('dark')">☾</button>
+      </div>
+    </div>
+  </nav>
 
-<section class="sec" id="pick">
-<div class="eyebrow"><span class="zh">第 1 步</span><span class="en">Step 1</span></div>
-<h2><span class="zh">你要做什么？按需求选模型</span><span class="en">What do you need? Pick by use case</span></h2>
-<p class="hint"><span class="zh">每个场景只看和它有关的能力并重新加权排序，圆点越靠右越好；刻度不从 0 开始，是为了看清差距。分数差 2 分以内基本听不出区别，建议点“听前 3 名”自己判断。</span><span class="en">Each scenario weighs only the abilities that matter for it; the further right a dot, the better. The scale does not start at 0, so gaps are visible. Differences under 2 points are hard to hear, so use “Listen to the top 3” to judge for yourself.</span></p>
-<div class="cards3" id="scenarios"></div>
-</section>
+  <section class="hero">
+    <h1>
+      <span class="zh">MLX TTS 本地横评 v3.1</span>
+      <span class="en">MLX TTS Local Benchmark v3.1</span>
+    </h1>
+    <p>
+      <span class="zh">从"基础题平均分"升级为 <b>能力指数 CI × Core 质量 CQ × 部署画像</b> 三维评测：17 条能力赛道（质量 × 深度）、固定 HELM 锚点、跨家族双审（WeMM-Video + Qwen-Audio-3.1-Jev）、纯 MLX 移植 SpeechJudge-GRM 锚点消偏。</span>
+      <span class="en">Three-dimensional evaluation replacing basic-only averages: <b>Capability Index (CI) × Core Quality (CQ) × Deployment Profile</b> across 17 tracks (quality × depth), fixed HELM anchors, cross-family dual judge (WeMM-Video + Qwen-Audio-3.1-Jev), and swap-averaged SpeechJudge-GRM-MLX-8bit.</span>
+    </p>
+    <div class="stats" id="hero-stats"></div>
+    <div class="warnbox" id="caveat-banner"></div>
+  </section>
 
-<section class="sec" id="heat">
-<div class="eyebrow"><span class="zh">第 2 步</span><span class="en">Step 2</span></div>
-<h2><span class="zh">每个模型的强弱一眼看清</span><span class="en">Every model&#x27;s strengths at a glance</span></h2>
-<p class="hint"><span class="zh">颜色越深分越高；斜纹是官方不支持的能力；黄色是已生成但待验证。点列名按该能力排序，点模型名进入对比，悬停看名次。</span><span class="en">Darker means a higher score; hatching marks abilities the model does not officially support; amber means generated but pending verification. Click a column name to sort by that ability, a model name to compare, and hover for the rank.</span></p>
-<div class="hmwrap"><div id="heatmap"></div></div>
-<div class="heatlegend" id="heat-legend"></div>
-</section>
+  <section class="sec" id="leaderboard">
+    <div class="eyebrow">01 · HEADLINE</div>
+    <h2><span class="zh">三维总榜（34 模型）</span><span class="en">Headline Leaderboard (34 Models)</span></h2>
+    <p class="hint">
+      <span class="zh">点击表头排序。CI = Σ w·(质量×深度)，不支持赛道记 0；CQ 仅用全员必测 T0。Dead-Air 为相对活跃音量 -30.5 dB 下开头静音 &gt; 0.8s 计数；Ultra-Quiet 为峰值 &lt; 0.08 或 P95 RMS &lt; 0.015。</span>
+      <span class="en">Click headers to sort. CI = Σ w·(quality × depth); unsupported tracks = 0. CQ uses T0 only. Dead-Air counts leading silence &gt; 0.8s at -30.5 dB below active speech; Ultra-Quiet flags peak &lt; 0.08 or P95 RMS &lt; 0.015.</span>
+    </p>
+    <div class="controls">
+      <input type="search" id="lb-search" placeholder="Search model / 搜索模型…" oninput="renderLeaderboard()">
+      <span id="tier-chips"></span>
+    </div>
+    <div class="scroll"><table id="lb-table"></table></div>
+  </section>
 
-<section class="sec" id="champions">
-<div class="eyebrow"><span class="zh">第 3 步</span><span class="en">Step 3</span></div>
-<h2><span class="zh">每个能力谁最强</span><span class="en">Who wins each ability</span></h2>
-<p class="hint"><span class="zh">每个能力的前 5 名。标 ⚠ 的能力评分证据较弱。冠军常常是专用小模型——它们能力少但每项做得好；要综合能力请看热力图里的全功能组。</span><span class="en">Top 5 on each ability. ⚠ marks abilities with weaker scoring evidence. Winners are often small focused models: they do fewer things but do each well. For overall capability, see the full-featured group in the heatmap.</span></p>
-<div class="cards3 small" id="champions"></div>
-</section>
+  <section class="sec" id="scenarios">
+    <div class="eyebrow">02 · SCENARIO FIT</div>
+    <h2><span class="zh">场景适配榜（门槛 + 专属加权）</span><span class="en">Scenario Fit Boards</span></h2>
+    <p class="hint">
+      <span class="zh">每个场景设有必需赛道/语种门槛与专属权重，直接回答“我要做某类产品该选谁”。</span>
+      <span class="en">Each scenario enforces hard capability/language gates plus task-specific track weights.</span>
+    </p>
+    <div class="cards" id="scenario-cards"></div>
+  </section>
 
-<section class="sec" id="profiles">
-<div class="eyebrow"><span class="zh">第 4 步</span><span class="en">Step 4</span></div>
-<h2><span class="zh">模型档案</span><span class="en">Model profiles</span></h2>
-<p class="hint"><span class="zh">每个模型一张卡：能力雷达、强项（＋）、短板（－）和不支持的能力，都由实测分数自动得出。强项 = 该能力前 3 或前 25% 且 ≥80 分；短板 = 低于 60 分，或落在后 25% 且比前 25% 低 8 分以上；情绪、副语言、方言证据弱，只认极端值。</span><span class="en">One card per model: ability radar, strengths (＋), weaknesses (－) and unsupported abilities, all derived automatically from measured scores. Strength = top 3 on an ability, or top 25% and ≥80; weakness = below 60, or bottom 25% and 8+ points under the top quarter; expressive, paralinguistic and dialect evidence is weak, so only extremes count.</span></p>
-<div class="prof-grid" id="profiles-grid"></div>
-</section>
+  <section class="sec" id="pareto">
+    <div class="eyebrow">03 · DEPLOYMENT</div>
+    <h2><span class="zh">体量分级帕累托前沿（RTF p50 vs 得分）</span><span class="en">Pareto Frontier by Size Tier</span></h2>
+    <div class="controls">
+      <div class="seg" role="group">
+        <button id="px-cq" aria-pressed="true" onclick="setParetoY('core_quality')">CQ</button>
+        <button id="px-ci" aria-pressed="false" onclick="setParetoY('capability_index')">CI</button>
+      </div>
+      <span class="hint" style="margin:0">
+        <span class="zh">越靠左上越好（低 RTF 更快 + 高分）。实心描边点位于同体量非支配前沿。</span>
+        <span class="en">Top-left is better (lower RTF + higher score). Highlighted rings mark tier Pareto-optimal models.</span>
+      </span>
+    </div>
+    <div class="panel" id="pareto-box" style="overflow-x:auto"></div>
+  </section>
 
-<section class="sec">
-<h2 id="frontier"><span class="zh">效率前沿：质量对速度、对参数量</span><span class="en">Efficiency frontier: quality vs speed and vs size</span></h2>
-<p class="hint"><span class="zh">每个点是一个模型。虚线是各组（全功能 / 专用与轻量）自己的帕累托前沿：同组里没有别的模型在更快（或更小）的同时质量更高。点击圆点进入多维对比。</span><span class="en">Each point is a model. Dashed lines are the Pareto frontier of each group (full-featured / focused): no other model of the same group is faster (or smaller) and also better. Click a point to compare.</span></p>
-<div class="pareto-grid"><div id="pareto-speed"></div><div id="pareto-size"></div></div>
+  <section class="sec" id="passport">
+    <div class="eyebrow">04 · PASSPORT</div>
+    <h2><span class="zh">34 × 17 能力护照矩阵</span><span class="en">34 × 17 Capability Passport Matrix</span></h2>
+    <p class="hint">
+      <span class="zh">悬停单元格查看声明状态、质量分、深度系数、通过子项数与失败数。</span>
+      <span class="en">Hover any cell for claim status, quality score, depth multiplier, passed subitems, and fails.</span>
+    </p>
+    <div class="hmwrap"><div class="hm" id="passport-hm"></div></div>
+    <div class="legend">
+      <span><i class="sw" style="background:color-mix(in oklab, var(--accent) 75%, var(--panel))"></i>supported</span>
+      <span><i class="sw" style="background:repeating-linear-gradient(135deg, transparent 0 3px, var(--line) 3px 4px)"></i>not_supported (0)</span>
+      <span><i class="sw" style="background:var(--pend-bg);border-color:var(--pend)"></i>port_gap (NA)</span>
+      <span><i class="sw" style="border:1px dashed var(--line)"></i>unverified (NA)</span>
+    </div>
+  </section>
 
-<h2 id="board"><span class="zh">完整数字榜单</span><span class="en">Full numeric leaderboard</span></h2>
-<div id="lb-controls"></div>
-<div id="lb"></div>
-<details style="margin-top:14px"><summary><span class="zh">展开静态表格（含质量分 ± 、档位、覆盖率）</span><span class="en">Show the static tables (quality ±, tier, coverage)</span></summary>
-<details><summary><span class="zh">怎么读这张表</span><span class="en">How to read this table</span></summary><p class="hint"><span class="zh">质量分只统计模型已测的能力，回答“它会的东西做得好不好”；全能分把不支持的能力按 0 计入，回答“一个模型能覆盖多少场景”；广度是已测出分数的能力数，语种是已评分的非中英语言数（共 40 种），覆盖率是模型支持的能力里已测出结果的比例。每格数字是该能力的分数。同一组内质量分相差 1.7 分以内的归为同一档（A、B、C…），请看档位而不是名次。这个宽度来自实测：内容、克隆、长文和 5 种公共语言共 28 道题每个模型各生成 3 次（换随机种子），质量分是 3 次的平均，“±”是 3 次之间的标准差，档宽取“两个平均值能可靠区分”所需的差距。表现力和副语言两个轴仍是每题一次。“公共5语”是日、韩、西、法、德五种语言的平均分，质量分里的多语种部分用它（不足 3 种时退回全部语种平均），冷门语言的表现只影响“多语种”一格和全能分。</span><span class="en">Quality score averages only the abilities a model was tested on, answering “how well does it do what it can do”. The all-round score counts unsupported abilities as 0, answering “how many scenarios can one model cover”. Breadth is the number of abilities with a score; Languages is the number of scored non-Chinese/English languages (40 in total); Coverage is the share of supported abilities that have results. Each cell is that ability's score. Models within 1.7 quality points in the same group share a tier (A, B, C…): read the tier, not the rank. That width is measured: 28 items (content, cloning, long text and 5 common languages) were generated 3 times per model with different seeds; the quality score is the 3-take mean, “±” is the standard deviation across takes, and the tier width is the gap needed to tell two means apart reliably. Expressive and paralinguistic axes are still one take per item. “Common 5” is the mean score over Japanese, Korean, Spanish, French and German; the multilingual part of the quality score uses it (falling back to all languages when fewer than 3), so rare-language performance only affects the Multilingual cell and the all-round score.</span></p></details>
-<h3><span class="zh">全功能组</span><span class="en">Full-featured group</span></h3>
-<div class="scroll"><table><thead><tr><th><span class="zh">#</span><span class="en">#</span></th><th><span class="zh">档</span><span class="en">Tier</span></th><th><span class="zh">项目</span><span class="en">Project</span></th><th><span class="zh">质量分</span><span class="en">Quality</span></th><th><span class="zh">全能分</span><span class="en">All-round</span></th><th><span class="zh">广度</span><span class="en">Breadth</span></th><th><span class="zh">语种</span><span class="en">Languages</span></th><th><span class="zh">公共5语</span><span class="en">Common 5</span></th><th><span class="zh">覆盖率</span><span class="en">Coverage</span></th><th><span class="zh">样本</span><span class="en">Samples</span></th><th title="内容准确与可懂度 / Content accuracy"><span class="zh">内容准确</span><span class="en">Content</span><small>25%</small></th><th title="自然度与音频质量 / Naturalness &amp; audio quality"><span class="zh">自然音质</span><span class="en">Naturalness</span><small>22%</small></th><th title="多语种能力 / Multilingual reading"><span class="zh">多语种</span><span class="en">Multilingual</span><small>12%</small></th><th title="方言能力 / Chinese dialects"><span class="zh">方言</span><span class="en">Dialects</span><small>3%</small></th><th title="音色克隆与鲁棒性 / Voice cloning"><span class="zh">音色克隆</span><span class="en">Cloning</span><small>17%</small></th><th title="情绪、风格与韵律控制 / Expressive control"><span class="zh">表达控制</span><span class="en">Expressive</span><small>10%</small></th><th title="复杂文本与副语言能力 / Complex paralinguistics"><span class="zh">复杂副语</span><span class="en">Paralinguistic</span><small>3%</small></th><th title="短段落连续性（分钟级长文待测） / Paragraph continuity"><span class="zh">段落连续性</span><span class="en">Long-form</span><small>5%</small></th><th title="RTF 生成效率 / Speed (RTF)"><span class="zh">RTF效率</span><span class="en">Speed</span><small>3%</small></th></tr></thead><tbody><tr><td class="rank">1</td><td class="tier">A</td><td class="model"><a href="compare.html?m=mlx_qwen3_tts"><b>Qwen3-TTS</b></a></td><td class="total">89.7<small class="sd"> ±0.4</small></td><td class="cov">87.3</td><td class="cov">8/9</td><td class="cov">8</td><td class="cov">88</td><td class="cov">100%</td><td class="cov">37</td><td class="ax ok"><span>97</span><i style="width:97%"></i></td><td class="ax ok"><span>84</span><i style="width:84%"></i></td><td class="ax ok"><span>90</span><i style="width:90%"></i></td><td class="ax ok"><span>95</span><i style="width:95%"></i></td><td class="ax ok"><span>88</span><i style="width:88%"></i></td><td class="ax ok"><span>92</span><i style="width:92%"></i></td><td class="ax na"><span><span class="zh">不支持</span><span class="en">Unsupported</span></span></td><td class="ax ok"><span>95</span><i style="width:95%"></i></td><td class="ax ok"><span>69</span><i style="width:69%"></i></td></tr>
-<tr><td class="rank">2</td><td class="tier">A</td><td class="model"><a href="compare.html?m=mlx_audio8_air"><b>Audio8 Realistic-Air</b></a></td><td class="total">88.3<small class="sd"> ±0.3</small></td><td class="cov">73.7</td><td class="cov">7/9</td><td class="cov">20</td><td class="cov">95</td><td class="cov">100%</td><td class="cov">44</td><td class="ax ok"><span>97</span><i style="width:97%"></i></td><td class="ax ok"><span>84</span><i style="width:84%"></i></td><td class="ax ok"><span>86</span><i style="width:86%"></i></td><td class="ax ok"><span>75</span><i style="width:75%"></i></td><td class="ax ok"><span>86</span><i style="width:86%"></i></td><td class="ax na"><span><span class="zh">不支持</span><span class="en">Unsupported</span></span></td><td class="ax na"><span><span class="zh">不支持</span><span class="en">Unsupported</span></span></td><td class="ax ok"><span>96</span><i style="width:96%"></i></td><td class="ax ok"><span>43</span><i style="width:43%"></i></td></tr>
-<tr><td class="rank">3</td><td class="tier">B</td><td class="model"><a href="compare.html?m=mlx_omnivoice_vietnamese"><b>OmniVoice Vietnamese</b></a></td><td class="total">87.9</td><td class="cov">84.2</td><td class="cov">9/9</td><td class="cov">40</td><td class="cov">94</td><td class="cov">100%</td><td class="cov">71</td><td class="ax ok"><span>95</span><i style="width:95%"></i></td><td class="ax ok"><span>79</span><i style="width:79%"></i></td><td class="ax ok"><span>87</span><i style="width:87%"></i></td><td class="ax ok"><span>94</span><i style="width:94%"></i></td><td class="ax ok"><span>87</span><i style="width:87%"></i></td><td class="ax ok"><span>78</span><i style="width:78%"></i></td><td class="ax ok"><span>89</span><i style="width:89%"></i></td><td class="ax ok"><span>89</span><i style="width:89%"></i></td><td class="ax ok"><span>94</span><i style="width:94%"></i></td></tr>
-<tr><td class="rank">4</td><td class="tier">B</td><td class="model"><a href="compare.html?m=mlx_breeze_tts2"><b>Breeze TTS 2</b></a></td><td class="total">87.6<small class="sd"> ±0.2</small></td><td class="cov">73.5</td><td class="cov">7/9</td><td class="cov">0</td><td class="cov">–</td><td class="cov">100%</td><td class="cov">23</td><td class="ax ok"><span>94</span><i style="width:94%"></i></td><td class="ax ok"><span>81</span><i style="width:81%"></i></td><td class="ax na"><span><span class="zh">不支持</span><span class="en">Unsupported</span></span></td><td class="ax na"><span><span class="zh">不支持</span><span class="en">Unsupported</span></span></td><td class="ax ok"><span>87</span><i style="width:87%"></i></td><td class="ax ok"><span>92</span><i style="width:92%"></i></td><td class="ax ok"><span>94</span><i style="width:94%"></i></td><td class="ax ok"><span>95</span><i style="width:95%"></i></td><td class="ax ok"><span>48</span><i style="width:48%"></i></td></tr>
-<tr><td class="rank">5</td><td class="tier">B</td><td class="model"><a href="compare.html?m=mlx_higgs_audio"><b>Higgs Audio</b></a></td><td class="total">87.5<small class="sd"> ±0.5</small></td><td class="cov">81.3</td><td class="cov">8/9</td><td class="cov">40</td><td class="cov">94</td><td class="cov">100%</td><td class="cov">75</td><td class="ax ok"><span>93</span><i style="width:93%"></i></td><td class="ax ok"><span>80</span><i style="width:80%"></i></td><td class="ax ok"><span>85</span><i style="width:85%"></i></td><td class="ax na"><span><span class="zh">不支持</span><span class="en">Unsupported</span></span></td><td class="ax ok"><span>83</span><i style="width:83%"></i></td><td class="ax ok"><span>91</span><i style="width:91%"></i></td><td class="ax ok"><span>90</span><i style="width:90%"></i></td><td class="ax ok"><span>94</span><i style="width:94%"></i></td><td class="ax ok"><span>68</span><i style="width:68%"></i></td></tr>
-<tr><td class="rank">6</td><td class="tier">B</td><td class="model"><a href="compare.html?m=mlx_drama3"><b>Drama 3</b></a></td><td class="total">86.4<small class="sd"> ±1.1</small></td><td class="cov">80.7</td><td class="cov">9/9</td><td class="cov">5</td><td class="cov">91</td><td class="cov">95%</td><td class="cov">32</td><td class="ax ok"><span>95</span><i style="width:95%"></i></td><td class="ax ok"><span>84</span><i style="width:84%"></i></td><td class="ax ok"><span>57</span><i style="width:57%"></i></td><td class="ax ok"><span>95</span><i style="width:95%"></i></td><td class="ax ok"><span>79</span><i style="width:79%"></i></td><td class="ax ok"><span>95</span><i style="width:95%"></i></td><td class="ax ok"><span>94</span><i style="width:94%"></i></td><td class="ax ok"><span>93</span><i style="width:93%"></i></td><td class="ax ok"><span>0</span><i style="width:0%"></i></td></tr>
-<tr><td class="rank">7</td><td class="tier">B</td><td class="model"><a href="compare.html?m=mlx_moss_tts"><b>MOSS-TTS</b></a></td><td class="total">86.3<small class="sd"> ±0.5</small></td><td class="cov">81.4</td><td class="cov">9/9</td><td class="cov">27</td><td class="cov">92</td><td class="cov">100%</td><td class="cov">54</td><td class="ax ok"><span>97</span><i style="width:97%"></i></td><td class="ax ok"><span>83</span><i style="width:83%"></i></td><td class="ax ok"><span>78</span><i style="width:78%"></i></td><td class="ax ok"><span>95</span><i style="width:95%"></i></td><td class="ax ok"><span>87</span><i style="width:87%"></i></td><td class="ax ok"><span>62</span><i style="width:62%"></i></td><td class="ax ok"><span>96</span><i style="width:96%"></i></td><td class="ax ok"><span>95</span><i style="width:95%"></i></td><td class="ax ok"><span>41</span><i style="width:41%"></i></td></tr>
-<tr><td class="rank">8</td><td class="tier">C</td><td class="model"><a href="compare.html?m=mlx_confucius4_tts"><b>Confucius4-TTS</b></a></td><td class="total">86.2<small class="sd"> ±0.6</small></td><td class="cov">78.9</td><td class="cov">7/9</td><td class="cov">4</td><td class="cov">–</td><td class="cov">100%</td><td class="cov">29</td><td class="ax ok"><span>95</span><i style="width:95%"></i></td><td class="ax ok"><span>75</span><i style="width:75%"></i></td><td class="ax ok"><span>88</span><i style="width:88%"></i></td><td class="ax na"><span><span class="zh">不支持</span><span class="en">Unsupported</span></span></td><td class="ax ok"><span>90</span><i style="width:90%"></i></td><td class="ax ok"><span>90</span><i style="width:90%"></i></td><td class="ax na"><span><span class="zh">不支持</span><span class="en">Unsupported</span></span></td><td class="ax ok"><span>92</span><i style="width:92%"></i></td><td class="ax ok"><span>44</span><i style="width:44%"></i></td></tr>
-<tr><td class="rank">9</td><td class="tier">C</td><td class="model"><a href="compare.html?m=mlx_cosyvoice3"><b>CosyVoice3</b></a></td><td class="total">86.2<small class="sd"> ±0.6</small></td><td class="cov">78.6</td><td class="cov">7/9</td><td class="cov">7</td><td class="cov">93</td><td class="cov">100%</td><td class="cov">35</td><td class="ax ok"><span>85</span><i style="width:85%"></i></td><td class="ax ok"><span>81</span><i style="width:81%"></i></td><td class="ax ok"><span>92</span><i style="width:92%"></i></td><td class="ax na"><span><span class="zh">不支持</span><span class="en">Unsupported</span></span></td><td class="ax ok"><span>91</span><i style="width:91%"></i></td><td class="ax ok"><span>94</span><i style="width:94%"></i></td><td class="ax na"><span><span class="zh">不支持</span><span class="en">Unsupported</span></span></td><td class="ax ok"><span>95</span><i style="width:95%"></i></td><td class="ax ok"><span>39</span><i style="width:39%"></i></td></tr>
-<tr><td class="rank">10</td><td class="tier">C</td><td class="model"><a href="compare.html?m=mlx_zonos3"><b>ZONOS3 Mini</b></a></td><td class="total">86.1<small class="sd"> ±0.2</small></td><td class="cov">77.0</td><td class="cov">7/9</td><td class="cov">31</td><td class="cov">93</td><td class="cov">100%</td><td class="cov">60</td><td class="ax ok"><span>89</span><i style="width:89%"></i></td><td class="ax ok"><span>79</span><i style="width:79%"></i></td><td class="ax ok"><span>81</span><i style="width:81%"></i></td><td class="ax na"><span><span class="zh">不支持</span><span class="en">Unsupported</span></span></td><td class="ax ok"><span>78</span><i style="width:78%"></i></td><td class="ax ok"><span>92</span><i style="width:92%"></i></td><td class="ax na"><span><span class="zh">不支持</span><span class="en">Unsupported</span></span></td><td class="ax ok"><span>94</span><i style="width:94%"></i></td><td class="ax ok"><span>100</span><i style="width:100%"></i></td></tr>
-<tr><td class="rank">11</td><td class="tier">C</td><td class="model"><a href="compare.html?m=mlx_moss_tts_8b"><b>MOSS-TTS 8B</b></a></td><td class="total">85.3<small class="sd"> ±0.4</small></td><td class="cov">70.6</td><td class="cov">7/9</td><td class="cov">28</td><td class="cov">86</td><td class="cov">100%</td><td class="cov">52</td><td class="ax ok"><span>91</span><i style="width:91%"></i></td><td class="ax ok"><span>86</span><i style="width:86%"></i></td><td class="ax ok"><span>78</span><i style="width:78%"></i></td><td class="ax ok"><span>38</span><i style="width:38%"></i></td><td class="ax ok"><span>89</span><i style="width:89%"></i></td><td class="ax na"><span><span class="zh">不支持</span><span class="en">Unsupported</span></span></td><td class="ax na"><span><span class="zh">不支持</span><span class="en">Unsupported</span></span></td><td class="ax ok"><span>96</span><i style="width:96%"></i></td><td class="ax ok"><span>35</span><i style="width:35%"></i></td></tr>
-<tr><td class="rank">12</td><td class="tier">C</td><td class="model"><a href="compare.html?m=mlx_omnivoice"><b>OmniVoice</b></a></td><td class="total">84.9</td><td class="cov">78.6</td><td class="cov">9/9</td><td class="cov">40</td><td class="cov">93</td><td class="cov">100%</td><td class="cov">71</td><td class="ax ok"><span>94</span><i style="width:94%"></i></td><td class="ax ok"><span>78</span><i style="width:78%"></i></td><td class="ax ok"><span>81</span><i style="width:81%"></i></td><td class="ax ok"><span>47</span><i style="width:47%"></i></td><td class="ax ok"><span>89</span><i style="width:89%"></i></td><td class="ax ok"><span>67</span><i style="width:67%"></i></td><td class="ax ok"><span>77</span><i style="width:77%"></i></td><td class="ax ok"><span>93</span><i style="width:93%"></i></td><td class="ax ok"><span>93</span><i style="width:93%"></i></td></tr>
-<tr><td class="rank">13</td><td class="tier">D</td><td class="model"><a href="compare.html?m=mlx_zonos3_small"><b>ZONOS3 Small</b></a></td><td class="total">84.0</td><td class="cov">65.7</td><td class="cov">6/9</td><td class="cov">40</td><td class="cov">92</td><td class="cov">100%</td><td class="cov">75</td><td class="ax ok"><span>87</span><i style="width:87%"></i></td><td class="ax ok"><span>75</span><i style="width:75%"></i></td><td class="ax ok"><span>80</span><i style="width:80%"></i></td><td class="ax na"><span><span class="zh">不支持</span><span class="en">Unsupported</span></span></td><td class="ax ok"><span>86</span><i style="width:86%"></i></td><td class="ax pending"><span><span class="zh">待验证</span><span class="en">Pending</span></span></td><td class="ax pending"><span><span class="zh">待验证</span><span class="en">Pending</span></span></td><td class="ax ok"><span>95</span><i style="width:95%"></i></td><td class="ax ok"><span>57</span><i style="width:57%"></i></td></tr>
-<tr><td class="rank">14</td><td class="tier">D</td><td class="model"><a href="compare.html?m=mlx_indextts2.5"><b>IndexTTS 2.5</b></a></td><td class="total">83.8<small class="sd"> ±1.8</small></td><td class="cov">77.0</td><td class="cov">7/9</td><td class="cov">3</td><td class="cov">–</td><td class="cov">100%</td><td class="cov">32</td><td class="ax ok"><span>88</span><i style="width:88%"></i></td><td class="ax ok"><span>78</span><i style="width:78%"></i></td><td class="ax ok"><span>86</span><i style="width:86%"></i></td><td class="ax na"><span><span class="zh">不支持</span><span class="en">Unsupported</span></span></td><td class="ax ok"><span>87</span><i style="width:87%"></i></td><td class="ax ok"><span>87</span><i style="width:87%"></i></td><td class="ax na"><span><span class="zh">不支持</span><span class="en">Unsupported</span></span></td><td class="ax ok"><span>93</span><i style="width:93%"></i></td><td class="ax ok"><span>36</span><i style="width:36%"></i></td></tr>
-<tr><td class="rank">15</td><td class="tier">D</td><td class="model"><a href="compare.html?m=mlx_voxcpm2"><b>VoxCPM2</b></a></td><td class="total">83.2<small class="sd"> ±2.3</small></td><td class="cov">80.9</td><td class="cov">9/9</td><td class="cov">25</td><td class="cov">90</td><td class="cov">100%</td><td class="cov">64</td><td class="ax ok"><span>91</span><i style="width:91%"></i></td><td class="ax ok"><span>73</span><i style="width:73%"></i></td><td class="ax ok"><span>84</span><i style="width:84%"></i></td><td class="ax ok"><span>88</span><i style="width:88%"></i></td><td class="ax ok"><span>74</span><i style="width:74%"></i></td><td class="ax ok"><span>92</span><i style="width:92%"></i></td><td class="ax ok"><span>85</span><i style="width:85%"></i></td><td class="ax ok"><span>94</span><i style="width:94%"></i></td><td class="ax ok"><span>60</span><i style="width:60%"></i></td></tr>
-<tr><td class="rank">16</td><td class="tier">E</td><td class="model"><a href="compare.html?m=mlx_ming3_0.5b"><b>Ming-3.0 0.5B</b></a></td><td class="total">81.4<small class="sd"> ±1.4</small></td><td class="cov">81.4</td><td class="cov">9/9</td><td class="cov">3</td><td class="cov">71</td><td class="cov">100%</td><td class="cov">32</td><td class="ax ok"><span>90</span><i style="width:90%"></i></td><td class="ax ok"><span>79</span><i style="width:79%"></i></td><td class="ax ok"><span>71</span><i style="width:71%"></i></td><td class="ax ok"><span>24</span><i style="width:24%"></i></td><td class="ax ok"><span>78</span><i style="width:78%"></i></td><td class="ax ok"><span>92</span><i style="width:92%"></i></td><td class="ax ok"><span>89</span><i style="width:89%"></i></td><td class="ax ok"><span>89</span><i style="width:89%"></i></td><td class="ax ok"><span>87</span><i style="width:87%"></i></td></tr>
-<tr><td class="rank">17</td><td class="tier">E</td><td class="model"><a href="compare.html?m=mlx_ming3_tiny_7.9b"><b>Ming-3.0 Tiny 7.9B</b></a></td><td class="total">81.2<small class="sd"> ±0.6</small></td><td class="cov">81.2</td><td class="cov">9/9</td><td class="cov">3</td><td class="cov">82</td><td class="cov">100%</td><td class="cov">32</td><td class="ax ok"><span>87</span><i style="width:87%"></i></td><td class="ax ok"><span>76</span><i style="width:76%"></i></td><td class="ax ok"><span>82</span><i style="width:82%"></i></td><td class="ax ok"><span>48</span><i style="width:48%"></i></td><td class="ax ok"><span>81</span><i style="width:81%"></i></td><td class="ax ok"><span>92</span><i style="width:92%"></i></td><td class="ax ok"><span>93</span><i style="width:93%"></i></td><td class="ax ok"><span>94</span><i style="width:94%"></i></td><td class="ax ok"><span>35</span><i style="width:35%"></i></td></tr>
-<tr><td class="rank">18</td><td class="tier">E</td><td class="model"><a href="compare.html?m=mlx_dots_tts"><b>dots.tts</b></a></td><td class="total">80.8<small class="sd"> ±2.7</small></td><td class="cov">76.4</td><td class="cov">8/9</td><td class="cov">21</td><td class="cov">86</td><td class="cov">100%</td><td class="cov">48</td><td class="ax ok"><span>87</span><i style="width:87%"></i></td><td class="ax ok"><span>66</span><i style="width:66%"></i></td><td class="ax ok"><span>85</span><i style="width:85%"></i></td><td class="ax ok"><span>79</span><i style="width:79%"></i></td><td class="ax ok"><span>81</span><i style="width:81%"></i></td><td class="ax ok"><span>91</span><i style="width:91%"></i></td><td class="ax na"><span><span class="zh">不支持</span><span class="en">Unsupported</span></span></td><td class="ax ok"><span>90</span><i style="width:90%"></i></td><td class="ax ok"><span>64</span><i style="width:64%"></i></td></tr>
-<tr><td class="rank">19</td><td class="tier">F</td><td class="model"><a href="compare.html?m=mlx_fireredtts3"><b>FireRedTTS3</b></a></td><td class="total">79.4<small class="sd"> ±0.4</small></td><td class="cov">68.3</td><td class="cov">7/9</td><td class="cov">21</td><td class="cov">38</td><td class="cov">100%</td><td class="cov">46</td><td class="ax ok"><span>96</span><i style="width:96%"></i></td><td class="ax ok"><span>77</span><i style="width:77%"></i></td><td class="ax ok"><span>66</span><i style="width:66%"></i></td><td class="ax ok"><span>42</span><i style="width:42%"></i></td><td class="ax ok"><span>93</span><i style="width:93%"></i></td><td class="ax na"><span><span class="zh">不支持</span><span class="en">Unsupported</span></span></td><td class="ax na"><span><span class="zh">不支持</span><span class="en">Unsupported</span></span></td><td class="ax ok"><span>93</span><i style="width:93%"></i></td><td class="ax ok"><span>56</span><i style="width:56%"></i></td></tr>
-<tr><td class="rank">20</td><td class="tier">G</td><td class="model"><a href="compare.html?m=mlx_drama3_ja"><b>Drama-3-Japanese</b></a></td><td class="total">60.8<small class="sd"> ±2.1</small></td><td class="cov">60.8</td><td class="cov">9/9</td><td class="cov">8</td><td class="cov">45</td><td class="cov">100%</td><td class="cov">42</td><td class="ax ok"><span>59</span><i style="width:59%"></i></td><td class="ax ok"><span>81</span><i style="width:81%"></i></td><td class="ax ok"><span>36</span><i style="width:36%"></i></td><td class="ax ok"><span>19</span><i style="width:19%"></i></td><td class="ax ok"><span>41</span><i style="width:41%"></i></td><td class="ax ok"><span>84</span><i style="width:84%"></i></td><td class="ax ok"><span>94</span><i style="width:94%"></i></td><td class="ax ok"><span>76</span><i style="width:76%"></i></td><td class="ax ok"><span>0</span><i style="width:0%"></i></td></tr>
-<tr><td class="rank">21</td><td class="tier">H</td><td class="model"><a href="compare.html?m=mlx_indextts2_vietnamese"><b>IndexTTS2 Vietnamese</b></a></td><td class="total">57.1<small class="sd"> ±1.9</small></td><td class="cov">54.1</td><td class="cov">7/9</td><td class="cov">1</td><td class="cov">–</td><td class="cov">100%</td><td class="cov">16</td><td class="ax ok"><span>30</span><i style="width:30%"></i></td><td class="ax ok"><span>77</span><i style="width:77%"></i></td><td class="ax ok"><span>95</span><i style="width:95%"></i></td><td class="ax na"><span><span class="zh">不支持</span><span class="en">Unsupported</span></span></td><td class="ax ok"><span>42</span><i style="width:42%"></i></td><td class="ax ok"><span>68</span><i style="width:68%"></i></td><td class="ax na"><span><span class="zh">不支持</span><span class="en">Unsupported</span></span></td><td class="ax ok"><span>70</span><i style="width:70%"></i></td><td class="ax ok"><span>15</span><i style="width:15%"></i></td></tr></tbody></table></div>
-<h3><span class="zh">专用与轻量组</span><span class="en">Focused &amp; lightweight group</span></h3>
-<div class="scroll"><table><thead><tr><th><span class="zh">#</span><span class="en">#</span></th><th><span class="zh">档</span><span class="en">Tier</span></th><th><span class="zh">项目</span><span class="en">Project</span></th><th><span class="zh">质量分</span><span class="en">Quality</span></th><th><span class="zh">全能分</span><span class="en">All-round</span></th><th><span class="zh">广度</span><span class="en">Breadth</span></th><th><span class="zh">语种</span><span class="en">Languages</span></th><th><span class="zh">公共5语</span><span class="en">Common 5</span></th><th><span class="zh">覆盖率</span><span class="en">Coverage</span></th><th><span class="zh">样本</span><span class="en">Samples</span></th><th title="内容准确与可懂度 / Content accuracy"><span class="zh">内容准确</span><span class="en">Content</span><small>25%</small></th><th title="自然度与音频质量 / Naturalness &amp; audio quality"><span class="zh">自然音质</span><span class="en">Naturalness</span><small>22%</small></th><th title="多语种能力 / Multilingual reading"><span class="zh">多语种</span><span class="en">Multilingual</span><small>12%</small></th><th title="方言能力 / Chinese dialects"><span class="zh">方言</span><span class="en">Dialects</span><small>3%</small></th><th title="音色克隆与鲁棒性 / Voice cloning"><span class="zh">音色克隆</span><span class="en">Cloning</span><small>17%</small></th><th title="情绪、风格与韵律控制 / Expressive control"><span class="zh">表达控制</span><span class="en">Expressive</span><small>10%</small></th><th title="复杂文本与副语言能力 / Complex paralinguistics"><span class="zh">复杂副语</span><span class="en">Paralinguistic</span><small>3%</small></th><th title="短段落连续性（分钟级长文待测） / Paragraph continuity"><span class="zh">段落连续性</span><span class="en">Long-form</span><small>5%</small></th><th title="RTF 生成效率 / Speed (RTF)"><span class="zh">RTF效率</span><span class="en">Speed</span><small>3%</small></th></tr></thead><tbody><tr><td class="rank">1</td><td class="tier">A</td><td class="model"><a href="compare.html?m=mlx_supertonic"><b>Supertonic</b></a></td><td class="total">94.4<small class="sd"> ±0.4</small></td><td class="cov">65.7</td><td class="cov">6/9</td><td class="cov">30</td><td class="cov">94</td><td class="cov">100%</td><td class="cov">38</td><td class="ax ok"><span>97</span><i style="width:97%"></i></td><td class="ax ok"><span>90</span><i style="width:90%"></i></td><td class="ax ok"><span>91</span><i style="width:91%"></i></td><td class="ax na"><span><span class="zh">不支持</span><span class="en">Unsupported</span></span></td><td class="ax na"><span><span class="zh">不支持</span><span class="en">Unsupported</span></span></td><td class="ax na"><span><span class="zh">不支持</span><span class="en">Unsupported</span></span></td><td class="ax ok"><span>94</span><i style="width:94%"></i></td><td class="ax ok"><span>96</span><i style="width:96%"></i></td><td class="ax ok"><span>100</span><i style="width:100%"></i></td></tr>
-<tr><td class="rank">2</td><td class="tier">A</td><td class="model"><a href="compare.html?m=mlx_kitten_tts2_mini"><b>Kitten TTS 2 Mini</b></a></td><td class="total">94.1<small class="sd"> ±0.1</small></td><td class="cov">62.1</td><td class="cov">5/9</td><td class="cov">15</td><td class="cov">94</td><td class="cov">100%</td><td class="cov">22</td><td class="ax ok"><span>98</span><i style="width:98%"></i></td><td class="ax ok"><span>90</span><i style="width:90%"></i></td><td class="ax ok"><span>86</span><i style="width:86%"></i></td><td class="ax na"><span><span class="zh">不支持</span><span class="en">Unsupported</span></span></td><td class="ax na"><span><span class="zh">不支持</span><span class="en">Unsupported</span></span></td><td class="ax na"><span><span class="zh">不支持</span><span class="en">Unsupported</span></span></td><td class="ax na"><span><span class="zh">不支持</span><span class="en">Unsupported</span></span></td><td class="ax ok"><span>97</span><i style="width:97%"></i></td><td class="ax ok"><span>89</span><i style="width:89%"></i></td></tr>
-<tr><td class="rank">3</td><td class="tier">A</td><td class="model"><a href="compare.html?m=mlx_kitten_tts2_nano"><b>Kitten TTS 2 Nano</b></a></td><td class="total">93.4<small class="sd"> ±0.0</small></td><td class="cov">62.3</td><td class="cov">5/9</td><td class="cov">7</td><td class="cov">92</td><td class="cov">100%</td><td class="cov">14</td><td class="ax ok"><span>98</span><i style="width:98%"></i></td><td class="ax ok"><span>89</span><i style="width:89%"></i></td><td class="ax ok"><span>90</span><i style="width:90%"></i></td><td class="ax na"><span><span class="zh">不支持</span><span class="en">Unsupported</span></span></td><td class="ax na"><span><span class="zh">不支持</span><span class="en">Unsupported</span></span></td><td class="ax na"><span><span class="zh">不支持</span><span class="en">Unsupported</span></span></td><td class="ax na"><span><span class="zh">不支持</span><span class="en">Unsupported</span></span></td><td class="ax ok"><span>97</span><i style="width:97%"></i></td><td class="ax ok"><span>85</span><i style="width:85%"></i></td></tr>
-<tr><td class="rank">4</td><td class="tier">B</td><td class="model"><a href="compare.html?m=mlx_reverb"><b>Reverb TTS</b></a></td><td class="total">92.5<small class="sd"> ±0.2</small></td><td class="cov">75.9</td><td class="cov">6/9</td><td class="cov">6</td><td class="cov">96</td><td class="cov">100%</td><td class="cov">18</td><td class="ax ok"><span>98</span><i style="width:98%"></i></td><td class="ax ok"><span>91</span><i style="width:91%"></i></td><td class="ax ok"><span>96</span><i style="width:96%"></i></td><td class="ax na"><span><span class="zh">不支持</span><span class="en">Unsupported</span></span></td><td class="ax ok"><span>86</span><i style="width:86%"></i></td><td class="ax na"><span><span class="zh">不支持</span><span class="en">Unsupported</span></span></td><td class="ax na"><span><span class="zh">不支持</span><span class="en">Unsupported</span></span></td><td class="ax ok"><span>97</span><i style="width:97%"></i></td><td class="ax ok"><span>80</span><i style="width:80%"></i></td></tr>
-<tr><td class="rank">5</td><td class="tier">C</td><td class="model"><a href="compare.html?m=mlx_kitten_tts2_pico"><b>Kitten TTS 2 Pico</b></a></td><td class="total">90.4<small class="sd"> ±0.0</small></td><td class="cov">59.9</td><td class="cov">5/9</td><td class="cov">7</td><td class="cov">90</td><td class="cov">100%</td><td class="cov">14</td><td class="ax ok"><span>96</span><i style="width:96%"></i></td><td class="ax ok"><span>84</span><i style="width:84%"></i></td><td class="ax ok"><span>85</span><i style="width:85%"></i></td><td class="ax na"><span><span class="zh">不支持</span><span class="en">Unsupported</span></span></td><td class="ax na"><span><span class="zh">不支持</span><span class="en">Unsupported</span></span></td><td class="ax na"><span><span class="zh">不支持</span><span class="en">Unsupported</span></span></td><td class="ax na"><span><span class="zh">不支持</span><span class="en">Unsupported</span></span></td><td class="ax ok"><span>96</span><i style="width:96%"></i></td><td class="ax ok"><span>81</span><i style="width:81%"></i></td></tr>
-<tr><td class="rank">6</td><td class="tier">D</td><td class="model"><a href="compare.html?m=mlx_vieneu"><b>VieNeu-TTS</b></a></td><td class="total">87.5<small class="sd"> ±0.0</small></td><td class="cov">73.3</td><td class="cov">6/9</td><td class="cov">1</td><td class="cov">–</td><td class="cov">100%</td><td class="cov">13</td><td class="ax ok"><span>93</span><i style="width:93%"></i></td><td class="ax ok"><span>88</span><i style="width:88%"></i></td><td class="ax ok"><span>93</span><i style="width:93%"></i></td><td class="ax na"><span><span class="zh">不支持</span><span class="en">Unsupported</span></span></td><td class="ax ok"><span>73</span><i style="width:73%"></i></td><td class="ax na"><span><span class="zh">不支持</span><span class="en">Unsupported</span></span></td><td class="ax na"><span><span class="zh">不支持</span><span class="en">Unsupported</span></span></td><td class="ax ok"><span>95</span><i style="width:95%"></i></td><td class="ax ok"><span>92</span><i style="width:92%"></i></td></tr>
-<tr><td class="rank">7</td><td class="tier">D</td><td class="model"><a href="compare.html?m=mlx_kokoro"><b>Kokoro</b></a></td><td class="total">87.2<small class="sd"> ±0.3</small></td><td class="cov">58.0</td><td class="cov">5/9</td><td class="cov">6</td><td class="cov">94</td><td class="cov">100%</td><td class="cov">20</td><td class="ax ok"><span>86</span><i style="width:86%"></i></td><td class="ax ok"><span>83</span><i style="width:83%"></i></td><td class="ax ok"><span>91</span><i style="width:91%"></i></td><td class="ax na"><span><span class="zh">不支持</span><span class="en">Unsupported</span></span></td><td class="ax na"><span><span class="zh">不支持</span><span class="en">Unsupported</span></span></td><td class="ax na"><span><span class="zh">不支持</span><span class="en">Unsupported</span></span></td><td class="ax na"><span><span class="zh">不支持</span><span class="en">Unsupported</span></span></td><td class="ax ok"><span>96</span><i style="width:96%"></i></td><td class="ax ok"><span>86</span><i style="width:86%"></i></td></tr>
-<tr><td class="rank">8</td><td class="tier">D</td><td class="model"><a href="compare.html?m=mlx_pocket_tts_v4"><b>Pocket TTS v4</b></a></td><td class="total">86.8<small class="sd"> ±2.0</small></td><td class="cov">71.2</td><td class="cov">6/9</td><td class="cov">6</td><td class="cov">91</td><td class="cov">100%</td><td class="cov">18</td><td class="ax ok"><span>95</span><i style="width:95%"></i></td><td class="ax ok"><span>87</span><i style="width:87%"></i></td><td class="ax ok"><span>90</span><i style="width:90%"></i></td><td class="ax na"><span><span class="zh">不支持</span><span class="en">Unsupported</span></span></td><td class="ax ok"><span>66</span><i style="width:66%"></i></td><td class="ax na"><span><span class="zh">不支持</span><span class="en">Unsupported</span></span></td><td class="ax na"><span><span class="zh">不支持</span><span class="en">Unsupported</span></span></td><td class="ax ok"><span>96</span><i style="width:96%"></i></td><td class="ax ok"><span>100</span><i style="width:100%"></i></td></tr>
-<tr><td class="rank">9</td><td class="tier">E</td><td class="model"><a href="compare.html?m=mlx_fireredaudio"><b>FireRedAudio</b></a></td><td class="total">85.8<small class="sd"> ±0.2</small></td><td class="cov">69.4</td><td class="cov">6/9</td><td class="cov">0</td><td class="cov">–</td><td class="cov">100%</td><td class="cov">22</td><td class="ax ok"><span>93</span><i style="width:93%"></i></td><td class="ax ok"><span>79</span><i style="width:79%"></i></td><td class="ax na"><span><span class="zh">不支持</span><span class="en">Unsupported</span></span></td><td class="ax na"><span><span class="zh">不支持</span><span class="en">Unsupported</span></span></td><td class="ax ok"><span>86</span><i style="width:86%"></i></td><td class="ax ok"><span>94</span><i style="width:94%"></i></td><td class="ax na"><span><span class="zh">不支持</span><span class="en">Unsupported</span></span></td><td class="ax ok"><span>94</span><i style="width:94%"></i></td><td class="ax ok"><span>30</span><i style="width:30%"></i></td></tr>
-<tr><td class="rank">10</td><td class="tier">F</td><td class="model"><a href="compare.html?m=mlx_auk"><b>AuK</b></a></td><td class="total">79.8<small class="sd"> ±0.0</small></td><td class="cov">64.9</td><td class="cov">6/9</td><td class="cov">0</td><td class="cov">–</td><td class="cov">100%</td><td class="cov">22</td><td class="ax ok"><span>74</span><i style="width:74%"></i></td><td class="ax ok"><span>81</span><i style="width:81%"></i></td><td class="ax na"><span><span class="zh">不支持</span><span class="en">Unsupported</span></span></td><td class="ax na"><span><span class="zh">不支持</span><span class="en">Unsupported</span></span></td><td class="ax ok"><span>91</span><i style="width:91%"></i></td><td class="ax ok"><span>88</span><i style="width:88%"></i></td><td class="ax na"><span><span class="zh">不支持</span><span class="en">Unsupported</span></span></td><td class="ax ok"><span>95</span><i style="width:95%"></i></td><td class="ax ok"><span>2</span><i style="width:2%"></i></td></tr>
-<tr><td class="rank">11</td><td class="tier">G</td><td class="model"><a href="compare.html?m=mlx_magpie"><b>Magpie TTS</b></a></td><td class="total">77.6<small class="sd"> ±0.1</small></td><td class="cov">51.5</td><td class="cov">5/9</td><td class="cov">10</td><td class="cov">96</td><td class="cov">100%</td><td class="cov">24</td><td class="ax ok"><span>64</span><i style="width:64%"></i></td><td class="ax ok"><span>83</span><i style="width:83%"></i></td><td class="ax ok"><span>91</span><i style="width:91%"></i></td><td class="ax na"><span><span class="zh">不支持</span><span class="en">Unsupported</span></span></td><td class="ax na"><span><span class="zh">不支持</span><span class="en">Unsupported</span></span></td><td class="ax na"><span><span class="zh">不支持</span><span class="en">Unsupported</span></span></td><td class="ax na"><span><span class="zh">不支持</span><span class="en">Unsupported</span></span></td><td class="ax ok"><span>96</span><i style="width:96%"></i></td><td class="ax ok"><span>46</span><i style="width:46%"></i></td></tr>
-<tr><td class="rank">12</td><td class="tier">H</td><td class="model"><a href="compare.html?m=mlx_voxmel"><b>VoxMel</b></a></td><td class="total">75.4<small class="sd"> ±0.2</small></td><td class="cov">52.8</td><td class="cov">5/9</td><td class="cov">0</td><td class="cov">–</td><td class="cov">100%</td><td class="cov">20</td><td class="ax ok"><span>79</span><i style="width:79%"></i></td><td class="ax ok"><span>75</span><i style="width:75%"></i></td><td class="ax na"><span><span class="zh">不支持</span><span class="en">Unsupported</span></span></td><td class="ax na"><span><span class="zh">不支持</span><span class="en">Unsupported</span></span></td><td class="ax ok"><span>72</span><i style="width:72%"></i></td><td class="ax na"><span><span class="zh">不支持</span><span class="en">Unsupported</span></span></td><td class="ax na"><span><span class="zh">不支持</span><span class="en">Unsupported</span></span></td><td class="ax ok"><span>93</span><i style="width:93%"></i></td><td class="ax ok"><span>46</span><i style="width:46%"></i></td></tr>
-<tr><td class="rank">13</td><td class="tier">I</td><td class="model"><a href="compare.html?m=mlx_caramel2"><b>Caramel-2</b></a></td><td class="total">72.3</td><td class="cov">39.8</td><td class="cov">4/9</td><td class="cov">0</td><td class="cov">–</td><td class="cov">100%</td><td class="cov">10</td><td class="ax ok"><span>64</span><i style="width:64%"></i></td><td class="ax ok"><span>78</span><i style="width:78%"></i></td><td class="ax na"><span><span class="zh">不支持</span><span class="en">Unsupported</span></span></td><td class="ax na"><span><span class="zh">不支持</span><span class="en">Unsupported</span></span></td><td class="ax na"><span><span class="zh">不支持</span><span class="en">Unsupported</span></span></td><td class="ax pending"><span><span class="zh">待验证</span><span class="en">Pending</span></span></td><td class="ax na"><span><span class="zh">不支持</span><span class="en">Unsupported</span></span></td><td class="ax ok"><span>95</span><i style="width:95%"></i></td><td class="ax ok"><span>56</span><i style="width:56%"></i></td></tr>
-<tr><td class="rank">14</td><td class="tier">I</td><td class="model"><a href="compare.html?m=mlx_voxmel_03b"><b>VoxMel 0.3B</b></a></td><td class="total">70.6<small class="sd"> ±0.7</small></td><td class="cov">49.2</td><td class="cov">5/9</td><td class="cov">0</td><td class="cov">–</td><td class="cov">100%</td><td class="cov">20</td><td class="ax ok"><span>72</span><i style="width:72%"></i></td><td class="ax ok"><span>74</span><i style="width:74%"></i></td><td class="ax na"><span><span class="zh">不支持</span><span class="en">Unsupported</span></span></td><td class="ax na"><span><span class="zh">不支持</span><span class="en">Unsupported</span></span></td><td class="ax ok"><span>65</span><i style="width:65%"></i></td><td class="ax na"><span><span class="zh">不支持</span><span class="en">Unsupported</span></span></td><td class="ax na"><span><span class="zh">不支持</span><span class="en">Unsupported</span></span></td><td class="ax ok"><span>90</span><i style="width:90%"></i></td><td class="ax ok"><span>36</span><i style="width:36%"></i></td></tr></tbody></table></div>
-<div class="legend"><span class="l-ok"><span class="zh">已测分数</span><span class="en">Measured score</span></span><span class="l-p"><span class="zh">待验证：已生成，但缺可计分证据，计 0</span><span class="en">Pending: generated but without scorable evidence; counts as 0</span></span><span class="l-m"><span class="zh">未生成：应测但没产出，计 0</span><span class="en">Not generated: expected but produced nothing; counts as 0</span></span><span class="l-n"><span class="zh">不支持：官方未声明此能力</span><span class="en">Unsupported: not claimed officially</span></span><span class="l-u"><span class="zh">未测：官方有此能力，本榜还没有对应测试题</span><span class="en">Untested: claimed officially, no matching test item yet</span></span></div>
-<details><summary><span class="zh">覆盖不足的 0 个项目（支持的能力里已测比例 &lt;70% 或样本 &lt;10，不参与排名）</span><span class="en">0 projects with insufficient coverage (&lt;70% of supported abilities tested or &lt;10 samples; not ranked)</span></summary>
-<div style="margin-top:10px"><div class="scroll"><table><thead><tr><th><span class="zh">#</span><span class="en">#</span></th><th><span class="zh">档</span><span class="en">Tier</span></th><th><span class="zh">项目</span><span class="en">Project</span></th><th><span class="zh">质量分</span><span class="en">Quality</span></th><th><span class="zh">全能分</span><span class="en">All-round</span></th><th><span class="zh">广度</span><span class="en">Breadth</span></th><th><span class="zh">语种</span><span class="en">Languages</span></th><th><span class="zh">公共5语</span><span class="en">Common 5</span></th><th><span class="zh">覆盖率</span><span class="en">Coverage</span></th><th><span class="zh">样本</span><span class="en">Samples</span></th><th title="内容准确与可懂度 / Content accuracy"><span class="zh">内容准确</span><span class="en">Content</span><small>25%</small></th><th title="自然度与音频质量 / Naturalness &amp; audio quality"><span class="zh">自然音质</span><span class="en">Naturalness</span><small>22%</small></th><th title="多语种能力 / Multilingual reading"><span class="zh">多语种</span><span class="en">Multilingual</span><small>12%</small></th><th title="方言能力 / Chinese dialects"><span class="zh">方言</span><span class="en">Dialects</span><small>3%</small></th><th title="音色克隆与鲁棒性 / Voice cloning"><span class="zh">音色克隆</span><span class="en">Cloning</span><small>17%</small></th><th title="情绪、风格与韵律控制 / Expressive control"><span class="zh">表达控制</span><span class="en">Expressive</span><small>10%</small></th><th title="复杂文本与副语言能力 / Complex paralinguistics"><span class="zh">复杂副语</span><span class="en">Paralinguistic</span><small>3%</small></th><th title="短段落连续性（分钟级长文待测） / Paragraph continuity"><span class="zh">段落连续性</span><span class="en">Long-form</span><small>5%</small></th><th title="RTF 生成效率 / Speed (RTF)"><span class="zh">RTF效率</span><span class="en">Speed</span><small>3%</small></th></tr></thead><tbody></tbody></table></div></div></details>
-</details>
-</section>
+  <section class="sec" id="diagnostics">
+    <div class="eyebrow">05 · DIAGNOSTICS</div>
+    <h2><span class="zh">T10 长文漂移修复 &amp; 死静音阴影对比 &amp; SpeechJudge-GRM 锚点</span><span class="en">T10 Drift Fix, Dead-Air Shadow Impact &amp; SpeechJudge Anchor</span></h2>
+    <div class="two-col">
+      <div class="panel" id="t10-diag"></div>
+      <div class="panel" id="sj-diag"></div>
+    </div>
+    <div class="panel" id="deadair-diag" style="margin-top:14px"></div>
+  </section>
 
-<section class="sec">
-<div class="eyebrow"><span class="zh">方法</span><span class="en">Method</span></div><h2><span class="zh">评测是怎么做的</span><span class="en">How the benchmark works</span></h2>
-<div class="flow">
-  <div><b><span class="zh">出题</span><span class="en">Items</span></b><p><span class="zh">84 道测试题，每题只归入一个能力维度；每个模型只安排它官方声明支持的题。</span><span class="en">84 test items, each assigned to exactly one ability; each model only runs items it officially claims to support.</span></p></div>
-  <div><b><span class="zh">本地生成</span><span class="en">Local generation</span></b><p><span class="zh">所有模型都在同一台 Mac 上用 MLX 推理，记录音频和耗时（RTF）。</span><span class="en">Every model runs with MLX on the same Mac; audio and timing (RTF) are recorded.</span></p></div>
-  <div><b><span class="zh">自动打分</span><span class="en">Automatic scoring</span></b><p><span class="zh">ASR 转写算错字率，UTMOS 测自然度，两个声纹模型测克隆相似度。</span><span class="en">ASR transcription gives the error rate, UTMOS rates naturalness, and two speaker models measure cloning similarity.</span></p></div>
-  <div><b><span class="zh">加权汇总</span><span class="en">Weighted total</span></b><p><span class="zh">每题打分（采样过的题取 3 次平均）→ 每个能力取平均 → 在模型已测的能力上按权重相加得到质量分，不支持的能力按 0 计入得到全能分。</span><span class="en">Score each item (mean of 3 takes where sampled) → average per ability → weight the abilities the model was tested on for the quality score; count unsupported abilities as 0 for the all-round score.</span></p></div>
-</div>
-<div class="formula">
-<code><span class="zh">质量分 = Σ(已测能力的平均分 × 已评比例 × 权重) ÷ Σ 已测能力的权重</span><span class="en">Quality = Σ(mean score of tested ability × scored share × weight) ÷ Σ weights of tested abilities</span></code><br>
-<code><span class="zh">全能分 = Σ(能力平均分 × 应测覆盖率 × 权重)，不支持、未测、待验证的能力计 0</span><span class="en">All-round = Σ(mean ability score × expected coverage × weight); unsupported, untested and pending abilities count as 0</span></code><br>
-<span class="hint"><span class="zh">质量分里，已评比例 = 可计分样本 ÷ 实际跑过的样本，生成失败会扣分，没安排的题不扣分。全能分的覆盖率按“应测题数”算，所以它同时反映质量和能力广度。方言轴按自动核验结果计分。同一模型同一题有多次运行时，只取最后一次成功的记录。</span><span class="en">In the quality score, scored share = scorable samples ÷ samples actually run: generation failures cost points, items never scheduled do not. The all-round score&#x27;s coverage is over expected items, so it reflects both quality and breadth. The dialect axis is scored from the automatic verification results. When a model ran the same item several times, only the last successful record is kept.</span></span>
-</div>
-
-<h2><span class="zh">9 个能力维度与权重</span><span class="en">The 9 abilities and their weights</span></h2>
-<div class="scroll"><table>
-<thead><tr><th><span class="zh">能力</span><span class="en">Ability</span></th><th><span class="zh">权重</span><span class="en">Weight</span></th><th><span class="zh">怎么测</span><span class="en">How it is measured</span></th></tr></thead>
-<tbody><tr><td><b><span class="zh">内容准确</span><span class="en">Content</span></b></td><td class="num">25%</td><td><span class="zh">Qwen3-ASR 1.7B 转写后算错误率：中日韩泰等按字（CER），其他语言按词（WER）。</span><span class="en">Qwen3-ASR 1.7B transcribes the audio and we compute the error rate: per character (CER) for Chinese, Japanese, Korean, Thai; per word (WER) for other languages.</span></td></tr>
-<tr><td><b><span class="zh">自然音质</span><span class="en">Naturalness</span></b></td><td class="num">22%</td><td><span class="zh">UTMOS 自然度预测，加上爆音、噪声底、静音、语速等波形检查。所有模型只在同一批中英朗读与长文题上比较（不含克隆题）。克隆出的声音会继承参考音频的音质（有的参考本身 UTMOS 只有 2.5），所以参考音质低于 4.0 的样本，按“相对参考有没有变差”折算，上限 4.0。</span><span class="en">UTMOS naturalness prediction plus waveform checks (clipping, noise floor, silence, speaking rate). All models are compared on the same Chinese/English reading and long-text items (no cloning items). A cloned voice inherits its reference&#x27;s recording quality (some references score only 2.5 UTMOS), so for references below 4.0 the score is rescaled by how much the output lost relative to the reference, capped at 4.0.</span></td></tr>
-<tr><td><b><span class="zh">多语种</span><span class="en">Multilingual</span></b></td><td class="num">12%</td><td><span class="zh">40 种非中英语言朗读（原 8 种 + 32 种扩充）；每个模型只测它声明支持的语言，分数是这些语言的平均质量；会多少种语言单独列在“语种”一栏。高棉、老挝、缅甸语因 ASR 无法识别暂不计分。</span><span class="en">Reading in 40 non-Chinese/English languages (8 original + 32 added). Each model is tested only on languages it claims; the score is the mean quality over them, and the number of languages is listed separately. Khmer, Lao and Burmese are not scored because the ASR cannot read them.</span></td></tr>
-<tr><td><b><span class="zh">方言</span><span class="en">Dialects</span></b></td><td class="num">3%</td><td><span class="zh">粤语、四川话、上海话等方言朗读，用声学模型自动核验说的是不是目标方言：Qwen3-ASR 语种识别、Voxlect 方言分区分类器（川/豫/陕/鲁）、MMS-LID 语种识别（吴语、闽南语），粤语需前两者一致。上线前用 24 条普通话朗读方言文本做对照，三个模型误判均不超过 2 条，已知方言样本全部判对。判成普通话的记 0 分，判不准的不计分。工具判不准的几条由人工盲听补判（含模型自己的普通话对照，1 位听者、每条 1 段，证据偏弱）；北京话、天津话与普通话太接近，模型和人耳都分不出，按负责人决定记为通过（不是听辨证据）。</span><span class="en">Cantonese, Sichuanese, Shanghainese and other dialects, verified automatically by acoustic models: Qwen3-ASR language ID, the Voxlect regional classifier (Sichuan/Henan/Shaanxi/Shandong), and MMS-LID (Wu, Min Nan); Cantonese needs the first two to agree. Before use, 24 Mandarin readings of dialect text served as controls: each of the three classifiers wrongly accepted at most 2, and all known dialect samples were accepted. Audio judged Mandarin scores 0; undecidable audio is unscored. A few cases the tools could not decide were judged by blind listening (including Mandarin controls from the model itself; one listener, one clip each, so weak evidence). Beijing and Tianjin speech is too close to Mandarin for models or ears to separate, so the owner decided to count them as passing (not listening evidence).</span></td></tr>
-<tr><td><b><span class="zh">音色克隆</span><span class="en">Cloning</span></b></td><td class="num">17%</td><td><span class="zh">只看像不像参考说话人：ECAPA、CAM++ 与 Seed-TTS-Eval 官方的 WavLM-Large 声纹模型（论文和 HF 榜单通用的 SIM）三者的相似度平均，ECAPA 或 CAM++ 判“不是同一人”即封顶；没念出目标文本（错误率&gt;30%）也封顶。不再掺入 UTMOS：部分参考音频本身 UTMOS 很低（越南语 1.3、中文 2.3–2.5），越忠实的克隆反而被扣分。各模型做的克隆题不同，排名和质量分只用都做的 4 道同语种题；跨语种、越南语计入全能分。</span><span class="en">Only whether the voice matches the reference speaker: the mean similarity of three speaker models (ECAPA, CAM++ and the official Seed-TTS-Eval WavLM-Large model, the SIM used in papers and the HF leaderboard), capped if ECAPA or CAM++ says it is a different person, and capped if the target text was not spoken (error rate &gt; 30%). UTMOS is no longer mixed in: some references are themselves low-UTMOS recordings (Vietnamese 1.3, Chinese 2.3–2.5), so faithful clones were penalized. Models run different clone items, so rankings and the quality score use the 4 same-language items every model ran; cross-lingual and Vietnamese count toward the all-round score.</span></td></tr>
-<tr><td><b><span class="zh">表达控制</span><span class="en">Expressive</span></b></td><td class="num">10%</td><td><span class="zh">声音设计、情绪、风格迁移、时长控制是否真的生效，需要任务内的直接证据。</span><span class="en">Whether voice design, emotion, style transfer and duration control actually take effect; requires direct evidence inside the task.</span></td></tr>
-<tr><td><b><span class="zh">复杂副语</span><span class="en">Paralinguistic</span></b></td><td class="num">3%</td><td><span class="zh">唱歌、笑声、叹气、呼吸等非朗读能力，同样需要直接证据。</span><span class="en">Non-reading abilities such as singing, laughter, sighs and breathing; also requires direct evidence.</span></td></tr>
-<tr><td><b><span class="zh">段落连续性</span><span class="en">Long-form</span></b></td><td class="num">5%</td><td><span class="zh">约 9–28 秒短段落的内容完整与重复检查；分钟级长文尚未测试。</span><span class="en">Completeness and repetition checks on 9–28 second paragraphs; minute-long text is not yet tested.</span></td></tr>
-<tr><td><b><span class="zh">RTF效率</span><span class="en">Speed</span></b></td><td class="num">3%</td><td><span class="zh">生成耗时 ÷ 音频时长（RTF），越低越快；复用全部正式样本。</span><span class="en">Generation time ÷ audio duration (RTF); lower is faster. Reuses all formal samples.</span></td></tr></tbody>
-</table></div>
-
-<h2><span class="zh">更多页面与明细</span><span class="en">More pages and details</span></h2>
-<div class="cards"><a class="card" href="compare.html"><b><span class="zh">多维对比 →</span><span class="en">Compare →</span></b><span><span class="zh">选 2–4 个模型叠在一张雷达图上，逐项看谁强谁弱、差多少，并听同一道题的音频。</span><span class="en">Overlay 2–4 models on one radar chart, see who is stronger on each ability and by how much, and hear the same item.</span></span></a>
-<a class="card" href="listen.html"><b><span class="zh">试听 →</span><span class="en">Listen →</span></b><span><span class="zh">按题目听：同一句话所有模型按得分排开；按模型听：一个模型的全部样本，从最差的听起找短板。</span><span class="en">By item: the same sentence from every model, ranked by score. By model: all samples of one model, worst first, to find weak spots.</span></span></a>
-<a class="card" href="benchmarks.html"><b><span class="zh">公开口径评测 →</span><span class="en">Public-metric benchmarks →</span></b><span><span class="zh">两套和公开论文、HF 榜单同口径的评测：Seed-TTS-Eval 官方提示音频抽样（WER/CER、官方 WavLM SIM），以及仿 IndexTTS2 论文的情感克隆集（ES、情绪提升）。</span><span class="en">Two evaluations on the same footing as public papers and the HF leaderboard: a Seed-TTS-Eval official-prompt sample (WER/CER, official WavLM SIM) and an emotion-cloning set modelled on the IndexTTS2 paper (ES, emotion lift).</span></span></a>
-<a class="card" href="reports/v02_plus_vieneu_lux_scenema_20260610_091619_capability_hexagon.html"><b><span class="zh">能力雷达（明细） →</span><span class="en">Capability radar (detail) →</span></b><span><span class="zh">看每个项目在 9 个能力上的分数、雷达图和单项排行。想知道“谁擅长什么”从这里开始。</span><span class="en">Every project&#x27;s scores on the 9 abilities, radar charts and per-ability rankings. Start here to learn who is good at what.</span></span></a>
-<a class="card" href="reports/v02_plus_vieneu_lux_scenema_20260610_091619_audio_review.html"><b><span class="zh">试听审核报告（明细） →</span><span class="en">Audio review report (detail) →</span></b><span><span class="zh">按测试题逐条播放每个模型的音频，并列出 CER、声纹、UTMOS。想亲耳判断时看这里。</span><span class="en">Play every model&#x27;s audio item by item with CER, speaker similarity and UTMOS. Use it to judge by ear.</span></span></a>
-<a class="card" href="reports/v02_plus_vieneu_lux_scenema_20260610_091619_dashboard.html"><b><span class="zh">结果面板 →</span><span class="en">Results dashboard →</span></b><span><span class="zh">按具体权重（checkpoint）拆分的榜单、共同核心任务对比、RTF 速度排行和可筛选的样本明细。</span><span class="en">Leaderboards split by checkpoint, common-core-task comparison, RTF speed ranking and filterable sample details.</span></span></a>
-<a class="card" href="reports/v02_plus_vieneu_lux_scenema_20260610_091619_comprehensive_test_matrix.html"><b><span class="zh">综合测试矩阵 →</span><span class="en">Test matrix →</span></b><span><span class="zh">全部 485 道测试题（含不计分的专项与诊断题）的题面、归属能力和各模型是否应测。想知道“到底测了什么”看这里。</span><span class="en">All 485 test items (including unscored specialty and diagnostic items): prompt text, ability, and which models are expected to run them. See exactly what was tested.</span></span></a>
-<a class="card zh" href="reports/benchmark_protocol_correction_20261016.md"><b>评估修正记录 →</b><span>每次口径修正的原因、证据和对分数的影响，以及仍未完成的实验。</span></a><a class="card en" href="reports/benchmark_protocol_correction_20261016.en.md"><b>Evaluation corrections →</b><span>Why each method correction was made, the evidence, its effect on scores, and experiments still open.</span></a></div>
-
-<h2><span class="zh">目前还不能说明什么</span><span class="en">What this cannot yet tell you</span></h2>
-<ul class="limits"><li><span class="zh">这是开发集上的工程验证，没有独立测试集和完整盲听；只有内容、克隆、长文和 5 种公共语言做了 3 次采样，表达控制和副语言仍是每题一次。分数是探索性代理，不是正式排名。</span><span class="en">This is engineering validation on a development set: there is no independent test set or full blind listening. Only content, cloning, long text and 5 common languages were sampled 3 times; expressive control and paralinguistics are one take per item. Scores are exploratory proxies, not an official ranking.</span></li>
-<li><span class="zh">方言、情绪、副语言缺少直接证据时记为“待验证”；长文只测了约 9–28 秒的短段落。</span><span class="en">Dialect, emotion and paralinguistic samples without direct evidence are marked “pending”; long text was only tested on 9–28 second paragraphs.</span></li>
-<li><span class="zh">音色克隆的声纹阈值只用本项目的少量参考音频校准过；克隆相似度只用声纹模型，不用 Gemini（相关性不足）。</span><span class="en">The speaker-similarity thresholds for cloning were calibrated on only a few reference clips from this project; cloning similarity uses speaker models only, not Gemini (too weakly correlated).</span></li>
-<li><span class="zh">表达控制和副语言两个轴由 Gemini（gemini-3-flash-preview）判定情绪、笑声等是否出现。它能分清“有情绪”和“没情绪”（抽检 10/10 对 3/10），但分不出高低：有情绪的样本几乎都拿满分，所以这两个轴的分数差距很小，只能参考。原评委 gemini-2.5-flash 已对新 API key 关闭，所有控制样本都已改用这个模型重评。</span><span class="en">Expressive control and paralinguistics are judged by Gemini (gemini-3-flash-preview), which checks whether emotion, laughter and so on appear. It separates “emotion” from “no emotion” (spot check: 10/10 vs 3/10 correct) but not degrees: samples with emotion almost all score full marks, so score gaps on these two axes are small and indicative only. The original judge gemini-2.5-flash is closed to new API keys, so every control sample was re-judged with this model.</span></li>
-<li><span class="zh">历史 RTF 的计时范围不完全一致，速度对比只能看量级。</span><span class="en">Historical RTF timings do not all cover the same scope, so speed comparisons are order-of-magnitude only.</span></li>
-<li><span class="zh">Kitten TTS 2 是本地移植的 MLX 版（网络与官方 PyTorch 运行时对拍：时长逐帧一致，波形因解码器随机噪声不逐样本一致），只有预设声音，不支持克隆、情绪、方言，所以质量分高但全能分低。</span><span class="en">Kitten TTS 2 is a local MLX port (checked against the official PyTorch runtime: durations match frame by frame; waveforms differ sample by sample because of decoder noise). It has preset voices only and no cloning, emotion or dialects, so its quality score is high but its all-round score is low.</span></li>
-<li><span class="zh">ZONOS3-Mini 用官方 MLX 运行时的量化主干（backbone-ptq）和默认 keep2 解码器，不是最高精度版本；音色克隆走原始参考音频路径。</span><span class="en">ZONOS3-Mini runs the quantized backbone (backbone-ptq) and default keep2 decoder of the official MLX runtime, not the highest-precision build; cloning uses the raw reference audio path.</span></li>
-<li><span class="zh">Audio8 Realistic-Air 用 BF16 权重（8-bit 量化后输出基本不可用，Preview 版可量化）；Pocket-TTS v4 非英语用 24 层版（更高质量但更慢），英语用官方默认模型；英语 18M/7M/2M 小模型没测。</span><span class="en">Audio8 Realistic-Air uses BF16 weights (8-bit quantization makes the output largely unusable; the Preview version quantizes fine). Pocket-TTS v4 uses the 24-layer models for non-English (higher quality, slower) and the official default for English; the 18M/7M/2M English small models were not tested.</span></li></ul>
-</section>
-
-<footer><span class="zh">数据：</span><span class="en">Data: </span><a href="reports/v02_plus_vieneu_lux_scenema_20260610_091619.leaderboard.csv"><span class="zh">榜单 CSV</span><span class="en">leaderboard CSV</span></a> · <a href="reports/v02_plus_vieneu_lux_scenema_20260610_091619.scored.csv"><span class="zh">逐条评分 CSV</span><span class="en">per-sample scores CSV</span></a> · <a href="reports/v02_plus_vieneu_lux_scenema_20260610_091619_capability_hexagon_axes.csv"><span class="zh">能力长表 CSV</span><span class="en">ability table CSV</span></a> · <span class="zh">页面生成于 </span><span class="en">Page generated </span>2026-12-23</footer>
-<script src="site_data.js"></script><script src="common.js"></script><script src="charts.js"></script>
+  <footer id="footer-meta"></footer>
 </main>
+<div class="tip" id="tip"></div>
+<script src="site_data_v3.js"></script>
+<script>
+const D = window.SITE_V3;
+const TRACKS = Object.keys(D.weights).sort((a,b) => parseInt(a.slice(1)) - parseInt(b.slice(1)));
+const TIERS = ["all", "tiny", "small", "medium", "large"];
+const TIER_COLOR = { tiny: "var(--s3)", small: "var(--s1)", medium: "var(--s4)", large: "var(--s2)" };
+let state = { sortKey: "capability_index", sortDir: -1, tier: "all", paretoY: "core_quality" };
+
+function esc(s) {
+  return String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;" }[c]));
+}
+function fmt(v, d=2) { return v === null || v === undefined || Number.isNaN(v) ? "—" : Number(v).toFixed(d); }
+function lang() { return document.documentElement.lang === "zh-CN" ? "zh" : "en"; }
+function setLang(l) {
+  document.documentElement.lang = l;
+  document.getElementById("lang-zh").setAttribute("aria-pressed", l === "zh-CN");
+  document.getElementById("lang-en").setAttribute("aria-pressed", l === "en");
+  renderAll();
+}
+function setTheme(t) {
+  document.documentElement.dataset.theme = t;
+  document.getElementById("th-light").setAttribute("aria-pressed", t === "light");
+  document.getElementById("th-dark").setAttribute("aria-pressed", t === "dark");
+}
+function setParetoY(k) {
+  state.paretoY = k;
+  document.getElementById("px-cq").setAttribute("aria-pressed", k === "core_quality");
+  document.getElementById("px-ci").setAttribute("aria-pressed", k === "capability_index");
+  renderPareto();
+}
+const tip = document.getElementById("tip");
+function showTip(ev, html) {
+  tip.innerHTML = html; tip.style.display = "block";
+  const x = Math.min(window.innerWidth - 335, ev.clientX + 12);
+  const y = Math.min(window.innerHeight - 160, ev.clientY + 12);
+  tip.style.left = Math.max(8, x) + "px"; tip.style.top = Math.max(8, y) + "px";
+}
+function hideTip() { tip.style.display = "none"; }
+document.addEventListener("mousemove", ev => {
+  const el = ev.target && ev.target.closest ? ev.target.closest("[data-tip]") : null;
+  if (el) showTip(ev, el.getAttribute("data-tip"));
+  else hideTip();
+});
+document.addEventListener("mouseleave", hideTip);
+
+function renderHero() {
+  const sj = D.speechjudge_anchor_meta || {};
+  const wa = D.waveform_audit_meta || {};
+  const nDead = D.models.reduce((a,m) => a + (m.dead_lead_silence_rel_count || m.dead_lead_silence_count || 0), 0);
+  const nUltra = D.models.reduce((a,m) => a + (m.ultra_quiet_count || 0), 0);
+  document.getElementById("hero-stats").innerHTML = `
+    <div><b>${D.models.length}</b><span>${lang()==='zh'?'参评模型':'Models'}</span></div>
+    <div><b>2,444</b><span>${lang()==='zh'?'实测音频':'WAVs'}</span></div>
+    <div><b>${TRACKS.length}</b><span>${lang()==='zh'?'能力赛道':'Tracks'}</span></div>
+    <div><b>${sj.total_pairs || 0}</b><span>${lang()==='zh'?'SpeechJudge 锚点对':'SJ Anchor Pairs'}</span></div>
+    <div><b>${nDead}</b><span>${lang()==='zh'?'真实开头死静音 (>0.8s)':'Real Dead-Air (>0.8s)'}</span></div>
+    <div><b>${nUltra}</b><span>${lang()==='zh'?'超轻音告警':'Ultra-Quiet'}</span></div>`;
+  document.getElementById("caveat-banner").innerHTML = lang() === "zh"
+    ? `<b>v3.1 正式口径：</b>已启用相对死静音扣分（&gt;0.8s 每秒 -15 分，封顶 -40）与 T10 <code>longform_sim_mean</code> 护栏，并完成 <code>mlx_higgs_audio</code> / <code>mlx_moss_tts_8b</code> 放开上限补跑。Wave 2 仍为 <code>takes=1</code>；评委为纯本地三审栈（<code>SpeechJudge-GRM-MLX-8bit</code> 互换消偏 + <code>WeMM-Video</code> + <code>Qwen-Audio-3.1-Jev</code>；<code>GEMINI_API_KEY</code> HTTP 401）；<code>UTMOSv2</code> 统一运行在 MPS bs=16。`
+    : `<b>v3.1 Official:</b> Dead-air guardrail (-15 pts/s beyond 0.8s, cap -40) and T10 <code>longform_sim_mean</code> anchor are active; uncapped T10 reruns completed for <code>mlx_higgs_audio</code> / <code>mlx_moss_tts_8b</code>. Wave 2 is <code>takes=1</code>; judge stack is local-only (<code>SpeechJudge-GRM-MLX-8bit</code> + <code>WeMM-Video</code> + <code>Qwen-Audio-3.1-Jev</code>; <code>GEMINI_API_KEY</code> HTTP 401); <code>UTMOSv2</code> runs on MPS bs=16.`;
+}
+
+function renderTierChips() {
+  document.getElementById("tier-chips").innerHTML = TIERS.map(t =>
+    `<button class="chip" aria-pressed="${state.tier===t}" onclick="state.tier='${t}';renderTierChips();renderLeaderboard()">${t.toUpperCase()}</button>`
+  ).join(" ");
+}
+
+function getVal(m, k) {
+  if (k === "rtf_p50") return m.deployment?.rtf_p50 ?? null;
+  if (k === "dead_air") return m.dead_lead_silence_rel_count ?? m.dead_lead_silence_count ?? 0;
+  if (k === "ultra_quiet") return m.ultra_quiet_count ?? 0;
+  if (k === "sj_en") return m.speechjudge_anchor?.delta_en ?? null;
+  if (k === "sj_zh") return m.speechjudge_anchor?.delta_zh ?? null;
+  return m[k] ?? null;
+}
+
+function sortBy(k) {
+  if (state.sortKey === k) state.sortDir *= -1;
+  else { state.sortKey = k; state.sortDir = (k === "rtf_p50" || k === "dead_air" || k === "project") ? 1 : -1; }
+  renderLeaderboard();
+}
+
+function renderLeaderboard() {
+  const q = (document.getElementById("lb-search").value || "").trim().toLowerCase();
+  const cols = [
+    ["rank", "#", false],
+    ["project", lang()==='zh'?'模型':'Model', false],
+    ["size_tier", lang()==='zh'?'体量':'Tier', false],
+    ["capability_index", "CI", true],
+    ["core_quality", "CQ", true],
+    ["claim_fidelity", "CF", true],
+    ["rtf_p50", "RTF p50", true],
+    ["dead_air", lang()==='zh'?'死静音':'Dead-Air', true],
+    ["ultra_quiet", lang()==='zh'?'超轻音':'Quiet', true],
+    ["sj_en", "SJ Δ EN", true],
+    ["sj_zh", "SJ Δ ZH", true],
+  ];
+  let rows = D.models.filter(m =>
+    (state.tier === "all" || m.size_tier === state.tier) &&
+    (!q || m.project.toLowerCase().includes(q) || (m.display_name || "").toLowerCase().includes(q))
+  );
+  rows.sort((a,b) => {
+    const va = getVal(a, state.sortKey), vb = getVal(b, state.sortKey);
+    if (va === null && vb === null) return a.project.localeCompare(b.project);
+    if (va === null) return 1; if (vb === null) return -1;
+    if (typeof va === "string") return state.sortDir * va.localeCompare(vb);
+    return state.sortDir * (va - vb) || a.project.localeCompare(b.project);
+  });
+  const head = `<thead><tr>${cols.map(([k,lbl,num]) =>
+    k === "rank" ? `<th>#</th>` :
+    `<th class="sortable ${num?'num':''} ${state.sortKey===k?'on':''}" onclick="sortBy('${k}')">${lbl}${state.sortKey===k?(state.sortDir<0?' ▼':' ▲'):''}</th>`
+  ).join("")}</tr></thead>`;
+  const body = `<tbody>${rows.map((m,i) => {
+    const sj = m.speechjudge_anchor || {};
+    const dead = m.dead_lead_silence_rel_count ?? m.dead_lead_silence_count ?? 0;
+    const uq = m.ultra_quiet_count ?? 0;
+    const fmtDelta = v => v === undefined || v === null ? `<span class="muted">—</span>` :
+      v > 0 ? `<span class="pos">+${fmt(v,1)}</span>` : v < 0 ? `<span class="neg">${fmt(v,1)}</span>` : `<span class="muted">0.0</span>`;
+    return `<tr>
+      <td class="muted">${i+1}</td>
+      <td><b>${esc(m.project)}</b><div class="muted" style="font-size:11px">${esc(m.evaluated_tracks)}/${esc(m.supported_tracks)} tracks · ${esc(m.license_class)}</div></td>
+      <td><span class="tier-tag t-${esc(m.size_tier)}">${esc(m.size_tier)}</span></td>
+      <td class="num"><b>${fmt(m.capability_index,2)}</b></td>
+      <td class="num">${fmt(m.core_quality,2)}</td>
+      <td class="num">${m.claim_fidelity===null?'—':fmt(m.claim_fidelity,2)}</td>
+      <td class="num">${m.deployment?.rtf_p50 ? fmt(m.deployment.rtf_p50,3) : '—'}</td>
+      <td class="num">${dead > 0 ? `<span class="${dead>=10?'pill-bad':'pill-warn'}">${dead}</span>` : `<span class="muted">0</span>`}</td>
+      <td class="num">${uq > 0 ? `<span class="pill-warn">${uq}</span>` : `<span class="muted">0</span>`}</td>
+      <td class="num">${fmtDelta(sj.delta_en)}</td>
+      <td class="num">${fmtDelta(sj.delta_zh)}</td>
+    </tr>`;
+  }).join("")}</tbody>`;
+  document.getElementById("lb-table").innerHTML = head + body;
+}
+
+function renderScenarios() {
+  const html = Object.entries(D.scenarios).map(([sid, sc]) => {
+    const top = sc.ranking.slice(0, 5);
+    const title = lang() === "zh" ? sc.name_zh : sc.name_en;
+    const wt = Object.entries(sc.weights).map(([t,w]) => `${t}:${Math.round(w*100)}%`).join(" · ");
+    return `<div class="panel">
+      <div style="font-weight:700;font-size:15px">${esc(title)}</div>
+      <div class="muted" style="font-size:11.5px;margin-bottom:8px">${esc(wt)} · ${sc.ranking.length} eligible / ${sc.ineligible_count} gated</div>
+      ${top.map((r,idx) => `<div class="lr">
+        <span class="pk">${idx+1}</span>
+        <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(r.project)}</span>
+        <span class="barbg"><i style="width:${Math.max(2,Math.min(100,r.score))}%"></i></span>
+        <span class="num"><b>${fmt(r.score,1)}</b></span>
+      </div>`).join("") || `<div class="muted">No eligible model</div>`}
+    </div>`;
+  }).join("");
+  document.getElementById("scenario-cards").innerHTML = html;
+}
+
+function renderPareto() {
+  const W = 920, H = 370, pl = 52, pr = 22, pt = 22, pb = 42;
+  const pts = D.models.filter(m => m.deployment?.rtf_p50 > 0);
+  const xs = pts.map(m => Math.log10(Math.max(0.02, m.deployment.rtf_p50)));
+  const minX = Math.min(...xs) - 0.12, maxX = Math.max(...xs) + 0.12;
+  const ys = pts.map(m => m[state.paretoY]);
+  const minY = Math.max(0, Math.floor(Math.min(...ys) / 10) * 10 - 4);
+  const maxY = Math.min(100, Math.ceil(Math.max(...ys) / 10) * 10 + 4);
+  const sx = v => pl + (Math.log10(Math.max(0.02, v)) - minX) / (maxX - minX) * (W - pl - pr);
+  const sy = v => H - pb - (v - minY) / (maxY - minY) * (H - pt - pb);
+  const xTicks = [0.05, 0.1, 0.25, 0.5, 1, 2, 5, 10].filter(v => Math.log10(v) >= minX && Math.log10(v) <= maxX);
+  const yTicks = [];
+  for (let y = Math.ceil(minY/20)*20; y <= maxY; y += 20) yTicks.push(y);
+
+  const frontierSet = new Set();
+  if (state.paretoY === "core_quality") {
+    Object.values(D.pareto_by_tier || {}).forEach(arr => arr.forEach(p => frontierSet.add(p)));
+  } else {
+    for (const tier of ["tiny","small","medium","large"]) {
+      const tp = pts.filter(m => m.size_tier === tier);
+      tp.forEach(a => {
+        const dom = tp.some(b => b !== a && b.capability_index >= a.capability_index && b.deployment.rtf_p50 <= a.deployment.rtf_p50 && (b.capability_index > a.capability_index || b.deployment.rtf_p50 < a.deployment.rtf_p50));
+        if (!dom) frontierSet.add(a.project);
+      });
+    }
+  }
+
+  let svg = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px;display:block">`;
+  yTicks.forEach(y => {
+    svg += `<line x1="${pl}" y1="${sy(y)}" x2="${W-pr}" y2="${sy(y)}" stroke="var(--line)" stroke-dasharray="3 3"/>`;
+    svg += `<text x="${pl-8}" y="${sy(y)+4}" text-anchor="end" font-size="11" fill="var(--muted)">${y}</text>`;
+  });
+  xTicks.forEach(x => {
+    svg += `<line x1="${sx(x)}" y1="${pt}" x2="${sx(x)}" y2="${H-pb}" stroke="var(--line)" stroke-dasharray="3 3"/>`;
+    svg += `<text x="${sx(x)}" y="${H-pb+16}" text-anchor="middle" font-size="11" fill="var(--muted)">${x}×</text>`;
+  });
+  svg += `<text x="${(pl+W-pr)/2}" y="${H-8}" text-anchor="middle" font-size="12" fill="var(--muted)">RTF p50 (log scale · lower is faster)</text>`;
+  svg += `<text x="14" y="${(pt+H-pb)/2}" text-anchor="middle" font-size="12" fill="var(--muted)" transform="rotate(-90 14 ${(pt+H-pb)/2})">${state.paretoY==='core_quality'?'Core Quality (CQ)':'Capability Index (CI)'}</text>`;
+
+  pts.forEach(m => {
+    const cx = sx(m.deployment.rtf_p50), cy = sy(m[state.paretoY]);
+    const isF = frontierSet.has(m.project);
+    const col = TIER_COLOR[m.size_tier] || "var(--accent)";
+    const tipHtml = `<b>${esc(m.project)}</b> (${esc(m.size_tier)})<br>CI: ${fmt(m.capability_index,2)} · CQ: ${fmt(m.core_quality,2)}<br>RTF p50: ${fmt(m.deployment.rtf_p50,3)}${isF?'<br>★ Tier Pareto Frontier':''}`;
+    svg += `<circle cx="${cx}" cy="${cy}" r="${isF?7.5:5}" fill="${col}" fill-opacity="${isF?0.95:0.55}" stroke="${isF?'var(--ink)':'none'}" stroke-width="${isF?1.6:0}" style="cursor:pointer" data-tip="${esc(tipHtml)}"/>`;
+    if (isF) {
+      svg += `<text x="${cx+9}" y="${cy+3}" font-size="10.5" fill="var(--ink)" font-weight="600">${esc(m.project.replace('mlx_',''))}</text>`;
+    }
+  });
+  svg += `</svg>`;
+  svg += `<div class="legend">${["tiny","small","medium","large"].map(t =>
+    `<span><i class="sw" style="background:${TIER_COLOR[t]};border:0"></i>${t}</span>`).join("")}</div>`;
+  document.getElementById("pareto-box").innerHTML = svg;
+}
+
+function renderPassport() {
+  let html = `<div class="hm-row hm-head"><div>Model</div>${TRACKS.map(t =>
+    `<div title="${esc(D.weights[t].name_zh)}">${t}<br><span style="font-weight:400;opacity:.75">${D.weights[t].weight}</span></div>`
+  ).join("")}<div>CI</div></div>`;
+  D.models.forEach(m => {
+    html += `<div class="hm-row"><div class="nm"><b>${esc(m.project.replace('mlx_',''))}</b></div>`;
+    TRACKS.forEach(t => {
+      const tr = m.passport[t];
+      const st = tr.claim_status;
+      if (st === "supported" && tr.n_cases > 0) {
+        const sc = tr.track_score;
+        const tipHtml = `<b>${esc(m.project)} · ${esc(t)}</b> (${esc(D.weights[t].name_zh)})<br>quality: ${fmt(tr.quality_score,1)} · depth: ${fmt(tr.depth_multiplier,2)}<br>track_score: <b>${fmt(sc,1)}</b><br>cases: ${tr.n_cases} · fails: ${tr.n_fails} · subitems: ${tr.passed_subitems}/${tr.taxonomy_size}`;
+        html += `<div class="c ${sc>=62?'hot':''}" style="--p:${Math.round(sc)}%" data-tip="${esc(tipHtml)}">${Math.round(sc)}</div>`;
+      } else if (st === "port_gap") {
+        html += `<div class="c gap" title="${esc(m.project+' '+t+': port_gap (NA)')}">gap</div>`;
+      } else if (st === "unverified") {
+        html += `<div class="c unv" title="${esc(m.project+' '+t+': unverified (NA)')}">?</div>`;
+      } else if (st === "supported") {
+        html += `<div class="c gap" title="${esc(m.project+' '+t+': claimed, 0 rows')}">0n</div>`;
+      } else {
+        html += `<div class="c na" title="${esc(m.project+' '+t+': not_supported')}">—</div>`;
+      }
+    });
+    html += `<div class="ci">${fmt(m.capability_index,1)}</div></div>`;
+  });
+  document.getElementById("passport-hm").innerHTML = html;
+}
+
+function renderDiagnostics() {
+  // 1) T10 drift fix
+  const t10 = D.t10_drift_fix || [];
+  document.getElementById("t10-diag").innerHTML = `<h3 style="margin:0 0 8px">${lang()==='zh'?'T10 长文漂移修复（v4 → v5）':'T10 Long-Form Drift Fix (v4 → v5)'}</h3>
+    <div class="muted" style="font-size:12px;margin-bottom:8px">${lang()==='zh'?'修复 eval_pipeline.py 共用 w0.wav 导致的 WavLMSim 路径缓存碰撞。':'Fixed WavLMSim path-cache collision from shared w0.wav across clips.'}</div>
+    <div class="scroll"><table><thead><tr><th>Model</th><th>Case</th><th class="num">Dur(s)</th><th class="num">Old</th><th class="num">True</th><th class="num">SimMean</th></tr></thead><tbody>
+    ${t10.map(r => {
+      const chg = Math.abs((r.old_drift ?? 0) - (r.new_drift ?? 0)) > 0.001;
+      return `<tr><td>${esc(r.project.replace('mlx_',''))}</td><td style="font-size:11.5px">${esc(r.case_id.replace('t10_long_',''))}</td>
+        <td class="num">${fmt(r.dur,1)}${r.truncated?' <span class="pill-bad">trunc</span>':''}</td>
+        <td class="num ${chg?'neg':'muted'}">${fmt(r.old_drift,3)}</td>
+        <td class="num ${chg?'pos':''}"><b>${fmt(r.new_drift,3)}</b></td>
+        <td class="num">${fmt(r.sim_mean,3)}</td></tr>`;
+    }).join("")}</tbody></table></div>`;
+
+  // 2) SpeechJudge anchor top/bottom
+  const sj = (D.speechjudge_anchor_meta || {}).by_lang || {};
+  const rowList = (arr, cls) => (arr || []).map(([p,d,s10,u]) =>
+    `<tr><td>${esc(p.replace('mlx_',''))}</td><td class="num ${cls}">${d>0?'+':''}${fmt(d,2)}</td><td class="num">${fmt(s10,2)}</td><td class="num muted">${fmt(u,2)}</td></tr>`
+  ).join("");
+  document.getElementById("sj-diag").innerHTML = `<h3 style="margin:0 0 8px">${lang()==='zh'?'SpeechJudge-GRM-8bit 锚点（vs qwen3_tts）':'SpeechJudge-GRM-8bit Anchor (vs qwen3_tts)'}</h3>
+    <div class="muted" style="font-size:12px;margin-bottom:8px">EN ρ_UTMOS=${fmt(sj.en?.spearman_vs_utmos,3)} / ρ_PQ=${fmt(sj.en?.spearman_vs_pq,3)} · ZH ρ_PQ=${fmt(sj.zh?.spearman_vs_pq,3)} / ρ_UTMOS=${fmt(sj.zh?.spearman_vs_utmos,3)} · Slot-2 bias=+${fmt(D.speechjudge_anchor_meta?.estimated_slot2_bias,3)}</div>
+    <div class="scroll"><table><thead><tr><th>EN Top 5</th><th class="num">Δ</th><th class="num">/10</th><th class="num">UTMOS</th></tr></thead><tbody>${rowList(sj.en?.top5,'pos')}</tbody></table></div>
+    <div class="scroll" style="margin-top:8px"><table><thead><tr><th>ZH Top 5</th><th class="num">Δ</th><th class="num">/10</th><th class="num">UTMOS</th></tr></thead><tbody>${rowList(sj.zh?.top5,'pos')}</tbody></table></div>`;
+
+  // 3) Dead-air shadow penalty comparison
+  const da = D.dead_air_shadow || [];
+  document.getElementById("deadair-diag").innerHTML = `<h3 style="margin:0 0 8px">${lang()==='zh'?'相对死静音 (>0.8s, -30.5dB) 护栏与阴影扣分对比（已在 v3.1 正式计入 CI/CQ）':'Relative Dead-Air (>0.8s, -30.5dB) Audit & Shadow Penalty (Active in v3.1)'}</h3>
+    <div class="muted" style="font-size:12px;margin-bottom:8px">${lang()==='zh'?'UTMOSv2 自动裁剪静音，因此未惩罚开头死静音。以下模拟若每 1s 超出 0.8s 扣 15 分（单条封顶 -40 分）对 CQ/CI 的潜在影响；以下列出各模型相对死静音与超轻音告警计数；v3.1 已正式启用该扣分。':'UTMOSv2 strips silence. Below simulates -15 pts/sec beyond 0.8s leading silence (cap -40 pts/row); this bounded penalty is active in official v3.1 scoring.'}</div>
+    <div class="scroll"><table><thead><tr><th>Model</th><th class="num">Abs Dead (&gt;0.8s)</th><th class="num">Rel Dead (&gt;0.8s)</th><th class="num">Ultra-Quiet</th><th class="num">v3.0 CQ</th><th class="num">v3.1 CQ</th><th class="num">v3.0 CI</th><th class="num">v3.1 CI</th></tr></thead><tbody>
+    ${da.map(r => `<tr>
+      <td><b>${esc(r.project)}</b></td>
+      <td class="num muted">${r.abs_dead}</td>
+      <td class="num">${r.rel_dead>0?`<span class="pill-warn">${r.rel_dead}</span>`:0}</td>
+      <td class="num">${r.ultra_quiet>0?`<span class="pill-warn">${r.ultra_quiet}</span>`:0}</td>
+      <td class="num">${fmt(r.cq,2)}</td>
+      <td class="num ${r.shadow_cq<r.cq?'neg':''}">${fmt(r.shadow_cq,2)} (${fmt(r.shadow_cq-r.cq,2)})</td>
+      <td class="num">${fmt(r.ci,2)}</td>
+      <td class="num ${r.shadow_ci<r.ci?'neg':''}">${fmt(r.shadow_ci,2)} (${fmt(r.shadow_ci-r.ci,2)})</td>
+    </tr>`).join("")}</tbody></table></div>`;
+}
+
+function renderAll() {
+  renderHero();
+  renderTierChips();
+  renderLeaderboard();
+  renderScenarios();
+  renderPareto();
+  renderPassport();
+  renderDiagnostics();
+  document.getElementById("footer-meta").innerHTML =
+    `schema=${esc(D.schema_version)} · config_hash=${esc(D.config_hash)} · evaluator_bundle_hash=${esc(D.evaluator_bundle_hash)} · v3.1 published · legacy v2 archived at v2/index.html`;
+}
+renderAll();
+</script>
 </body>
 </html>
