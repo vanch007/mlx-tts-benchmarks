@@ -28,8 +28,8 @@ jobs:
         run: |
           mkdir _site
           # every page, script and stylesheet at the repo root (index, compare, listen, benchmarks, site_data.js, ...)
-          cp ./*.html ./*.js ./*.css README.md .nojekyll _site/
-          cp -R reports audio _site/
+          cp ./*.html ./*.js ./*.css ./*.json README.md .nojekyll _site/
+          cp -R reports audio v2 docs _site/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
