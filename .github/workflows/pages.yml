@@ -29,7 +29,7 @@ jobs:
           mkdir _site
           # every page, script and stylesheet at the repo root (index, compare, listen, benchmarks, site_data.js, ...)
           cp ./*.html ./*.js ./*.css ./*.json README.md .nojekyll _site/
-          cp -R reports audio v2 docs _site/
+          cp -R reports audio audio_v3 v2 docs _site/
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
