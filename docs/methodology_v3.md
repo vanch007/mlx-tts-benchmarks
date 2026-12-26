@@ -42,7 +42,7 @@ Open-weight MLX judge checkpoints:
 
 ## 4. Known Limitations / 已知局限
 
-- Current published v3.1 run is `takes=1` (`2,444` WAVs across `34` active models; `mlx_drama3_ja` excluded). Adding `takes=2,3` will unlock multi-take bootstrap 95% CIs and overlap-based ties.
+- Current published v3.1 run is **3-take** (`seeds = 42, 1042, 2042`; `7,331 / 7,332` OK across `34` active models; `mlx_drama3_ja` excluded; only `mlx_drama3 t10_long_5min_en_001 t=1` timed out at `3000s` and is recorded as `ERROR`, not `0`). Stratified item-level bootstrap 95% CIs and CI-overlap tie groups are active on `CI` and `CQ`.
 - External `Gemini` 15% spot-check is pending valid API credentials (`HTTP 401`).
 - `UTMOSv2` runs uniformly on MPS `bs=16` (`~0.04–0.2` single-clip variance vs CPU/`bs=1`).
 - v2 scores remain frozen and archived at [`/v2/`](../v2/index.html); v2 and v3.1 scores are **not directly comparable**.
