@@ -106,8 +106,8 @@ th.num, td.num { text-align:right; font-variant-numeric:tabular-nums; white-spac
 .barbg { height:6px; border-radius:3px; background:var(--line); overflow:hidden; }
 .barbg i { display:block; height:100%; background:var(--accent); border-radius:3px; }
 .hmwrap { overflow-x:auto; border:1px solid var(--line); border-radius:12px; background:var(--panel); padding:10px; }
-.hm { min-width:1080px; }
-.hm-row { display:grid; grid-template-columns:195px repeat(17, minmax(0,1fr)) 54px; gap:2px; margin-bottom:2px; align-items:stretch; }
+.hm { min-width:1280px; }
+.hm-row { display:grid; grid-template-columns:180px repeat(17, minmax(0,1fr)) 54px; gap:2px; margin-bottom:2px; align-items:stretch; }
 .hm-head div { font-size:10.5px; color:var(--muted); font-weight:600; text-align:center; padding:2px; cursor:pointer; }
 .hm-head div:hover { color:var(--accent); }
 .hm .nm { display:flex; align-items:center; gap:5px; font-size:12px; padding:0 4px; overflow:hidden; white-space:nowrap; cursor:pointer; }
@@ -199,8 +199,8 @@ footer { margin-top:44px; color:var(--muted); font-size:12px; border-top:1px sol
     <div class="eyebrow">02 · TRACK GUIDE</div>
     <h2><span class="zh">17 个测试项说明（测什么 · 怎么打分 · 已知代理边界）</span><span class="en">All 17 Test Tracks Explained</span></h2>
     <p class="hint">
-      <span class="zh">每条赛道总分 <code>s = 质量分 × (0.6 + 0.4 × 深度比例)</code>；总榜 <code>CI = Σ (w / 100) × s</code>（总权重 = 100）。标为「仅基础代理」的赛道目前先用可懂度/速度代理，尚未接入专职分类器，均在此透明披露。</span>
-      <span class="en">Track score: <code>s = quality × (0.6 + 0.4 × depth_ratio)</code>; <code>CI = Σ (w / 100) × s</code> (weights sum to 100). Tracks marked "Proxy Only" currently use intelligibility/RTF proxies until dedicated classifiers are wired.</span>
+      <span class="zh">每项能力总分 <code>得分 = 质量分 × (0.6 + 0.4 × 覆盖深度)</code>；总榜 <code>能力指数 = Σ (权重 / 100) × 得分</code>（权重合计 100）。标为「仅基础代理」的维度目前先用可懂度/速度代理，尚未接入专职分类器，均在此透明披露。</span>
+      <span class="en">Track score: <code>score = quality × (0.6 + 0.4 × depth)</code>; <code>Capability Index = Σ (weight / 100) × score</code> (weights sum to 100). Items marked "Proxy Only" currently use intelligibility/RTF proxies until dedicated classifiers are wired.</span>
     </p>
     <div class="controls" id="guide-filters"></div>
     <div class="guide-grid" id="track-guide-grid"></div>
@@ -214,8 +214,8 @@ footer { margin-top:44px; color:var(--muted); font-size:12px; border-top:1px sol
     <div class="eyebrow">03 · DIMENSION EXPLORER</div>
     <h2><span class="zh">分维度赛道浏览器（逐赛道 / 逐单项指标对比）</span><span class="en">Track &amp; Single-Metric Explorer</span></h2>
     <p class="hint">
-      <span class="zh">选择任意赛道（T0–T16）或单个原始指标，查看全部参评模型排行、原始指标明细、子项得分与测试题示例（私有保留题仅展示元信息防泄漏）。</span>
-      <span class="en">Pick any track (T0–T16) or single objective metric to inspect full model rankings, raw breakdowns, subitems, and representative cases.</span>
+      <span class="zh">选择任意测试维度或单个客观指标，查看全部参评模型排行、原始指标明细、子项得分与测试题示例（私有保留题仅展示元信息防泄漏）。</span>
+      <span class="en">Pick any test dimension or single objective metric to inspect full model rankings, raw breakdowns, subitems, and representative cases.</span>
     </p>
     <div class="controls" id="explorer-track-pills"></div>
     <div class="controls" id="explorer-metric-pills"></div>
@@ -247,7 +247,7 @@ footer { margin-top:44px; color:var(--muted); font-size:12px; border-top:1px sol
   <section class="sec" id="passport">
     <div class="eyebrow">06 · PASSPORT</div>
     <h2><span class="zh">34 × 17 能力护照矩阵</span><span class="en">34 × 17 Capability Passport Matrix</span></h2>
-    <p class="hint"><span class="zh">点击表头 T0–T16 跳转该赛道浏览器；点击任意单元格打开该模型 17 项完整档案卡。</span><span class="en">Click track headers to open the Explorer; click any cell to open that model's full drawer.</span></p>
+    <p class="hint"><span class="zh">点击列头可跳转该维度排行；点击任意单元格打开该模型完整档案卡。</span><span class="en">Click column headers to open that dimension's ranking; click any cell to open that model's full drawer.</span></p>
     <div class="hmwrap"><div class="hm" id="passport-hm"></div></div>
     <div class="legend">
       <span><i class="sw" style="background:color-mix(in oklab, var(--accent) 75%, var(--panel))"></i>supported</span>
@@ -280,22 +280,49 @@ const D = window.SITE_V3;
 const TRACKS = Object.keys(D.weights).sort((a,b) => parseInt(a.slice(1)) - parseInt(b.slice(1)));
 const TIERS = ["all", "tiny", "small", "medium", "large"];
 const TIER_COLOR = { tiny:"var(--s3)", small:"var(--s1)", medium:"var(--s4)", large:"var(--s2)" };
+const TRACK_LABEL = {
+  T0:  { zh:"基础朗读", en:"Core Read", full_zh:"基础朗读（数字/多音字/混读）", full_en:"Core Read Speech" },
+  T1:  { zh:"音色克隆", en:"Cloning", full_zh:"零样本音色克隆", full_en:"Zero-Shot Cloning" },
+  T2:  { zh:"跨语种克隆", en:"X-Ling Clone", full_zh:"跨语种音色克隆", full_en:"Cross-Lingual Cloning" },
+  T3:  { zh:"多语种", en:"Multilingual", full_zh:"多语种朗读", full_en:"Multilingual Reading" },
+  T4:  { zh:"方言", en:"Dialects", full_zh:"中文方言", full_en:"Chinese Dialects" },
+  T5:  { zh:"声音设计", en:"Voice Design", full_zh:"自然语言声音设计", full_en:"Voice Design" },
+  T6:  { zh:"语速音量控制", en:"Style Control", full_zh:"指令控制（语速/音高/音量/耳语）", full_en:"Style & Prosody Control" },
+  T7:  { zh:"情绪表达", en:"Emotion", full_zh:"情绪表达", full_en:"Emotion Expression" },
+  T8:  { zh:"笑叹副语言", en:"Paralinguistic", full_zh:"副语言（笑/叹/咳/呼吸）", full_en:"Paralinguistic Sounds" },
+  T9:  { zh:"多人对话", en:"Dialogue", full_zh:"多说话人对话", full_en:"Multi-Speaker Dialogue" },
+  T10: { zh:"长文稳定", en:"Long-Form", full_zh:"长文稳定性（1/5/15分钟）", full_en:"Long-Form Stability" },
+  T11: { zh:"流式延迟", en:"Streaming", full_zh:"流式与首包延迟", full_en:"Streaming & Latency" },
+  T12: { zh:"时长停顿", en:"Duration", full_zh:"时长与停顿控制", full_en:"Duration & Pause" },
+  T13: { zh:"发音标注", en:"Pronunciation", full_zh:"发音控制（拼音/音标/假名）", full_en:"Pronunciation Control" },
+  T14: { zh:"歌唱", en:"Singing", full_zh:"歌唱与歌词编辑", full_en:"Singing & Lyrics" },
+  T15: { zh:"音效场景", en:"SFX & Scene", full_zh:"音效与场景声", full_en:"SFX & Scene Audio" },
+  T16: { zh:"语音编辑", en:"Editing", full_zh:"语音编辑", full_en:"Speech Editing" },
+};
+function tn(tid) { const x = TRACK_LABEL[tid]; return x ? (lang()==="zh" ? x.zh : x.en) : tid; }
+function tnf(tid) { const x = TRACK_LABEL[tid]; return x ? (lang()==="zh" ? x.full_zh : x.full_en) : tid; }
+function plainDesc(s) {
+  return String(s ?? "")
+    .replace(/\bT10\b/g, lang()==="zh"?"长文稳定":"Long-Form")
+    .replace(/\bT0\b/g, lang()==="zh"?"基础朗读":"Core Read")
+    .replace(/\bT([1-9]|1[0-6])\b/g, (_, n) => tn("T"+n));
+}
 const QUICK_METRICS = [
-  { key:"cer_zh", zh:"T0 中文 CER ↓", en:"T0 ZH CER ↓", dir:"asc", fmt:v=>pct(v), unit:"%" },
-  { key:"wer_en", zh:"T0 英文 WER ↓", en:"T0 EN WER ↓", dir:"asc", fmt:v=>pct(v), unit:"%" },
-  { key:"mer_cs", zh:"T0 混读 MER ↓", en:"T0 CS MER ↓", dir:"asc", fmt:v=>pct(v), unit:"%" },
-  { key:"utmos_v2", zh:"UTMOSv2 自然度 ↑", en:"UTMOSv2 ↑", dir:"desc", fmt:v=>fmt(v,2) },
-  { key:"audiobox_pq", zh:"Audiobox PQ ↑", en:"Audiobox PQ ↑", dir:"desc", fmt:v=>fmt(v,2) },
-  { key:"audiobox_ce", zh:"Audiobox CE ↑", en:"Audiobox CE ↑", dir:"desc", fmt:v=>fmt(v,2) },
-  { key:"wavlm_sim_t1", zh:"T1 克隆 WavLM ↑", en:"T1 WavLM SIM ↑", dir:"desc", fmt:v=>fmt(v,3) },
-  { key:"wavlm_sim_t2", zh:"T2 跨语种 WavLM ↑", en:"T2 X-Ling SIM ↑", dir:"desc", fmt:v=>fmt(v,3) },
-  { key:"emo_acc_t7", zh:"T7 情绪准确率 ↑", en:"T7 Emotion Acc ↑", dir:"desc", fmt:v=>pct(v) },
-  { key:"event_dual_t8", zh:"T8 副语言存在率 ↑", en:"T8 Event Dual ↑", dir:"desc", fmt:v=>pct(v) },
-  { key:"t10_sim_mean", zh:"T10 长文音色均值 ↑", en:"T10 SimMean ↑", dir:"desc", fmt:v=>fmt(v,3) },
-  { key:"rtf_p50", zh:"RTF p50 速度 ↓", en:"RTF p50 ↓", dir:"asc", fmt:v=>fmt(v,3)+"×" },
+  { key:"cer_zh", zh:"中文错字率 CER ↓", en:"ZH CER ↓", dir:"asc", fmt:v=>pct(v), unit:"%" },
+  { key:"wer_en", zh:"英文错词率 WER ↓", en:"EN WER ↓", dir:"asc", fmt:v=>pct(v), unit:"%" },
+  { key:"mer_cs", zh:"中英混读 MER ↓", en:"Code-Switch MER ↓", dir:"asc", fmt:v=>pct(v), unit:"%" },
+  { key:"utmos_v2", zh:"自然度 UTMOSv2 ↑", en:"UTMOSv2 ↑", dir:"desc", fmt:v=>fmt(v,2) },
+  { key:"audiobox_pq", zh:"音质 PQ ↑", en:"Audiobox PQ ↑", dir:"desc", fmt:v=>fmt(v,2) },
+  { key:"audiobox_ce", zh:"听感享受 CE ↑", en:"Audiobox CE ↑", dir:"desc", fmt:v=>fmt(v,2) },
+  { key:"wavlm_sim_t1", zh:"音色克隆相似度 ↑", en:"Clone Similarity ↑", dir:"desc", fmt:v=>fmt(v,3) },
+  { key:"wavlm_sim_t2", zh:"跨语种克隆相似度 ↑", en:"Cross-Lingual Sim ↑", dir:"desc", fmt:v=>fmt(v,3) },
+  { key:"emo_acc_t7", zh:"情绪准确率 ↑", en:"Emotion Accuracy ↑", dir:"desc", fmt:v=>pct(v) },
+  { key:"event_dual_t8", zh:"笑叹声触发率 ↑", en:"Paralinguistic Hit ↑", dir:"desc", fmt:v=>pct(v) },
+  { key:"t10_sim_mean", zh:"长文音色稳定度 ↑", en:"Long-Form SimMean ↑", dir:"desc", fmt:v=>fmt(v,3) },
+  { key:"rtf_p50", zh:"生成速度 RTF ↓", en:"RTF p50 ↓", dir:"asc", fmt:v=>fmt(v,3)+"×" },
   { key:"dead_rel", zh:"开头死静音次数 ↓", en:"Dead-Air Count ↓", dir:"asc", fmt:v=>String(v) },
-  { key:"sj_en", zh:"SpeechJudge EN Δ ↑", en:"SJ EN Δ ↑", dir:"desc", fmt:v=>(v>0?"+":"")+fmt(v,2) },
-  { key:"sj_zh", zh:"SpeechJudge ZH Δ ↑", en:"SJ ZH Δ ↑", dir:"desc", fmt:v=>(v>0?"+":"")+fmt(v,2) },
+  { key:"sj_en", zh:"英文拟真裁判 Δ ↑", en:"English Judge Δ ↑", dir:"desc", fmt:v=>(v>0?"+":"")+fmt(v,2) },
+  { key:"sj_zh", zh:"中文拟真裁判 Δ ↑", en:"Chinese Judge Δ ↑", dir:"desc", fmt:v=>(v>0?"+":"")+fmt(v,2) },
 ];
 let state = { lbView:"overview", sortKey:"capability_index", sortDir:-1, tier:"all", guideFilter:"all", expMode:"track", expKey:"T0", paretoY:"core_quality" };
 
@@ -355,8 +382,8 @@ function renderHero() {
     <div><b>${nDead}</b><span>${lang()==='zh'?'死静音累计 (>0.8s)':'Dead-Air (>0.8s)'}</span></div>
     <div><b>3 Seeds</b><span>42 / 1042 / 2042</span></div>`;
   document.getElementById("caveat-banner").innerHTML = lang() === "zh"
-    ? `<b>v3.1 3-Take 正式口径：</b>已启用相对死静音扣分（&gt;0.8s 每秒 -15 分，封顶 -40）与 T10 <code>longform_sim_mean</code> 护栏；唯一超时 <code>mlx_drama3 5min t=1</code> 标 <code>ERROR</code>（不扣 0）。评委为纯本地三审栈（<code>SpeechJudge-GRM-MLX-8bit</code> + <code>WeMM-Video</code> + <code>Qwen-Audio-3.1-Jev</code>；<code>GEMINI_API_KEY</code> HTTP 401）。所有尚未接通专职分类器的赛道已在「测试项说明」明确标记 <code>仅基础代理</code>。`
-    : `<b>v3.1 3-Take Official:</b> Dead-air guardrail (-15 pts/s beyond 0.8s, cap -40) and T10 <code>longform_sim_mean</code> active; single timeout <code>mlx_drama3 5min t=1</code> is marked <code>ERROR</code> (excluded, not 0). Local triple-judge stack (<code>GEMINI_API_KEY</code> HTTP 401). Tracks awaiting dedicated classifiers are transparently tagged <code>Proxy Only</code> in the Track Guide.`;
+    ? `<b>v3.1 3-Take 正式口径：</b>已启用相对死静音扣分（&gt;0.8s 每秒 -15 分，封顶 -40）与长文音色均值护栏；唯一超时 <code>mlx_drama3 5分钟英文长文 t=1</code> 标 <code>ERROR</code>（不扣 0）。评委为纯本地三审栈（<code>SpeechJudge-GRM-MLX-8bit</code> + <code>WeMM-Video</code> + <code>Qwen-Audio-3.1-Jev</code>；<code>GEMINI_API_KEY</code> HTTP 401）。所有尚未接通专职分类器的维度已在「测试项说明」明确标记 <code>仅基础代理</code>。`
+    : `<b>v3.1 3-Take Official:</b> Dead-air guardrail (-15 pts/s beyond 0.8s, cap -40) and long-form similarity-mean guardrail active; single timeout <code>mlx_drama3 5min EN t=1</code> is marked <code>ERROR</code> (excluded, not 0). Local triple-judge stack (<code>GEMINI_API_KEY</code> HTTP 401). Dimensions awaiting dedicated classifiers are transparently tagged <code>Proxy Only</code> in the Track Guide.`;
 }
 
 function setLbView(v) {
@@ -411,15 +438,15 @@ function renderLeaderboard() {
     specialty: [
       ["rank","#",false,null],
       ["project",lang()==='zh'?'模型':'Model',false,m=>`<b>${esc(m.project)}</b>`],
-      ["wavlm_sim_t1","T1 SIM ↑",true,m=>fmt(m.metrics_summary?.wavlm_sim_t1,3)],
-      ["wavlm_sim_t2","T2 X-SIM ↑",true,m=>fmt(m.metrics_summary?.wavlm_sim_t2,3)],
-      ["t3_err","T3 Err ↓",true,m=>pct(m.metrics_summary?.t3_err)],
-      ["t4_cer","T4 CER ↓",true,m=>pct(m.metrics_summary?.t4_cer)],
-      ["emo_acc_t7","T7 Emo ↑",true,m=>pct(m.metrics_summary?.emo_acc_t7)],
-      ["event_dual_t8","T8 Event ↑",true,m=>pct(m.metrics_summary?.event_dual_t8)],
-      ["tag_leak_t8","T8 Leak ↓",true,m=>pct(m.metrics_summary?.tag_leak_t8)],
-      ["t10_sim_mean","T10 SimMean",true,m=>fmt(m.metrics_summary?.t10_sim_mean,3)],
-      ["t10_drift_abs","T10 Drift ↓",true,m=>fmt(m.metrics_summary?.t10_drift_abs,4)],
+      ["wavlm_sim_t1",lang()==='zh'?'克隆相似度 ↑':'Clone Sim ↑',true,m=>fmt(m.metrics_summary?.wavlm_sim_t1,3)],
+      ["wavlm_sim_t2",lang()==='zh'?'跨语种相似度 ↑':'X-Ling Sim ↑',true,m=>fmt(m.metrics_summary?.wavlm_sim_t2,3)],
+      ["t3_err",lang()==='zh'?'多语种错率 ↓':'Multi Err ↓',true,m=>pct(m.metrics_summary?.t3_err)],
+      ["t4_cer",lang()==='zh'?'方言错字率 ↓':'Dialect CER ↓',true,m=>pct(m.metrics_summary?.t4_cer)],
+      ["emo_acc_t7",lang()==='zh'?'情绪准确率 ↑':'Emotion ↑',true,m=>pct(m.metrics_summary?.emo_acc_t7)],
+      ["event_dual_t8",lang()==='zh'?'笑叹触发率 ↑':'Event Hit ↑',true,m=>pct(m.metrics_summary?.event_dual_t8)],
+      ["tag_leak_t8",lang()==='zh'?'标签误读 ↓':'Tag Leak ↓',true,m=>pct(m.metrics_summary?.tag_leak_t8)],
+      ["t10_sim_mean",lang()==='zh'?'长文音色均值 ↑':'Long SimMean',true,m=>fmt(m.metrics_summary?.t10_sim_mean,3)],
+      ["t10_drift_abs",lang()==='zh'?'长文漂移 ↓':'Long Drift ↓',true,m=>fmt(m.metrics_summary?.t10_drift_abs,4)],
     ],
   };
   const cols = views[state.lbView];
@@ -468,14 +495,14 @@ function renderTrackGuide() {
     const subTags = (t.taxonomy_items||[]).slice(0, 8).map(x => `<span class="tagmini">${esc(x)}</span>`).join("") +
       ((t.taxonomy_items||[]).length>8 ? `<span class="tagmini">+${t.taxonomy_items.length-8}</span>` : "");
     return `<div class="tcard">
-      <div class="th"><div><span class="tid">${t.id}</span> <b>${esc(lang()==='zh'?t.name_zh:t.name_en)}</b></div><span class="wt">${t.weight}%</span></div>
-      <div>${covBadge(t.coverage)} ${t.exempt_mos?`<span class="pill-na">${lang()==='zh'?'豁免 MOS':'MOS Exempt'}</span>`:""} <span class="muted" style="font-size:11.5px">${t.n_models_tested} ${lang()==='zh'?'模型':'models'} · ${t.n_cases_tested} ${lang()==='zh'?'题':'cases'}</span></div>
-      <div class="desc">${esc(lang()==='zh'?t.desc_zh:t.desc_en)}</div>
-      <div class="how"><b>${lang()==='zh'?'计分：':'Scoring: '}</b>${esc(lang()==='zh'?t.how_zh:t.how_en)}<div style="margin-top:3px;color:var(--pend)">${esc(lang()==='zh'?t.note_zh:t.note_en)}</div></div>
+      <div class="th"><div><b>${esc(tnf(t.id))}</b></div><span class="wt">${lang()==='zh'?'权重 ':'Weight '}${t.weight}%</span></div>
+      <div>${covBadge(t.coverage)} ${t.exempt_mos?`<span class="pill-na">${lang()==='zh'?'免自然度扣分':'MOS Exempt'}</span>`:""} <span class="muted" style="font-size:11.5px">${t.n_models_tested} ${lang()==='zh'?'模型':'models'} · ${t.n_cases_tested} ${lang()==='zh'?'题':'cases'}</span></div>
+      <div class="desc">${esc(plainDesc(lang()==='zh'?t.desc_zh:t.desc_en))}</div>
+      <div class="how"><b>${lang()==='zh'?'计分：':'Scoring: '}</b>${esc(plainDesc(lang()==='zh'?t.how_zh:t.how_en))}<div style="margin-top:3px;color:var(--pend)">${esc(plainDesc(lang()==='zh'?t.note_zh:t.note_en))}</div></div>
       ${subTags?`<div class="tags">${subTags}</div>`:""}
       <div class="ft">
         <span class="muted">${t.leader?`${lang()==='zh'?'榜首':'Leader'}: <b>${esc(t.leader.project.replace('mlx_',''))}</b> (${fmt(t.leader.score,1)})`:'—'}</span>
-        <button class="linkbtn" onclick="jumpExplorer('${t.id}')">${lang()==='zh'?'查看本赛道 →':'Explore →'}</button>
+        <button class="linkbtn" onclick="jumpExplorer('${t.id}')">${lang()==='zh'?'查看本维度排行 →':'Explore →'}</button>
       </div>
     </div>`;
   }).join("");
@@ -494,8 +521,8 @@ function jumpExplorer(tid) {
   document.getElementById("explorer").scrollIntoView({ behavior:"smooth" });
 }
 function renderExplorer() {
-  document.getElementById("explorer-track-pills").innerHTML = `<span class="muted" style="font-size:12px;font-weight:700">${lang()==='zh'?'按赛道：':'By Track:'}</span>` +
-    TRACKS.map(tid => `<button class="chip" aria-pressed="${state.expMode==='track'&&state.expKey===tid}" onclick="state.expMode='track';state.expKey='${tid}';renderExplorer()">${tid} ${esc(lang()==='zh'?D.track_meta[tid].name_zh:D.track_meta[tid].name_en)}</button>`).join("");
+  document.getElementById("explorer-track-pills").innerHTML = `<span class="muted" style="font-size:12px;font-weight:700">${lang()==='zh'?'按测试维度：':'By Dimension:'}</span>` +
+    TRACKS.map(tid => `<button class="chip" aria-pressed="${state.expMode==='track'&&state.expKey===tid}" onclick="state.expMode='track';state.expKey='${tid}';renderExplorer()">${esc(tn(tid))}</button>`).join("");
   document.getElementById("explorer-metric-pills").innerHTML = `<span class="muted" style="font-size:12px;font-weight:700">${lang()==='zh'?'按单指标：':'By Metric:'}</span>` +
     QUICK_METRICS.map(qm => `<button class="chip" aria-pressed="${state.expMode==='metric'&&state.expKey===qm.key}" onclick="state.expMode='metric';state.expKey='${qm.key}';renderExplorer()">${esc(lang()==='zh'?qm.zh:qm.en)}</button>`).join("");
 
@@ -535,11 +562,11 @@ function renderExplorer() {
   }[tid] || [["cer","CER ↓",pct],["wer","WER ↓",pct],["utmos_v2","UTMOS ↑",v=>fmt(v,2)]];
 
   box.innerHTML = `<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center">
-      <div><h3 style="margin:0">${tid} · ${esc(lang()==='zh'?tm.name_zh:tm.name_en)} <span class="muted" style="font-weight:400">(${tm.weight}%)</span></h3></div>
+      <div><h3 style="margin:0">${esc(tnf(tid))} <span class="muted" style="font-weight:400">(${lang()==='zh'?'权重 ':'weight '}${tm.weight}%)</span></h3></div>
       <div>${covBadge(tm.coverage)}</div>
     </div>
-    <p class="hint" style="margin:6px 0 4px">${esc(lang()==='zh'?tm.desc_zh:tm.desc_en)} <b>${esc(lang()==='zh'?tm.how_zh:tm.how_en)}</b></p>
-    <p style="margin:0 0 10px;font-size:12px;color:var(--pend)">${esc(lang()==='zh'?tm.note_zh:tm.note_en)}</p>
+    <p class="hint" style="margin:6px 0 4px">${esc(plainDesc(lang()==='zh'?tm.desc_zh:tm.desc_en))} <b>${esc(plainDesc(lang()==='zh'?tm.how_zh:tm.how_en))}</b></p>
+    <p style="margin:0 0 10px;font-size:12px;color:var(--pend)">${esc(plainDesc(lang()==='zh'?tm.note_zh:tm.note_en))}</p>
     <div class="scroll"><table><thead><tr><th>#</th><th>Model</th><th class="num">Track Score</th><th class="num">Quality</th><th class="num">Depth</th><th class="num">Subitems</th>
       ${extraCols.map(([,lbl]) => `<th class="num">${lbl}</th>`).join("")}<th class="num">RTF</th><th class="num">Fail</th></tr></thead><tbody>
     ${rows.map(({m,tr},i) => `<tr class="clickable" onclick="openDrawer('${esc(m.project)}','${tid}')">
@@ -552,17 +579,17 @@ function renderExplorer() {
       <td class="num">${fmt(tr.track_metrics?.rtf,2)}</td>
       <td class="num">${tr.n_fails>0?`<span class="pill-bad">${tr.n_fails}</span>`:0}</td>
     </tr>`).join("")}</tbody></table></div>
-    <details style="margin-top:10px"><summary>${lang()==='zh'?`查看 ${tid} 测试题样本（题库共 ${tm.n_cases_bank} 题）`:`Show ${tid} Test Cases (${tm.n_cases_bank} in bank)`}</summary>
+    <details style="margin-top:10px"><summary>${lang()==='zh'?`查看「${tn(tid)}」测试题样本（题库共 ${tm.n_cases_bank} 题）`:`Show "${tn(tid)}" Test Cases (${tm.n_cases_bank} in bank)`}</summary>
       <div class="scroll" style="margin-top:8px"><table><thead><tr><th>Case ID</th><th>Lang</th><th>Subitem</th><th>Split</th><th>Prompt Preview</th></tr></thead><tbody>
       ${(tm.cases||[]).map(c => `<tr><td><code>${esc(c.id)}</code></td><td>${esc(c.lang)}</td><td>${esc(c.subitem||c.emotion||'—')}</td><td><span class="tagmini">${esc(c.split)}</span></td><td style="font-size:12px">${esc(c.preview)}</td></tr>`).join("")}
-      </tbody></table>${tm.cases_truncated?`<div class="muted" style="font-size:11.5px;padding:6px 8px">T0 展示前 12 条（总计 ${tm.n_cases_bank} 题，含私有保留集与 Seed-TTS 公开集）。</div>`:""}</div>
+      </tbody></table>${tm.cases_truncated?`<div class="muted" style="font-size:11.5px;padding:6px 8px">基础朗读展示前 12 条（总计 ${tm.n_cases_bank} 题，含私有保留集与 Seed-TTS 公开集）。</div>`:""}</div>
     </details>`;
 }
 
 function renderScenarios() {
   document.getElementById("scenario-cards").innerHTML = Object.entries(D.scenarios).map(([sid, sc]) => {
     const title = lang()==="zh"?sc.name_zh:sc.name_en;
-    const wt = Object.entries(sc.weights).map(([t,w]) => `${t}:${Math.round(w*100)}%`).join(" · ");
+    const wt = Object.entries(sc.weights).map(([t,w]) => `${tn(t)} ${Math.round(w*100)}%`).join(" · ");
     return `<div class="panel">
       <div style="font-weight:700;font-size:15px">${esc(title)}</div>
       <div class="muted" style="font-size:11.5px;margin-bottom:8px">${esc(wt)} · ${sc.ranking.length} eligible / ${sc.ineligible_count} gated</div>
@@ -623,8 +650,8 @@ function renderPareto() {
 }
 
 function renderPassport() {
-  let html = `<div class="hm-row hm-head"><div style="cursor:default">Model</div>${TRACKS.map(t =>
-    `<div title="${esc(D.track_meta[t].name_zh)}" onclick="jumpExplorer('${t}')">${t}<br><span style="font-weight:400;opacity:.75">${D.weights[t].weight}</span></div>`
+  let html = `<div class="hm-row hm-head"><div style="cursor:default">${lang()==='zh'?'模型':'Model'}</div>${TRACKS.map(t =>
+    `<div title="${esc(tnf(t))}" onclick="jumpExplorer('${t}')" style="line-height:1.15;font-size:10px">${esc(tn(t))}<br><span style="font-weight:400;opacity:.75">${D.weights[t].weight}%</span></div>`
   ).join("")}<div style="cursor:default">CI</div></div>`;
   D.models.forEach(m => {
     html += `<div class="hm-row"><div class="nm" onclick="openDrawer('${esc(m.project)}')"><b>${esc(m.project.replace('mlx_',''))}</b></div>`;
@@ -632,7 +659,7 @@ function renderPassport() {
       const tr = m.passport[t], st = tr.claim_status;
       if (st==="supported" && tr.n_cases>0) {
         const sc = tr.track_score;
-        const tipHtml = `<b>${esc(m.project)} · ${t}</b> (${esc(D.track_meta[t].name_zh)})<br>quality: ${fmt(tr.quality_score,1)} · depth: ${fmt(tr.depth_multiplier,2)}<br>track_score: <b>${fmt(sc,1)}</b> · subitems: ${tr.passed_subitems}/${tr.taxonomy_size}`;
+        const tipHtml = `<b>${esc(m.project)} · ${esc(tn(t))}</b><br>${lang()==='zh'?'质量':'quality'}: ${fmt(tr.quality_score,1)} · ${lang()==='zh'?'深度':'depth'}: ${fmt(tr.depth_multiplier,2)}<br>${lang()==='zh'?'得分':'score'}: <b>${fmt(sc,1)}</b> · ${lang()==='zh'?'子项':'subitems'}: ${tr.passed_subitems}/${tr.taxonomy_size}`;
         html += `<div class="c ${sc>=62?'hot':''}" style="--p:${Math.round(sc)}%" data-tip="${esc(tipHtml)}" onclick="openDrawer('${esc(m.project)}','${t}')">${Math.round(sc)}</div>`;
       } else if (st==="port_gap") html += `<div class="c gap" onclick="openDrawer('${esc(m.project)}','${t}')" title="port_gap (NA)">gap</div>`;
       else if (st==="unverified") html += `<div class="c unv" onclick="openDrawer('${esc(m.project)}','${t}')" title="unverified (NA)">?</div>`;
@@ -646,7 +673,7 @@ function renderPassport() {
 
 function renderDiagnostics() {
   const t10 = D.t10_drift_fix || [];
-  document.getElementById("t10-diag").innerHTML = `<h3>${lang()==='zh'?'T10 长文漂移修复与放开上限补跑':'T10 Drift Fix & Uncapped Rerun'}</h3>
+  document.getElementById("t10-diag").innerHTML = `<h3>${lang()==='zh'?'长文漂移修复与放开上限补跑':'Long-Form Drift Fix & Uncapped Rerun'}</h3>
     <div class="muted" style="font-size:12px;margin-bottom:8px">${lang()==='zh'?'修复 WavLMSim 路径缓存碰撞并放开 Higgs / MOSS-8B 默认 token 上限。':'Fixed WavLMSim path-cache collision and uncapped Higgs / MOSS-8B token limits.'}</div>
     <div class="scroll"><table><thead><tr><th>Model</th><th>Case</th><th class="num">Dur(s)</th><th class="num">Old</th><th class="num">True</th><th class="num">SimMean</th></tr></thead><tbody>
     ${t10.map(r => {const chg=Math.abs((r.old_drift??0)-(r.new_drift??0))>0.001;return `<tr><td>${esc(r.project.replace('mlx_',''))}</td><td style="font-size:11.5px">${esc(r.case_id.replace('t10_long_',''))}</td><td class="num">${fmt(r.dur,1)}${r.truncated?' <span class="pill-bad">trunc</span>':''}</td><td class="num ${chg?'neg':'muted'}">${fmt(r.old_drift,3)}</td><td class="num ${chg?'pos':''}"><b>${fmt(r.new_drift,3)}</b></td><td class="num">${fmt(r.sim_mean,3)}</td></tr>`;}).join("")}
@@ -681,8 +708,8 @@ function openDrawer(project, focusTrack) {
       <div><b>${fmt(m.capability_index,2)}</b><span>CI [${fmt(m.ci_low,1)}, ${fmt(m.ci_high,1)}]</span></div>
       <div><b>${fmt(m.core_quality,2)}</b><span>CQ (±${fmt(m.take_std_cq,2)})</span></div>
       <div><b>${fmt(m.claim_fidelity,2)}</b><span>Claim Fidelity</span></div>
-      <div><b>${fmt(ms.cer_zh!==null?ms.cer_zh*100:null,1)}%</b><span>T0 ZH CER</span></div>
-      <div><b>${fmt(ms.wer_en!==null?ms.wer_en*100:null,1)}%</b><span>T0 EN WER</span></div>
+      <div><b>${fmt(ms.cer_zh!==null?ms.cer_zh*100:null,1)}%</b><span>${lang()==='zh'?'中文错字率 CER':'ZH CER'}</span></div>
+      <div><b>${fmt(ms.wer_en!==null?ms.wer_en*100:null,1)}%</b><span>${lang()==='zh'?'英文错词率 WER':'EN WER'}</span></div>
       <div><b>${fmt(ms.utmos_v2,2)}</b><span>UTMOSv2</span></div>
       <div><b>${fmt(ms.audiobox_pq,2)}</b><span>Audiobox PQ</span></div>
       <div><b>${fmt(ms.rtf_p50,3)}×</b><span>RTF p50</span></div>
@@ -690,8 +717,8 @@ function openDrawer(project, focusTrack) {
       <div><b>${m.catastrophic_count||0}</b><span>Catastrophic</span></div>
     </div>
     <div class="muted" style="font-size:12px;margin-bottom:10px">
-      SpeechJudge-GRM Δ vs qwen3_tts: EN <b>${sj.delta_en!==undefined?(sj.delta_en>0?'+':'')+fmt(sj.delta_en,2):'—'}</b> · ZH <b>${sj.delta_zh!==undefined?(sj.delta_zh>0?'+':'')+fmt(sj.delta_zh,2):'—'}</b>
-      · port_gap: <code>${(m.port_gap_tracks||[]).join(', ')||'none'}</code> · unverified: <code>${(m.unverified_tracks||[]).join(', ')||'none'}</code>
+      ${lang()==='zh'?'拟真裁判 Δ（相对 qwen3_tts）：英文':'Naturalness Judge Δ (vs qwen3_tts): EN'} <b>${sj.delta_en!==undefined?(sj.delta_en>0?'+':'')+fmt(sj.delta_en,2):'—'}</b> · ${lang()==='zh'?'中文':'ZH'} <b>${sj.delta_zh!==undefined?(sj.delta_zh>0?'+':'')+fmt(sj.delta_zh,2):'—'}</b>
+      · ${lang()==='zh'?'移植待补':'port_gap'}: <code>${(m.port_gap_tracks||[]).map(tn).join(', ')||'无'}</code> · ${lang()==='zh'?'官方待核实':'unverified'}: <code>${(m.unverified_tracks||[]).map(tn).join(', ')||'无'}</code>
     </div>
     <div class="scroll"><table><thead><tr><th>Track</th><th>Status</th><th class="num">Score</th><th class="num">Q × D</th><th class="num">Cases/Fail</th><th>Key Metrics &amp; Subitems</th></tr></thead><tbody>
     ${TRACKS.map(tid => {
@@ -713,7 +740,7 @@ function openDrawer(project, focusTrack) {
         `<span class="tagmini">${esc(s)}${sm.wavlm_sim!==undefined?` ${fmt(sm.wavlm_sim,2)}`:(sm.emotion_acc!==undefined?` ${Math.round(sm.emotion_acc*100)}%`:(sm.event_presence_dual_judge!==undefined?` ${Math.round(sm.event_presence_dual_judge*100)}%`:(sm.duration_sec!==undefined?` ${Math.round(sm.duration_sec)}s`:'')))}</span>`
       ).join(" ");
       return `<tr ${focusTrack===tid?'style="background:var(--soft)"':''}>
-        <td><b>${tid}</b> <span class="muted">${esc(lang()==='zh'?tm.name_zh:tm.name_en)}</span></td>
+        <td><b>${esc(tn(tid))}</b></td>
         <td><span class="${tr.claim_status==='supported'?'pill-ok':tr.claim_status==='port_gap'?'pill-warn':'pill-na'}">${esc(tr.claim_status)}</span></td>
         <td class="num"><b>${tr.n_cases>0?fmt(tr.track_score,1):'—'}</b></td>
         <td class="num muted">${tr.n_cases>0?`${fmt(tr.quality_score,1)} × ${fmt(tr.depth_multiplier,2)}`:'—'}</td>
