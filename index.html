@@ -33,67 +33,86 @@
 }
 * { box-sizing:border-box; }
 body { margin:0; background:var(--bg); color:var(--ink); font:14.5px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC","Segoe UI",sans-serif; }
-main { max-width:1280px; margin:0 auto; padding:22px 18px 64px; }
+main { max-width:1320px; margin:0 auto; padding:22px 18px 72px; }
 html[lang="zh-CN"] .en { display:none !important; }
 html:not([lang="zh-CN"]) .zh { display:none !important; }
-nav.top { display:flex; gap:8px; flex-wrap:wrap; align-items:center; border-bottom:1px solid var(--line); margin:0 0 20px; padding-bottom:10px; }
-nav.top b { font-size:15px; margin-right:8px; }
-nav.top a { color:var(--muted); text-decoration:none; padding:4px 10px; border-radius:8px; font-size:13.5px; }
+a { color:var(--accent); }
+nav.top { position:sticky; top:0; z-index:30; background:var(--bg); display:flex; gap:4px; flex-wrap:wrap; align-items:center; border-bottom:1px solid var(--line); margin:-6px 0 18px; padding:10px 0; }
+nav.top b { font-size:15px; margin-right:6px; }
+nav.top a { color:var(--muted); text-decoration:none; padding:4px 9px; border-radius:8px; font-size:13px; white-space:nowrap; }
 nav.top a:hover { color:var(--accent); background:var(--soft); }
-.sw-group { margin-left:auto; display:flex; gap:8px; align-items:center; }
+.sw-group { margin-left:auto; display:flex; gap:6px; align-items:center; }
 .seg { display:inline-flex; border:1px solid var(--line); border-radius:8px; overflow:hidden; background:var(--panel); }
-.seg button { font:inherit; font-size:12.5px; font-weight:600; border:0; background:transparent; color:var(--muted); padding:4px 10px; cursor:pointer; }
+.seg button { font:inherit; font-size:12.5px; font-weight:600; border:0; background:transparent; color:var(--muted); padding:4px 10px; cursor:pointer; white-space:nowrap; }
 .seg button + button { border-left:1px solid var(--line); }
 .seg button[aria-pressed="true"] { background:var(--accent); color:var(--panel); }
 .hero { padding:24px 26px; border:1px solid var(--line); border-radius:16px; background:linear-gradient(135deg, var(--soft), var(--panel) 65%); }
-.hero h1 { font-size:30px; margin:0 0 8px; letter-spacing:-.015em; }
-.hero p { color:var(--muted); margin:0 0 12px; max-width:860px; }
+.hero h1 { font-size:29px; margin:0 0 8px; letter-spacing:-.015em; }
+.hero p { color:var(--muted); margin:0 0 12px; max-width:920px; }
 .stats { display:flex; gap:10px; flex-wrap:wrap; margin-top:12px; }
-.stats div { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:8px 14px; min-width:110px; }
-.stats b { display:block; font-size:21px; line-height:1.2; font-variant-numeric:tabular-nums; color:var(--accent); }
-.stats span { color:var(--muted); font-size:12px; }
+.stats div { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:8px 13px; min-width:108px; }
+.stats b { display:block; font-size:20px; line-height:1.2; font-variant-numeric:tabular-nums; color:var(--accent); }
+.stats span { color:var(--muted); font-size:11.5px; }
 .warnbox { margin-top:14px; padding:10px 14px; border-radius:10px; border:1px solid var(--pend); background:var(--pend-bg); color:var(--pend); font-size:12.5px; line-height:1.5; }
-.sec { margin:38px 0 0; }
+.sec { margin:42px 0 0; scroll-margin-top:64px; }
 .eyebrow { color:var(--accent); font-size:11.5px; font-weight:700; letter-spacing:.08em; text-transform:uppercase; }
 h2 { font-size:22px; margin:2px 0 6px; }
-.hint { color:var(--muted); font-size:13px; margin:0 0 12px; }
+h3 { font-size:16px; margin:0 0 8px; }
+.hint { color:var(--muted); font-size:13px; margin:0 0 12px; max-width:920px; }
 .controls { display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin:10px 0 12px; }
 input[type=search], select { font:inherit; font-size:13.5px; padding:6px 10px; border:1px solid var(--line); border-radius:8px; background:var(--panel); color:var(--ink); }
-.chip { border:1px solid var(--line); background:var(--panel); color:var(--ink); border-radius:999px; padding:3px 11px; font-size:12.5px; cursor:pointer; }
+.chip { border:1px solid var(--line); background:var(--panel); color:var(--ink); border-radius:999px; padding:3px 10px; font-size:12px; cursor:pointer; white-space:nowrap; }
+.chip:hover { border-color:var(--accent); color:var(--accent); }
 .chip[aria-pressed="true"] { background:var(--accent); color:var(--panel); border-color:transparent; font-weight:600; }
 .panel { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:14px 16px; }
 .scroll { overflow-x:auto; border:1px solid var(--line); border-radius:12px; background:var(--panel); }
 table { border-collapse:collapse; width:100%; }
-th, td { padding:7px 9px; border-bottom:1px solid var(--line); text-align:left; vertical-align:middle; font-size:13px; }
-thead th { font-size:12px; color:var(--muted); font-weight:600; white-space:nowrap; background:var(--panel); position:sticky; top:0; z-index:2; }
+th, td { padding:7px 9px; border-bottom:1px solid var(--line); text-align:left; vertical-align:middle; font-size:12.8px; }
+thead th { font-size:11.8px; color:var(--muted); font-weight:600; white-space:nowrap; background:var(--panel); position:sticky; top:0; z-index:2; }
 tbody tr:last-child td { border-bottom:0; }
-tbody tr:hover { background:color-mix(in oklab, var(--soft) 60%, transparent); }
+tbody tr:hover { background:color-mix(in oklab, var(--soft) 65%, transparent); }
+tbody tr.clickable { cursor:pointer; }
 th.sortable { cursor:pointer; user-select:none; }
 th.sortable.on { color:var(--accent); }
 th.num, td.num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
-.tier-tag { display:inline-block; font-size:11px; font-weight:700; padding:1px 6px; border-radius:5px; border:1px solid var(--line); text-transform:uppercase; }
+.tier-tag { display:inline-block; font-size:10.5px; font-weight:700; padding:1px 6px; border-radius:5px; border:1px solid var(--line); text-transform:uppercase; }
 .t-tiny { color:var(--s3); border-color:var(--s3); }
 .t-small { color:var(--s1); border-color:var(--s1); }
 .t-medium { color:var(--s4); border-color:var(--s4); }
 .t-large { color:var(--s2); border-color:var(--s2); }
-.pill-warn { display:inline-block; padding:1px 6px; border-radius:999px; font-size:11.5px; background:var(--pend-bg); color:var(--pend); font-weight:600; }
-.pill-bad { display:inline-block; padding:1px 6px; border-radius:999px; font-size:11.5px; background:var(--miss-bg); color:var(--miss); font-weight:600; }
-.pill-ok { display:inline-block; padding:1px 6px; border-radius:999px; font-size:11.5px; background:var(--soft); color:var(--good); font-weight:600; }
+.pill-warn { display:inline-block; padding:1px 6px; border-radius:999px; font-size:11px; background:var(--pend-bg); color:var(--pend); font-weight:600; white-space:nowrap; }
+.pill-bad { display:inline-block; padding:1px 6px; border-radius:999px; font-size:11px; background:var(--miss-bg); color:var(--miss); font-weight:600; white-space:nowrap; }
+.pill-ok { display:inline-block; padding:1px 6px; border-radius:999px; font-size:11px; background:var(--soft); color:var(--good); font-weight:600; white-space:nowrap; }
+.pill-na { display:inline-block; padding:1px 6px; border-radius:999px; font-size:11px; border:1px solid var(--line); color:var(--muted); white-space:nowrap; }
 .pos { color:var(--good); font-weight:600; }
 .neg { color:var(--bad); font-weight:600; }
 .muted { color:var(--muted); }
+.linkbtn { background:none; border:0; padding:0; font:inherit; color:var(--accent); cursor:pointer; font-weight:600; text-align:left; }
+.linkbtn:hover { text-decoration:underline; }
 .cards { display:grid; gap:12px; grid-template-columns:repeat(auto-fill, minmax(310px, 1fr)); }
-.lr { display:grid; grid-template-columns:22px minmax(0,1fr) 86px 46px; gap:8px; align-items:center; padding:4px 0; font-size:12.5px; }
+.guide-grid { display:grid; gap:12px; grid-template-columns:repeat(auto-fill, minmax(360px, 1fr)); }
+.tcard { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:13px 15px; display:flex; flex-direction:column; gap:6px; }
+.tcard .th { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.tcard .tid { font-weight:800; color:var(--accent); font-size:14px; }
+.tcard .wt { font-size:11.5px; color:var(--muted); font-variant-numeric:tabular-nums; }
+.tcard .desc { font-size:12.8px; color:var(--ink); }
+.tcard .how { font-size:12px; color:var(--muted); border-top:1px dashed var(--line); padding-top:6px; }
+.tcard .tags { display:flex; flex-wrap:wrap; gap:4px; margin-top:2px; }
+.tcard .ft { display:flex; justify-content:space-between; align-items:center; margin-top:auto; padding-top:6px; font-size:12px; border-top:1px solid var(--line); }
+.tagmini { font-size:10.5px; padding:1px 5px; border-radius:4px; border:1px solid var(--line); color:var(--muted); }
+.lr { display:grid; grid-template-columns:24px minmax(0,1fr) 92px 48px; gap:8px; align-items:center; padding:4px 0; font-size:12.5px; }
 .lr .pk { width:20px; height:20px; border-radius:50%; display:grid; place-items:center; font-size:11px; font-weight:700; background:var(--soft); color:var(--accent); }
 .lr:first-child .pk { background:var(--accent); color:var(--panel); }
 .barbg { height:6px; border-radius:3px; background:var(--line); overflow:hidden; }
 .barbg i { display:block; height:100%; background:var(--accent); border-radius:3px; }
 .hmwrap { overflow-x:auto; border:1px solid var(--line); border-radius:12px; background:var(--panel); padding:10px; }
-.hm { min-width:1060px; }
-.hm-row { display:grid; grid-template-columns:190px repeat(17, minmax(0,1fr)) 54px; gap:2px; margin-bottom:2px; align-items:stretch; }
-.hm-head div { font-size:10.5px; color:var(--muted); font-weight:600; text-align:center; padding:2px; }
-.hm .nm { display:flex; align-items:center; gap:5px; font-size:12px; padding:0 4px; overflow:hidden; white-space:nowrap; }
+.hm { min-width:1080px; }
+.hm-row { display:grid; grid-template-columns:195px repeat(17, minmax(0,1fr)) 54px; gap:2px; margin-bottom:2px; align-items:stretch; }
+.hm-head div { font-size:10.5px; color:var(--muted); font-weight:600; text-align:center; padding:2px; cursor:pointer; }
+.hm-head div:hover { color:var(--accent); }
+.hm .nm { display:flex; align-items:center; gap:5px; font-size:12px; padding:0 4px; overflow:hidden; white-space:nowrap; cursor:pointer; }
 .hm .nm b { overflow:hidden; text-overflow:ellipsis; font-weight:600; }
+.hm .nm:hover b { color:var(--accent); }
 .hm .c { height:26px; display:grid; place-items:center; border-radius:4px; font-size:10.5px; font-variant-numeric:tabular-nums;
   background:color-mix(in oklab, var(--accent) var(--p, 0%), var(--panel)); color:var(--ink); cursor:pointer; }
 .hm .c.hot { color:var(--panel); font-weight:600; }
@@ -104,21 +123,35 @@ th.num, td.num { text-align:right; font-variant-numeric:tabular-nums; white-spac
 .hm .ci { display:grid; place-items:center; font-size:12px; font-weight:700; font-variant-numeric:tabular-nums; }
 .legend { display:flex; gap:14px; flex-wrap:wrap; font-size:12px; color:var(--muted); margin-top:8px; }
 .sw { display:inline-block; width:13px; height:11px; border-radius:3px; margin-right:4px; vertical-align:-1px; border:1px solid var(--line); }
-.tip { position:fixed; z-index:60; display:none; max-width:320px; background:var(--panel); color:var(--ink); border:1px solid var(--line); border-radius:10px; padding:8px 11px; font-size:12.5px; line-height:1.45; box-shadow:0 8px 24px rgba(0,0,0,.22); pointer-events:none; }
+.tip { position:fixed; z-index:80; display:none; max-width:340px; background:var(--panel); color:var(--ink); border:1px solid var(--line); border-radius:10px; padding:8px 11px; font-size:12.5px; line-height:1.45; box-shadow:0 8px 24px rgba(0,0,0,.22); pointer-events:none; }
 .two-col { display:grid; gap:14px; grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
-@media (max-width:900px) { .two-col { grid-template-columns:minmax(0,1fr); } }
+@media (max-width:920px) { .two-col { grid-template-columns:minmax(0,1fr); } .guide-grid { grid-template-columns:minmax(0,1fr); } }
+details summary { cursor:pointer; color:var(--accent); font-weight:600; font-size:13.5px; }
+/* Model Detail Drawer */
+.drawer-bg { position:fixed; inset:0; background:rgba(0,0,0,.42); z-index:70; display:none; justify-content:flex-end; }
+.drawer-bg.open { display:flex; }
+.drawer { width:min(940px, 96vw); height:100vh; overflow-y:auto; background:var(--bg); border-left:1px solid var(--line); padding:20px 22px 48px; box-shadow:-8px 0 32px rgba(0,0,0,.25); }
+.drawer-head { display:flex; justify-content:space-between; align-items:flex-start; gap:12px; border-bottom:1px solid var(--line); padding-bottom:12px; margin-bottom:14px; }
+.closebtn { border:1px solid var(--line); background:var(--panel); color:var(--ink); border-radius:8px; padding:4px 10px; cursor:pointer; font-size:14px; font-weight:700; }
+.closebtn:hover { border-color:var(--accent); color:var(--accent); }
+.kpi-strip { display:flex; gap:8px; flex-wrap:wrap; margin:10px 0 14px; }
+.kpi-strip div { background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:7px 11px; min-width:92px; }
+.kpi-strip b { display:block; font-size:16px; color:var(--accent); font-variant-numeric:tabular-nums; }
+.kpi-strip span { font-size:11px; color:var(--muted); }
 footer { margin-top:44px; color:var(--muted); font-size:12px; border-top:1px solid var(--line); padding-top:12px; }
 </style>
 </head>
 <body>
 <main>
   <nav class="top">
-    <b>MLX TTS Benchmark v3</b>
+    <b>MLX TTS v3.1</b>
     <a href="#leaderboard"><span class="zh">总榜</span><span class="en">Leaderboard</span></a>
+    <a href="#track-guide"><span class="zh">测试项说明</span><span class="en">Track Guide</span></a>
+    <a href="#explorer"><span class="zh">分维度浏览</span><span class="en">Explorer</span></a>
     <a href="#scenarios"><span class="zh">场景榜</span><span class="en">Scenarios</span></a>
-    <a href="#pareto"><span class="zh">帕累托前沿</span><span class="en">Pareto</span></a>
+    <a href="#pareto"><span class="zh">帕累托</span><span class="en">Pareto</span></a>
     <a href="#passport"><span class="zh">能力护照</span><span class="en">Passport</span></a>
-    <a href="#diagnostics"><span class="zh">长文与裁判诊断</span><span class="en">Diagnostics</span></a>
+    <a href="#diagnostics"><span class="zh">诊断</span><span class="en">Diagnostics</span></a>
     <a href="docs/methodology_v3.md"><span class="zh">方法论</span><span class="en">Methodology</span></a>
     <a href="v2/index.html" style="font-weight:600;color:var(--accent)"><span class="zh">v2 归档 →</span><span class="en">v2 Archive →</span></a>
     <div class="sw-group">
@@ -134,13 +167,10 @@ footer { margin-top:44px; color:var(--muted); font-size:12px; border-top:1px sol
   </nav>
 
   <section class="hero">
-    <h1>
-      <span class="zh">MLX TTS 本地横评 v3.1（3-Take）</span>
-      <span class="en">MLX TTS Local Benchmark v3.1 (3-Take)</span>
-    </h1>
+    <h1><span class="zh">MLX TTS 本地横评 v3.1（3-Take）</span><span class="en">MLX TTS Local Benchmark v3.1 (3-Take)</span></h1>
     <p>
-      <span class="zh">从"基础题平均分"升级为 <b>能力指数 CI × Core 质量 CQ × 部署画像</b> 三维评测：17 条能力赛道（质量 × 深度）、固定 HELM 锚点、跨家族双审（WeMM-Video + Qwen-Audio-3.1-Jev）、纯 MLX 移植 SpeechJudge-GRM 锚点消偏。</span>
-      <span class="en">Three-dimensional evaluation replacing basic-only averages: <b>Capability Index (CI) × Core Quality (CQ) × Deployment Profile</b> across 17 tracks (quality × depth), fixed HELM anchors, cross-family dual judge (WeMM-Video + Qwen-Audio-3.1-Jev), and swap-averaged SpeechJudge-GRM-MLX-8bit.</span>
+      <span class="zh">从“基础题平均分”升级为 <b>能力指数 CI × Core 质量 CQ × 部署画像</b> 三维评测：17 条能力赛道（质量 × 深度）、3 组独立种子（<code>42/1042/2042</code>）、分层 bootstrap 95% CI 与重叠并列组。<b>点击任意模型可展开全部 17 项能力明细与原始指标。</b></span>
+      <span class="en">Three-dimensional evaluation: <b>Capability Index (CI) × Core Quality (CQ) × Deployment Profile</b> across 17 tracks (quality × depth), 3 seeds (<code>42/1042/2042</code>), stratified bootstrap 95% CIs and overlap ties. <b>Click any model for full 17-track raw metrics.</b></span>
     </p>
     <div class="stats" id="hero-stats"></div>
     <div class="warnbox" id="caveat-banner"></div>
@@ -148,51 +178,76 @@ footer { margin-top:44px; color:var(--muted); font-size:12px; border-top:1px sol
 
   <section class="sec" id="leaderboard">
     <div class="eyebrow">01 · HEADLINE</div>
-    <h2><span class="zh">三维总榜（34 模型）</span><span class="en">Headline Leaderboard (34 Models)</span></h2>
+    <h2><span class="zh">三维总榜（34 模型 · 可切换指标视图）</span><span class="en">Headline Leaderboard (34 Models · Column Views)</span></h2>
     <p class="hint">
-      <span class="zh">点击表头排序。CI = Σ w·(质量×深度)，不支持赛道记 0；CQ 仅用全员必测 T0。Dead-Air 为相对活跃音量 -30.5 dB 下开头静音 &gt; 0.8s 计数；Ultra-Quiet 为峰值 &lt; 0.08 或 P95 RMS &lt; 0.015。</span>
-      <span class="en">Click headers to sort. CI = Σ w·(quality × depth); unsupported tracks = 0. CQ uses T0 only. Dead-Air counts leading silence &gt; 0.8s at -30.5 dB below active speech; Ultra-Quiet flags peak &lt; 0.08 or P95 RMS &lt; 0.015.</span>
+      <span class="zh">点击表头排序，点击任意行弹出该模型的完整 17 赛道档案卡。支持切换「总览 / 核心音质与语音 / 专项能力实测」三组维度列。</span>
+      <span class="en">Click headers to sort; click any row to open the full 17-track model drawer. Switch between Overview, Core &amp; Speech, and Specialty metric views.</span>
     </p>
     <div class="controls">
+      <div class="seg" role="group" id="lb-view-tabs">
+        <button data-view="overview" aria-pressed="true" onclick="setLbView('overview')"><span class="zh">总览</span><span class="en">Overview</span></button>
+        <button data-view="core" aria-pressed="false" onclick="setLbView('core')"><span class="zh">核心音质与语音</span><span class="en">Core &amp; Speech</span></button>
+        <button data-view="specialty" aria-pressed="false" onclick="setLbView('specialty')"><span class="zh">专项能力实测</span><span class="en">Specialty Metrics</span></button>
+      </div>
       <input type="search" id="lb-search" placeholder="Search model / 搜索模型…" oninput="renderLeaderboard()">
       <span id="tier-chips"></span>
     </div>
     <div class="scroll"><table id="lb-table"></table></div>
   </section>
 
-  <section class="sec" id="scenarios">
-    <div class="eyebrow">02 · SCENARIO FIT</div>
-    <h2><span class="zh">场景适配榜（门槛 + 专属加权）</span><span class="en">Scenario Fit Boards</span></h2>
+  <section class="sec" id="track-guide">
+    <div class="eyebrow">02 · TRACK GUIDE</div>
+    <h2><span class="zh">17 个测试项说明（测什么 · 怎么打分 · 已知代理边界）</span><span class="en">All 17 Test Tracks Explained</span></h2>
     <p class="hint">
-      <span class="zh">每个场景设有必需赛道/语种门槛与专属权重，直接回答“我要做某类产品该选谁”。</span>
-      <span class="en">Each scenario enforces hard capability/language gates plus task-specific track weights.</span>
+      <span class="zh">每条赛道总分 <code>s = 质量分 × (0.6 + 0.4 × 深度比例)</code>；总榜 <code>CI = Σ (w / 100) × s</code>（总权重 = 100）。标为「仅基础代理」的赛道目前先用可懂度/速度代理，尚未接入专职分类器，均在此透明披露。</span>
+      <span class="en">Track score: <code>s = quality × (0.6 + 0.4 × depth_ratio)</code>; <code>CI = Σ (w / 100) × s</code> (weights sum to 100). Tracks marked "Proxy Only" currently use intelligibility/RTF proxies until dedicated classifiers are wired.</span>
     </p>
+    <div class="controls" id="guide-filters"></div>
+    <div class="guide-grid" id="track-guide-grid"></div>
+    <details class="panel" style="margin-top:14px">
+      <summary><span class="zh">展开全部 31 项固定 HELM 锚点参考表（ceiling 天花板 / floor 地板）</span><span class="en">Show All 31 Fixed HELM Anchors (ceiling / floor)</span></summary>
+      <div class="scroll" style="margin-top:10px"><table id="anchor-table"></table></div>
+    </details>
+  </section>
+
+  <section class="sec" id="explorer">
+    <div class="eyebrow">03 · DIMENSION EXPLORER</div>
+    <h2><span class="zh">分维度赛道浏览器（逐赛道 / 逐单项指标对比）</span><span class="en">Track &amp; Single-Metric Explorer</span></h2>
+    <p class="hint">
+      <span class="zh">选择任意赛道（T0–T16）或单个原始指标，查看全部参评模型排行、原始指标明细、子项得分与测试题示例（私有保留题仅展示元信息防泄漏）。</span>
+      <span class="en">Pick any track (T0–T16) or single objective metric to inspect full model rankings, raw breakdowns, subitems, and representative cases.</span>
+    </p>
+    <div class="controls" id="explorer-track-pills"></div>
+    <div class="controls" id="explorer-metric-pills"></div>
+    <div class="panel" id="explorer-content"></div>
+  </section>
+
+  <section class="sec" id="scenarios">
+    <div class="eyebrow">04 · SCENARIO FIT</div>
+    <h2><span class="zh">场景适配榜（门槛 + 专属加权）</span><span class="en">Scenario Fit Boards</span></h2>
+    <p class="hint"><span class="zh">点击模型名查看完整 17 项档案卡。</span><span class="en">Click any model name to open its full 17-track card.</span></p>
     <div class="cards" id="scenario-cards"></div>
   </section>
 
   <section class="sec" id="pareto">
-    <div class="eyebrow">03 · DEPLOYMENT</div>
+    <div class="eyebrow">05 · DEPLOYMENT</div>
     <h2><span class="zh">体量分级帕累托前沿（RTF p50 vs 得分）</span><span class="en">Pareto Frontier by Size Tier</span></h2>
     <div class="controls">
-      <div class="seg" role="group">
-        <button id="px-cq" aria-pressed="true" onclick="setParetoY('core_quality')">CQ</button>
-        <button id="px-ci" aria-pressed="false" onclick="setParetoY('capability_index')">CI</button>
+      <div class="seg" role="group" id="pareto-tabs">
+        <button data-y="core_quality" aria-pressed="true" onclick="setParetoY('core_quality')">CQ</button>
+        <button data-y="capability_index" aria-pressed="false" onclick="setParetoY('capability_index')">CI</button>
+        <button data-y="utmos_v2" aria-pressed="false" onclick="setParetoY('utmos_v2')">UTMOSv2</button>
+        <button data-y="audiobox_pq" aria-pressed="false" onclick="setParetoY('audiobox_pq')">Audiobox PQ</button>
       </div>
-      <span class="hint" style="margin:0">
-        <span class="zh">越靠左上越好（低 RTF 更快 + 高分）。实心描边点位于同体量非支配前沿。</span>
-        <span class="en">Top-left is better (lower RTF + higher score). Highlighted rings mark tier Pareto-optimal models.</span>
-      </span>
+      <span class="hint" style="margin:0"><span class="zh">越靠左上越好（更快 + 更高分），粗描边为同体量前沿。</span><span class="en">Top-left is better; outlined rings mark tier Pareto frontiers.</span></span>
     </div>
     <div class="panel" id="pareto-box" style="overflow-x:auto"></div>
   </section>
 
   <section class="sec" id="passport">
-    <div class="eyebrow">04 · PASSPORT</div>
+    <div class="eyebrow">06 · PASSPORT</div>
     <h2><span class="zh">34 × 17 能力护照矩阵</span><span class="en">34 × 17 Capability Passport Matrix</span></h2>
-    <p class="hint">
-      <span class="zh">悬停单元格查看声明状态、质量分、深度系数、通过子项数与失败数。</span>
-      <span class="en">Hover any cell for claim status, quality score, depth multiplier, passed subitems, and fails.</span>
-    </p>
+    <p class="hint"><span class="zh">点击表头 T0–T16 跳转该赛道浏览器；点击任意单元格打开该模型 17 项完整档案卡。</span><span class="en">Click track headers to open the Explorer; click any cell to open that model's full drawer.</span></p>
     <div class="hmwrap"><div class="hm" id="passport-hm"></div></div>
     <div class="legend">
       <span><i class="sw" style="background:color-mix(in oklab, var(--accent) 75%, var(--panel))"></i>supported</span>
@@ -203,8 +258,8 @@ footer { margin-top:44px; color:var(--muted); font-size:12px; border-top:1px sol
   </section>
 
   <section class="sec" id="diagnostics">
-    <div class="eyebrow">05 · DIAGNOSTICS</div>
-    <h2><span class="zh">T10 长文漂移修复 &amp; 死静音阴影对比 &amp; SpeechJudge-GRM 锚点</span><span class="en">T10 Drift Fix, Dead-Air Shadow Impact &amp; SpeechJudge Anchor</span></h2>
+    <div class="eyebrow">07 · DIAGNOSTICS</div>
+    <h2><span class="zh">长文漂移修复、死静音与三审裁判诊断</span><span class="en">Long-Form Drift, Dead-Air &amp; Judge Diagnostics</span></h2>
     <div class="two-col">
       <div class="panel" id="t10-diag"></div>
       <div class="panel" id="sj-diag"></div>
@@ -214,239 +269,375 @@ footer { margin-top:44px; color:var(--muted); font-size:12px; border-top:1px sol
 
   <footer id="footer-meta"></footer>
 </main>
+
+<div class="drawer-bg" id="drawer-bg" onclick="if(event.target===this)closeDrawer()">
+  <div class="drawer" id="drawer-body"></div>
+</div>
 <div class="tip" id="tip"></div>
 <script src="site_data_v3.js"></script>
 <script>
 const D = window.SITE_V3;
 const TRACKS = Object.keys(D.weights).sort((a,b) => parseInt(a.slice(1)) - parseInt(b.slice(1)));
 const TIERS = ["all", "tiny", "small", "medium", "large"];
-const TIER_COLOR = { tiny: "var(--s3)", small: "var(--s1)", medium: "var(--s4)", large: "var(--s2)" };
-let state = { sortKey: "capability_index", sortDir: -1, tier: "all", paretoY: "core_quality" };
+const TIER_COLOR = { tiny:"var(--s3)", small:"var(--s1)", medium:"var(--s4)", large:"var(--s2)" };
+const QUICK_METRICS = [
+  { key:"cer_zh", zh:"T0 中文 CER ↓", en:"T0 ZH CER ↓", dir:"asc", fmt:v=>pct(v), unit:"%" },
+  { key:"wer_en", zh:"T0 英文 WER ↓", en:"T0 EN WER ↓", dir:"asc", fmt:v=>pct(v), unit:"%" },
+  { key:"mer_cs", zh:"T0 混读 MER ↓", en:"T0 CS MER ↓", dir:"asc", fmt:v=>pct(v), unit:"%" },
+  { key:"utmos_v2", zh:"UTMOSv2 自然度 ↑", en:"UTMOSv2 ↑", dir:"desc", fmt:v=>fmt(v,2) },
+  { key:"audiobox_pq", zh:"Audiobox PQ ↑", en:"Audiobox PQ ↑", dir:"desc", fmt:v=>fmt(v,2) },
+  { key:"audiobox_ce", zh:"Audiobox CE ↑", en:"Audiobox CE ↑", dir:"desc", fmt:v=>fmt(v,2) },
+  { key:"wavlm_sim_t1", zh:"T1 克隆 WavLM ↑", en:"T1 WavLM SIM ↑", dir:"desc", fmt:v=>fmt(v,3) },
+  { key:"wavlm_sim_t2", zh:"T2 跨语种 WavLM ↑", en:"T2 X-Ling SIM ↑", dir:"desc", fmt:v=>fmt(v,3) },
+  { key:"emo_acc_t7", zh:"T7 情绪准确率 ↑", en:"T7 Emotion Acc ↑", dir:"desc", fmt:v=>pct(v) },
+  { key:"event_dual_t8", zh:"T8 副语言存在率 ↑", en:"T8 Event Dual ↑", dir:"desc", fmt:v=>pct(v) },
+  { key:"t10_sim_mean", zh:"T10 长文音色均值 ↑", en:"T10 SimMean ↑", dir:"desc", fmt:v=>fmt(v,3) },
+  { key:"rtf_p50", zh:"RTF p50 速度 ↓", en:"RTF p50 ↓", dir:"asc", fmt:v=>fmt(v,3)+"×" },
+  { key:"dead_rel", zh:"开头死静音次数 ↓", en:"Dead-Air Count ↓", dir:"asc", fmt:v=>String(v) },
+  { key:"sj_en", zh:"SpeechJudge EN Δ ↑", en:"SJ EN Δ ↑", dir:"desc", fmt:v=>(v>0?"+":"")+fmt(v,2) },
+  { key:"sj_zh", zh:"SpeechJudge ZH Δ ↑", en:"SJ ZH Δ ↑", dir:"desc", fmt:v=>(v>0?"+":"")+fmt(v,2) },
+];
+let state = { lbView:"overview", sortKey:"capability_index", sortDir:-1, tier:"all", guideFilter:"all", expMode:"track", expKey:"T0", paretoY:"core_quality" };
 
-function esc(s) {
-  return String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;" }[c]));
-}
-function fmt(v, d=2) { return v === null || v === undefined || Number.isNaN(v) ? "—" : Number(v).toFixed(d); }
+function esc(s) { return String(s ?? "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;" }[c])); }
+function fmt(v, d=2) { return v===null || v===undefined || Number.isNaN(Number(v)) ? "—" : Number(v).toFixed(d); }
+function pct(v) { return v===null || v===undefined || Number.isNaN(Number(v)) ? "—" : (Number(v)*100).toFixed(1)+"%"; }
 function lang() { return document.documentElement.lang === "zh-CN" ? "zh" : "en"; }
 function setLang(l) {
   document.documentElement.lang = l;
-  document.getElementById("lang-zh").setAttribute("aria-pressed", l === "zh-CN");
-  document.getElementById("lang-en").setAttribute("aria-pressed", l === "en");
+  document.getElementById("lang-zh").setAttribute("aria-pressed", l==="zh-CN");
+  document.getElementById("lang-en").setAttribute("aria-pressed", l==="en");
   renderAll();
 }
 function setTheme(t) {
   document.documentElement.dataset.theme = t;
-  document.getElementById("th-light").setAttribute("aria-pressed", t === "light");
-  document.getElementById("th-dark").setAttribute("aria-pressed", t === "dark");
-}
-function setParetoY(k) {
-  state.paretoY = k;
-  document.getElementById("px-cq").setAttribute("aria-pressed", k === "core_quality");
-  document.getElementById("px-ci").setAttribute("aria-pressed", k === "capability_index");
-  renderPareto();
+  document.getElementById("th-light").setAttribute("aria-pressed", t==="light");
+  document.getElementById("th-dark").setAttribute("aria-pressed", t==="dark");
 }
 const tip = document.getElementById("tip");
-function showTip(ev, html) {
-  tip.innerHTML = html; tip.style.display = "block";
-  const x = Math.min(window.innerWidth - 335, ev.clientX + 12);
-  const y = Math.min(window.innerHeight - 160, ev.clientY + 12);
-  tip.style.left = Math.max(8, x) + "px"; tip.style.top = Math.max(8, y) + "px";
-}
-function hideTip() { tip.style.display = "none"; }
 document.addEventListener("mousemove", ev => {
   const el = ev.target && ev.target.closest ? ev.target.closest("[data-tip]") : null;
-  if (el) showTip(ev, el.getAttribute("data-tip"));
-  else hideTip();
+  if (!el) { tip.style.display = "none"; return; }
+  tip.innerHTML = el.getAttribute("data-tip");
+  tip.style.display = "block";
+  tip.style.left = Math.max(8, Math.min(window.innerWidth-350, ev.clientX+12)) + "px";
+  tip.style.top = Math.max(8, Math.min(window.innerHeight-180, ev.clientY+12)) + "px";
 });
-document.addEventListener("mouseleave", hideTip);
+document.addEventListener("mouseleave", () => { tip.style.display = "none"; });
 
-function renderHero() {
-  const sj = D.speechjudge_anchor_meta || {};
-  const wa = D.waveform_audit_meta || {};
-  const nDead = D.models.reduce((a,m) => a + (m.dead_lead_silence_rel_count || m.dead_lead_silence_count || 0), 0);
-  const nUltra = D.models.reduce((a,m) => a + (m.ultra_quiet_count || 0), 0);
-  document.getElementById("hero-stats").innerHTML = `
-    <div><b>${D.models.length}</b><span>${lang()==='zh'?'参评模型':'Models'}</span></div>
-    <div><b>7,331</b><span>${lang()==='zh'?'3-Take 实测音频':'3-Take WAVs'}</span></div>
-    <div><b>${TRACKS.length}</b><span>${lang()==='zh'?'能力赛道':'Tracks'}</span></div>
-    <div><b>${sj.total_pairs || 0}</b><span>${lang()==='zh'?'SpeechJudge 锚点对':'SJ Anchor Pairs'}</span></div>
-    <div><b>${nDead}</b><span>${lang()==='zh'?'真实开头死静音 (>0.8s)':'Real Dead-Air (>0.8s)'}</span></div>
-    <div><b>${nUltra}</b><span>${lang()==='zh'?'超轻音告警':'Ultra-Quiet'}</span></div>`;
-  document.getElementById("caveat-banner").innerHTML = lang() === "zh"
-    ? `<b>v3.1 3-Take 正式口径：</b>3 组独立种子（<code>42 / 1042 / 2042</code>，<code>7,331/7,332 OK</code>，仅 <code>mlx_drama3 5min t=1</code> 超时标 <code>ERROR</code> 待补），已产出分层 bootstrap 95% CI 与重叠并列组；启用相对死静音扣分（&gt;0.8s 每秒 -15 分，封顶 -40）与 T10 <code>longform_sim_mean</code> 护栏；纯本地三审栈（<code>SpeechJudge-GRM-MLX-8bit</code> + <code>WeMM-Video</code> + <code>Qwen-Audio-3.1-Jev</code>；<code>GEMINI_API_KEY</code> HTTP 401）；<code>UTMOSv2</code> 统一运行在 MPS bs=16。`
-    : `<b>v3.1 3-Take Official:</b> 3 independent seeds (<code>42 / 1042 / 2042</code>, <code>7,331/7,332 OK</code>; only <code>mlx_drama3 5min t=1</code> timed out and is marked <code>ERROR</code> pending retry) with stratified bootstrap 95% CIs and CI-overlap tie groups. Dead-air guardrail (-15 pts/s beyond 0.8s, cap -40) and T10 <code>longform_sim_mean</code> active; local triple judge (<code>GEMINI_API_KEY</code> HTTP 401); <code>UTMOSv2</code> on MPS bs=16.`;
+function covBadge(cov) {
+  if (cov === "full") return `<span class="pill-ok">${lang()==='zh'?'完整专用指标':'Full Metrics'}</span>`;
+  if (cov === "partial") return `<span class="pill-warn">${lang()==='zh'?'部分专用指标':'Partial'}</span>`;
+  return `<span class="pill-na">${lang()==='zh'?'仅基础代理':'Proxy Only'}</span>`;
+}
+function getMetricVal(m, k) {
+  const ms = m.metrics_summary || {};
+  if (k === "rtf_p50") return m.deployment?.rtf_p50 ?? ms.rtf_p50 ?? null;
+  if (k === "dead_rel") return m.dead_lead_silence_rel_count ?? 0;
+  if (k === "ultra_quiet") return m.ultra_quiet_count ?? 0;
+  if (k === "sj_en") return m.speechjudge_anchor?.delta_en ?? null;
+  if (k === "sj_zh") return m.speechjudge_anchor?.delta_zh ?? null;
+  if (k in ms) return ms[k];
+  return m[k] ?? null;
 }
 
+function renderHero() {
+  const ec = D.eval_coverage || {};
+  const tMeta = Object.values(D.track_meta || {});
+  const nFull = tMeta.filter(x => x.coverage === "full").length;
+  const nProxy = tMeta.filter(x => x.coverage === "proxy_only").length;
+  const nDead = D.models.reduce((a,m) => a + (m.dead_lead_silence_rel_count||0), 0);
+  document.getElementById("hero-stats").innerHTML = `
+    <div><b>${D.models.length}</b><span>${lang()==='zh'?'参评模型':'Models'}</span></div>
+    <div><b>${(ec.ok_rows||0).toLocaleString()}/${(ec.total_rows||0).toLocaleString()}</b><span>${lang()==='zh'?'3-Take 样本':'3-Take Rows'}</span></div>
+    <div><b>17</b><span>${lang()==='zh'?`赛道 (${nFull} 完整 / ${nProxy} 代理)`:`Tracks (${nFull} full / ${nProxy} proxy)`}</span></div>
+    <div><b>${ec.t8_dual_judge_agreement_total||'71/87'}</b><span>${lang()==='zh'?'WeMM+Jev 双审一致':'Dual-Judge Agree'}</span></div>
+    <div><b>${nDead}</b><span>${lang()==='zh'?'死静音累计 (>0.8s)':'Dead-Air (>0.8s)'}</span></div>
+    <div><b>3 Seeds</b><span>42 / 1042 / 2042</span></div>`;
+  document.getElementById("caveat-banner").innerHTML = lang() === "zh"
+    ? `<b>v3.1 3-Take 正式口径：</b>已启用相对死静音扣分（&gt;0.8s 每秒 -15 分，封顶 -40）与 T10 <code>longform_sim_mean</code> 护栏；唯一超时 <code>mlx_drama3 5min t=1</code> 标 <code>ERROR</code>（不扣 0）。评委为纯本地三审栈（<code>SpeechJudge-GRM-MLX-8bit</code> + <code>WeMM-Video</code> + <code>Qwen-Audio-3.1-Jev</code>；<code>GEMINI_API_KEY</code> HTTP 401）。所有尚未接通专职分类器的赛道已在「测试项说明」明确标记 <code>仅基础代理</code>。`
+    : `<b>v3.1 3-Take Official:</b> Dead-air guardrail (-15 pts/s beyond 0.8s, cap -40) and T10 <code>longform_sim_mean</code> active; single timeout <code>mlx_drama3 5min t=1</code> is marked <code>ERROR</code> (excluded, not 0). Local triple-judge stack (<code>GEMINI_API_KEY</code> HTTP 401). Tracks awaiting dedicated classifiers are transparently tagged <code>Proxy Only</code> in the Track Guide.`;
+}
+
+function setLbView(v) {
+  state.lbView = v;
+  document.querySelectorAll("#lb-view-tabs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.view === v));
+  renderLeaderboard();
+}
 function renderTierChips() {
   document.getElementById("tier-chips").innerHTML = TIERS.map(t =>
     `<button class="chip" aria-pressed="${state.tier===t}" onclick="state.tier='${t}';renderTierChips();renderLeaderboard()">${t.toUpperCase()}</button>`
   ).join(" ");
 }
-
-function getVal(m, k) {
-  if (k === "rtf_p50") return m.deployment?.rtf_p50 ?? null;
-  if (k === "dead_air") return m.dead_lead_silence_rel_count ?? m.dead_lead_silence_count ?? 0;
-  if (k === "ultra_quiet") return m.ultra_quiet_count ?? 0;
-  if (k === "sj_en") return m.speechjudge_anchor?.delta_en ?? null;
-  if (k === "sj_zh") return m.speechjudge_anchor?.delta_zh ?? null;
-  return m[k] ?? null;
-}
-
 function sortBy(k) {
   if (state.sortKey === k) state.sortDir *= -1;
-  else { state.sortKey = k; state.sortDir = (k === "rtf_p50" || k === "dead_air" || k === "project") ? 1 : -1; }
+  else {
+    state.sortKey = k;
+    const ascKeys = new Set(["rtf_p50","dead_rel","ultra_quiet","project","cer_zh","wer_en","mer_cs","t3_err","t4_cer","tag_leak_t8","t10_drift_abs","lead_sil_p50","lead_sil_max","catastrophic_count"]);
+    state.sortDir = ascKeys.has(k) ? 1 : -1;
+  }
   renderLeaderboard();
 }
-
 function renderLeaderboard() {
   const q = (document.getElementById("lb-search").value || "").trim().toLowerCase();
-  const cols = [
-    ["rank", "#", false],
-    ["project", lang()==='zh'?'模型':'Model', false],
-    ["size_tier", lang()==='zh'?'体量':'Tier', false],
-    ["capability_index", "CI", true],
-    ["core_quality", "CQ", true],
-    ["claim_fidelity", "CF", true],
-    ["rtf_p50", "RTF p50", true],
-    ["dead_air", lang()==='zh'?'死静音':'Dead-Air', true],
-    ["ultra_quiet", lang()==='zh'?'超轻音':'Quiet', true],
-    ["sj_en", "SJ Δ EN", true],
-    ["sj_zh", "SJ Δ ZH", true],
-  ];
+  const views = {
+    overview: [
+      ["rank","#",false,null],
+      ["project",lang()==='zh'?'模型 (点击看详情)':'Model (click)',false,m=>`<b>${esc(m.project)}</b><div class="muted" style="font-size:11px">${m.evaluated_tracks}/${m.supported_tracks} tracks · ${esc(m.license_class)}</div>`],
+      ["size_tier",lang()==='zh'?'体量':'Tier',false,m=>`<span class="tier-tag t-${esc(m.size_tier)}">${esc(m.size_tier)}</span>`],
+      ["capability_index","CI [95% CI]",true,m=>`<b>${fmt(m.capability_index,2)}</b><div class="muted" style="font-size:10.5px">[${fmt(m.ci_low,1)}, ${fmt(m.ci_high,1)}]</div>`],
+      ["core_quality","CQ (±std)",true,m=>`${fmt(m.core_quality,2)}<div class="muted" style="font-size:10.5px">±${fmt(m.take_std_cq,2)}</div>`],
+      ["claim_fidelity","CF",true,m=>fmt(m.claim_fidelity,2)],
+      ["rtf_p50","RTF p50",true,m=>m.deployment?.rtf_p50?fmt(m.deployment.rtf_p50,3)+"×":"—"],
+      ["catastrophic_count",lang()==='zh'?'灾难':'Cat',true,m=>m.catastrophic_count>0?`<span class="pill-bad">${m.catastrophic_count}</span>`:`<span class="muted">0</span>`],
+      ["dead_rel",lang()==='zh'?'死静音':'Dead-Air',true,m=>{const d=m.dead_lead_silence_rel_count||0;return d>0?`<span class="${d>=10?'pill-bad':'pill-warn'}">${d}</span>`:`<span class="muted">0</span>`;}],
+      ["sj_en","SJ Δ EN",true,m=>deltaFmt(m.speechjudge_anchor?.delta_en)],
+      ["sj_zh","SJ Δ ZH",true,m=>deltaFmt(m.speechjudge_anchor?.delta_zh)],
+    ],
+    core: [
+      ["rank","#",false,null],
+      ["project",lang()==='zh'?'模型':'Model',false,m=>`<b>${esc(m.project)}</b>`],
+      ["cer_zh","ZH CER ↓",true,m=>pct(m.metrics_summary?.cer_zh)],
+      ["wer_en","EN WER ↓",true,m=>pct(m.metrics_summary?.wer_en)],
+      ["mer_cs","CS MER ↓",true,m=>pct(m.metrics_summary?.mer_cs)],
+      ["utmos_v2","UTMOSv2 ↑",true,m=>fmt(m.metrics_summary?.utmos_v2,2)],
+      ["audiobox_pq","PQ ↑",true,m=>fmt(m.metrics_summary?.audiobox_pq,2)],
+      ["audiobox_ce","CE ↑",true,m=>fmt(m.metrics_summary?.audiobox_ce,2)],
+      ["lead_sil_p50","LeadSil p50",true,m=>m.metrics_summary?.lead_sil_p50!==null?fmt(m.metrics_summary.lead_sil_p50,2)+"s":"—"],
+      ["lead_sil_max","LeadSil max",true,m=>m.metrics_summary?.lead_sil_max!==null?fmt(m.metrics_summary.lead_sil_max,2)+"s":"—"],
+      ["ultra_quiet",lang()==='zh'?'超轻音':'Quiet',true,m=>m.ultra_quiet_count>0?`<span class="pill-warn">${m.ultra_quiet_count}</span>`:`<span class="muted">0</span>`],
+      ["rtf_p50","RTF p50/p95",true,m=>`${fmt(m.metrics_summary?.rtf_p50,2)} / ${fmt(m.metrics_summary?.rtf_p95,2)}`],
+    ],
+    specialty: [
+      ["rank","#",false,null],
+      ["project",lang()==='zh'?'模型':'Model',false,m=>`<b>${esc(m.project)}</b>`],
+      ["wavlm_sim_t1","T1 SIM ↑",true,m=>fmt(m.metrics_summary?.wavlm_sim_t1,3)],
+      ["wavlm_sim_t2","T2 X-SIM ↑",true,m=>fmt(m.metrics_summary?.wavlm_sim_t2,3)],
+      ["t3_err","T3 Err ↓",true,m=>pct(m.metrics_summary?.t3_err)],
+      ["t4_cer","T4 CER ↓",true,m=>pct(m.metrics_summary?.t4_cer)],
+      ["emo_acc_t7","T7 Emo ↑",true,m=>pct(m.metrics_summary?.emo_acc_t7)],
+      ["event_dual_t8","T8 Event ↑",true,m=>pct(m.metrics_summary?.event_dual_t8)],
+      ["tag_leak_t8","T8 Leak ↓",true,m=>pct(m.metrics_summary?.tag_leak_t8)],
+      ["t10_sim_mean","T10 SimMean",true,m=>fmt(m.metrics_summary?.t10_sim_mean,3)],
+      ["t10_drift_abs","T10 Drift ↓",true,m=>fmt(m.metrics_summary?.t10_drift_abs,4)],
+    ],
+  };
+  const cols = views[state.lbView];
   let rows = D.models.filter(m =>
-    (state.tier === "all" || m.size_tier === state.tier) &&
-    (!q || m.project.toLowerCase().includes(q) || (m.display_name || "").toLowerCase().includes(q))
+    (state.tier==="all" || m.size_tier===state.tier) &&
+    (!q || m.project.toLowerCase().includes(q) || (m.display_name||"").toLowerCase().includes(q))
   );
   rows.sort((a,b) => {
-    const va = getVal(a, state.sortKey), vb = getVal(b, state.sortKey);
-    if (va === null && vb === null) return a.project.localeCompare(b.project);
-    if (va === null) return 1; if (vb === null) return -1;
-    if (typeof va === "string") return state.sortDir * va.localeCompare(vb);
+    const va = getMetricVal(a, state.sortKey), vb = getMetricVal(b, state.sortKey);
+    if (va===null && vb===null) return a.project.localeCompare(b.project);
+    if (va===null) return 1; if (vb===null) return -1;
+    if (typeof va==="string") return state.sortDir * va.localeCompare(vb);
     return state.sortDir * (va - vb) || a.project.localeCompare(b.project);
   });
   const head = `<thead><tr>${cols.map(([k,lbl,num]) =>
-    k === "rank" ? `<th>#</th>` :
+    k==="rank" ? `<th>#</th>` :
     `<th class="sortable ${num?'num':''} ${state.sortKey===k?'on':''}" onclick="sortBy('${k}')">${lbl}${state.sortKey===k?(state.sortDir<0?' ▼':' ▲'):''}</th>`
   ).join("")}</tr></thead>`;
-  const body = `<tbody>${rows.map((m,i) => {
-    const sj = m.speechjudge_anchor || {};
-    const dead = m.dead_lead_silence_rel_count ?? m.dead_lead_silence_count ?? 0;
-    const uq = m.ultra_quiet_count ?? 0;
-    const fmtDelta = v => v === undefined || v === null ? `<span class="muted">—</span>` :
-      v > 0 ? `<span class="pos">+${fmt(v,1)}</span>` : v < 0 ? `<span class="neg">${fmt(v,1)}</span>` : `<span class="muted">0.0</span>`;
-    return `<tr>
-      <td class="muted">${m.ci_rank ?? (i+1)}${m.ci_tied_group?` <span style="font-size:10px;opacity:.7">G${m.ci_tied_group}</span>`:""}</td>
-      <td><b>${esc(m.project)}</b><div class="muted" style="font-size:11px">${esc(m.evaluated_tracks)}/${esc(m.supported_tracks)} tracks · ${esc(m.license_class)}</div></td>
-      <td><span class="tier-tag t-${esc(m.size_tier)}">${esc(m.size_tier)}</span></td>
-      <td class="num"><b>${fmt(m.capability_index,2)}</b>${m.ci_low!==undefined?`<div class="muted" style="font-size:10.5px">[${fmt(m.ci_low,1)}, ${fmt(m.ci_high,1)}]</div>`:""}</td>
-      <td class="num">${fmt(m.core_quality,2)}${m.take_std_cq!==undefined?`<div class="muted" style="font-size:10.5px">±${fmt(m.take_std_cq,2)}</div>`:""}</td>
-      <td class="num">${m.claim_fidelity===null?'—':fmt(m.claim_fidelity,2)}</td>
-      <td class="num">${m.deployment?.rtf_p50 ? fmt(m.deployment.rtf_p50,3) : '—'}</td>
-      <td class="num">${dead > 0 ? `<span class="${dead>=10?'pill-bad':'pill-warn'}">${dead}</span>` : `<span class="muted">0</span>`}</td>
-      <td class="num">${uq > 0 ? `<span class="pill-warn">${uq}</span>` : `<span class="muted">0</span>`}</td>
-      <td class="num">${fmtDelta(sj.delta_en)}</td>
-      <td class="num">${fmtDelta(sj.delta_zh)}</td>
-    </tr>`;
-  }).join("")}</tbody>`;
+  const body = `<tbody>${rows.map((m,i) => `<tr class="clickable" onclick="openDrawer('${esc(m.project)}')">${cols.map(([k,lbl,num,fn]) =>
+    k==="rank" ? `<td class="muted">${m.ci_rank ?? (i+1)}<div style="font-size:10px;opacity:.7">G${m.ci_tied_group||''}</div></td>` :
+    `<td class="${num?'num':''}">${fn(m)}</td>`
+  ).join("")}</tr>`).join("")}</tbody>`;
   document.getElementById("lb-table").innerHTML = head + body;
+}
+function deltaFmt(v) {
+  if (v===undefined || v===null) return `<span class="muted">—</span>`;
+  return v>0 ? `<span class="pos">+${fmt(v,1)}</span>` : v<0 ? `<span class="neg">${fmt(v,1)}</span>` : `<span class="muted">0.0</span>`;
+}
+
+function renderTrackGuide() {
+  const tm = D.track_meta || {};
+  const vals = Object.values(tm);
+  const nFull = vals.filter(x => x.coverage === "full").length;
+  const nPartial = vals.filter(x => x.coverage === "partial").length;
+  const nProxy = vals.filter(x => x.coverage === "proxy_only").length;
+  const filters = [
+    ["all", lang()==='zh'?`全部 ${vals.length} 项`:`All ${vals.length}`],
+    ["full", lang()==='zh'?`完整专用指标 (${nFull})`:`Full Metrics (${nFull})`],
+    ["partial", lang()==='zh'?`部分专用指标 (${nPartial})`:`Partial (${nPartial})`],
+    ["proxy_only", lang()==='zh'?`当前仅基础代理 (${nProxy})`:`Proxy Only (${nProxy})`],
+  ];
+  document.getElementById("guide-filters").innerHTML = filters.map(([k,lbl]) =>
+    `<button class="chip" aria-pressed="${state.guideFilter===k}" onclick="state.guideFilter='${k}';renderTrackGuide()">${lbl}</button>`
+  ).join("");
+  const cards = TRACKS.map(tid => tm[tid]).filter(t => t && (state.guideFilter==="all" || t.coverage===state.guideFilter)).map(t => {
+    const subTags = (t.taxonomy_items||[]).slice(0, 8).map(x => `<span class="tagmini">${esc(x)}</span>`).join("") +
+      ((t.taxonomy_items||[]).length>8 ? `<span class="tagmini">+${t.taxonomy_items.length-8}</span>` : "");
+    return `<div class="tcard">
+      <div class="th"><div><span class="tid">${t.id}</span> <b>${esc(lang()==='zh'?t.name_zh:t.name_en)}</b></div><span class="wt">${t.weight}%</span></div>
+      <div>${covBadge(t.coverage)} ${t.exempt_mos?`<span class="pill-na">${lang()==='zh'?'豁免 MOS':'MOS Exempt'}</span>`:""} <span class="muted" style="font-size:11.5px">${t.n_models_tested} ${lang()==='zh'?'模型':'models'} · ${t.n_cases_tested} ${lang()==='zh'?'题':'cases'}</span></div>
+      <div class="desc">${esc(lang()==='zh'?t.desc_zh:t.desc_en)}</div>
+      <div class="how"><b>${lang()==='zh'?'计分：':'Scoring: '}</b>${esc(lang()==='zh'?t.how_zh:t.how_en)}<div style="margin-top:3px;color:var(--pend)">${esc(lang()==='zh'?t.note_zh:t.note_en)}</div></div>
+      ${subTags?`<div class="tags">${subTags}</div>`:""}
+      <div class="ft">
+        <span class="muted">${t.leader?`${lang()==='zh'?'榜首':'Leader'}: <b>${esc(t.leader.project.replace('mlx_',''))}</b> (${fmt(t.leader.score,1)})`:'—'}</span>
+        <button class="linkbtn" onclick="jumpExplorer('${t.id}')">${lang()==='zh'?'查看本赛道 →':'Explore →'}</button>
+      </div>
+    </div>`;
+  }).join("");
+  document.getElementById("track-guide-grid").innerHTML = cards;
+
+  // Render anchors table
+  const anc = Object.entries(D.anchors || {}).sort((a,b) => a[0].localeCompare(b[0]));
+  document.getElementById("anchor-table").innerHTML =
+    `<thead><tr><th>Metric</th><th>Direction</th><th class="num">Ceiling (100)</th><th class="num">Floor (0)</th></tr></thead><tbody>` +
+    anc.map(([k,v]) => `<tr><td><code>${esc(k)}</code></td><td>${esc(v.direction)}</td><td class="num">${esc(v.ceiling)}</td><td class="num">${esc(v.floor)}</td></tr>`).join("") + `</tbody>`;
+}
+
+function jumpExplorer(tid) {
+  state.expMode = "track"; state.expKey = tid;
+  renderExplorer();
+  document.getElementById("explorer").scrollIntoView({ behavior:"smooth" });
+}
+function renderExplorer() {
+  document.getElementById("explorer-track-pills").innerHTML = `<span class="muted" style="font-size:12px;font-weight:700">${lang()==='zh'?'按赛道：':'By Track:'}</span>` +
+    TRACKS.map(tid => `<button class="chip" aria-pressed="${state.expMode==='track'&&state.expKey===tid}" onclick="state.expMode='track';state.expKey='${tid}';renderExplorer()">${tid} ${esc(lang()==='zh'?D.track_meta[tid].name_zh:D.track_meta[tid].name_en)}</button>`).join("");
+  document.getElementById("explorer-metric-pills").innerHTML = `<span class="muted" style="font-size:12px;font-weight:700">${lang()==='zh'?'按单指标：':'By Metric:'}</span>` +
+    QUICK_METRICS.map(qm => `<button class="chip" aria-pressed="${state.expMode==='metric'&&state.expKey===qm.key}" onclick="state.expMode='metric';state.expKey='${qm.key}';renderExplorer()">${esc(lang()==='zh'?qm.zh:qm.en)}</button>`).join("");
+
+  const box = document.getElementById("explorer-content");
+  if (state.expMode === "metric") {
+    const qm = QUICK_METRICS.find(x => x.key === state.expKey) || QUICK_METRICS[0];
+    const items = D.models.map(m => ({ m, v: getMetricVal(m, qm.key) })).filter(x => x.v !== null && x.v !== undefined);
+    items.sort((a,b) => qm.dir==="asc" ? a.v - b.v : b.v - a.v);
+    const maxV = Math.max(...items.map(x => Math.abs(x.v)), 1e-6);
+    box.innerHTML = `<h3 style="margin-bottom:4px">${esc(lang()==='zh'?qm.zh:qm.en)} <span class="muted" style="font-weight:400;font-size:13px">(${items.length} ${lang()==='zh'?'个模型有数据':'models'})</span></h3>
+      <div class="scroll" style="margin-top:10px"><table><thead><tr><th>#</th><th>Model</th><th>Tier</th><th class="num">${esc(lang()==='zh'?qm.zh:qm.en)}</th><th style="width:240px">Scale</th></tr></thead><tbody>
+      ${items.map((x,i) => `<tr class="clickable" onclick="openDrawer('${esc(x.m.project)}')">
+        <td class="muted">${i+1}</td><td><b>${esc(x.m.project)}</b></td>
+        <td><span class="tier-tag t-${esc(x.m.size_tier)}">${esc(x.m.size_tier)}</span></td>
+        <td class="num"><b>${qm.fmt(x.v)}</b></td>
+        <td><div class="barbg"><i style="width:${Math.max(3, Math.min(100, Math.abs(x.v)/maxV*100))}%"></i></div></td>
+      </tr>`).join("")}</tbody></table></div>`;
+    return;
+  }
+
+  const tid = state.expKey;
+  const tm = D.track_meta[tid];
+  const rows = D.models
+    .filter(m => m.passport[tid]?.claim_status === "supported" && m.passport[tid]?.n_cases > 0)
+    .map(m => ({ m, tr: m.passport[tid] }))
+    .sort((a,b) => b.tr.track_score - a.tr.track_score || a.m.project.localeCompare(b.m.project));
+  const extraCols = {
+    T0: [["cer","CER ↓",pct],["wer","WER ↓",pct],["mer","MER ↓",pct],["utmos_v2","UTMOS ↑",v=>fmt(v,2)],["audiobox_pq","PQ ↑",v=>fmt(v,2)],["audiobox_ce","CE ↑",v=>fmt(v,2)]],
+    T1: [["wavlm_sim","WavLM ↑",v=>fmt(v,3)],["cer","CER ↓",pct],["wer","WER ↓",pct],["utmos_v2","UTMOS ↑",v=>fmt(v,2)],["audiobox_pq","PQ ↑",v=>fmt(v,2)]],
+    T2: [["wavlm_sim","WavLM ↑",v=>fmt(v,3)],["cer","CER ↓",pct],["wer","WER ↓",pct],["utmos_v2","UTMOS ↑",v=>fmt(v,2)]],
+    T3: [["wer","WER ↓",pct],["cer","CER ↓",pct],["utmos_v2","UTMOS ↑",v=>fmt(v,2)],["audiobox_pq","PQ ↑",v=>fmt(v,2)]],
+    T4: [["cer","CER ↓",pct],["utmos_v2","UTMOS ↑",v=>fmt(v,2)],["audiobox_pq","PQ ↑",v=>fmt(v,2)]],
+    T7: [["emotion_acc","EmoAcc ↑",pct],["cer","CER ↓",pct],["wer","WER ↓",pct]],
+    T8: [["event_presence_dual_judge","Dual% ↑",pct],["wemm_event_present","WeMM% ↑",pct],["jev_event_noul","Jev Noul",v=>fmt(v,2)],["tag_leak_rate","Leak ↓",pct],["cer","CER ↓",pct],["wer","WER ↓",pct]],
+    T10: [["duration_sec","Dur(s)",v=>fmt(v,1)],["longform_sim_drift_abs","Drift ↓",v=>fmt(v,4)],["longform_sim_mean","SimMean ↑",v=>fmt(v,3)],["longform_sim_min","SimMin ↑",v=>fmt(v,3)],["utmos_v2","UTMOS ↑",v=>fmt(v,2)]],
+    T15: [["event_presence_dual_judge","Dual% ↑",pct],["jev_event_noul","Jev Noul",v=>fmt(v,2)],["wer","WER ↓",pct]],
+  }[tid] || [["cer","CER ↓",pct],["wer","WER ↓",pct],["utmos_v2","UTMOS ↑",v=>fmt(v,2)]];
+
+  box.innerHTML = `<div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;align-items:center">
+      <div><h3 style="margin:0">${tid} · ${esc(lang()==='zh'?tm.name_zh:tm.name_en)} <span class="muted" style="font-weight:400">(${tm.weight}%)</span></h3></div>
+      <div>${covBadge(tm.coverage)}</div>
+    </div>
+    <p class="hint" style="margin:6px 0 4px">${esc(lang()==='zh'?tm.desc_zh:tm.desc_en)} <b>${esc(lang()==='zh'?tm.how_zh:tm.how_en)}</b></p>
+    <p style="margin:0 0 10px;font-size:12px;color:var(--pend)">${esc(lang()==='zh'?tm.note_zh:tm.note_en)}</p>
+    <div class="scroll"><table><thead><tr><th>#</th><th>Model</th><th class="num">Track Score</th><th class="num">Quality</th><th class="num">Depth</th><th class="num">Subitems</th>
+      ${extraCols.map(([,lbl]) => `<th class="num">${lbl}</th>`).join("")}<th class="num">RTF</th><th class="num">Fail</th></tr></thead><tbody>
+    ${rows.map(({m,tr},i) => `<tr class="clickable" onclick="openDrawer('${esc(m.project)}','${tid}')">
+      <td class="muted">${i+1}</td><td><b>${esc(m.project)}</b></td>
+      <td class="num"><b>${fmt(tr.track_score,1)}</b></td>
+      <td class="num">${fmt(tr.quality_score,1)}</td>
+      <td class="num muted">×${fmt(tr.depth_multiplier,2)}</td>
+      <td class="num muted">${tr.passed_subitems}/${tr.taxonomy_size||'—'}</td>
+      ${extraCols.map(([mk,,f]) => `<td class="num">${tr.track_metrics?.[mk]!==undefined?f(tr.track_metrics[mk]):'—'}</td>`).join("")}
+      <td class="num">${fmt(tr.track_metrics?.rtf,2)}</td>
+      <td class="num">${tr.n_fails>0?`<span class="pill-bad">${tr.n_fails}</span>`:0}</td>
+    </tr>`).join("")}</tbody></table></div>
+    <details style="margin-top:10px"><summary>${lang()==='zh'?`查看 ${tid} 测试题样本（题库共 ${tm.n_cases_bank} 题）`:`Show ${tid} Test Cases (${tm.n_cases_bank} in bank)`}</summary>
+      <div class="scroll" style="margin-top:8px"><table><thead><tr><th>Case ID</th><th>Lang</th><th>Subitem</th><th>Split</th><th>Prompt Preview</th></tr></thead><tbody>
+      ${(tm.cases||[]).map(c => `<tr><td><code>${esc(c.id)}</code></td><td>${esc(c.lang)}</td><td>${esc(c.subitem||c.emotion||'—')}</td><td><span class="tagmini">${esc(c.split)}</span></td><td style="font-size:12px">${esc(c.preview)}</td></tr>`).join("")}
+      </tbody></table>${tm.cases_truncated?`<div class="muted" style="font-size:11.5px;padding:6px 8px">T0 展示前 12 条（总计 ${tm.n_cases_bank} 题，含私有保留集与 Seed-TTS 公开集）。</div>`:""}</div>
+    </details>`;
 }
 
 function renderScenarios() {
-  const html = Object.entries(D.scenarios).map(([sid, sc]) => {
-    const top = sc.ranking.slice(0, 5);
-    const title = lang() === "zh" ? sc.name_zh : sc.name_en;
+  document.getElementById("scenario-cards").innerHTML = Object.entries(D.scenarios).map(([sid, sc]) => {
+    const title = lang()==="zh"?sc.name_zh:sc.name_en;
     const wt = Object.entries(sc.weights).map(([t,w]) => `${t}:${Math.round(w*100)}%`).join(" · ");
     return `<div class="panel">
       <div style="font-weight:700;font-size:15px">${esc(title)}</div>
       <div class="muted" style="font-size:11.5px;margin-bottom:8px">${esc(wt)} · ${sc.ranking.length} eligible / ${sc.ineligible_count} gated</div>
-      ${top.map((r,idx) => `<div class="lr">
+      ${sc.ranking.slice(0,5).map((r,idx) => `<div class="lr">
         <span class="pk">${idx+1}</span>
-        <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(r.project)}</span>
+        <button class="linkbtn" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap" onclick="openDrawer('${esc(r.project)}')">${esc(r.project)}</button>
         <span class="barbg"><i style="width:${Math.max(2,Math.min(100,r.score))}%"></i></span>
         <span class="num"><b>${fmt(r.score,1)}</b></span>
       </div>`).join("") || `<div class="muted">No eligible model</div>`}
     </div>`;
   }).join("");
-  document.getElementById("scenario-cards").innerHTML = html;
 }
 
+function setParetoY(k) {
+  state.paretoY = k;
+  document.querySelectorAll("#pareto-tabs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.y===k));
+  renderPareto();
+}
 function renderPareto() {
-  const W = 920, H = 370, pl = 52, pr = 22, pt = 22, pb = 42;
-  const pts = D.models.filter(m => m.deployment?.rtf_p50 > 0);
+  const W=940, H=380, pl=56, pr=22, pt=22, pb=42;
+  const valOf = m => state.paretoY==="utmos_v2" ? m.metrics_summary?.utmos_v2 :
+    state.paretoY==="audiobox_pq" ? m.metrics_summary?.audiobox_pq : m[state.paretoY];
+  const pts = D.models.filter(m => (m.deployment?.rtf_p50||0)>0 && valOf(m)!==null && valOf(m)!==undefined);
   const xs = pts.map(m => Math.log10(Math.max(0.02, m.deployment.rtf_p50)));
-  const minX = Math.min(...xs) - 0.12, maxX = Math.max(...xs) + 0.12;
-  const ys = pts.map(m => m[state.paretoY]);
-  const minY = Math.max(0, Math.floor(Math.min(...ys) / 10) * 10 - 4);
-  const maxY = Math.min(100, Math.ceil(Math.max(...ys) / 10) * 10 + 4);
-  const sx = v => pl + (Math.log10(Math.max(0.02, v)) - minX) / (maxX - minX) * (W - pl - pr);
-  const sy = v => H - pb - (v - minY) / (maxY - minY) * (H - pt - pb);
-  const xTicks = [0.05, 0.1, 0.25, 0.5, 1, 2, 5, 10].filter(v => Math.log10(v) >= minX && Math.log10(v) <= maxX);
-  const yTicks = [];
-  for (let y = Math.ceil(minY/20)*20; y <= maxY; y += 20) yTicks.push(y);
-
+  const minX = Math.min(...xs)-0.12, maxX = Math.max(...xs)+0.12;
+  const ys = pts.map(valOf);
+  const pad = state.paretoY==="utmos_v2"||state.paretoY==="audiobox_pq" ? 0.25 : 4;
+  const minY = Math.min(...ys)-pad, maxY = Math.max(...ys)+pad;
+  const sx = v => pl + (Math.log10(Math.max(0.02,v))-minX)/(maxX-minX)*(W-pl-pr);
+  const sy = v => H-pb - (v-minY)/(maxY-minY)*(H-pt-pb);
+  const xTicks = [0.05,0.1,0.25,0.5,1,2,5,10].filter(v => Math.log10(v)>=minX && Math.log10(v)<=maxX);
+  const yTicks = [0,1,2,3,4,5].map(i => minY + (maxY-minY)*i/5);
   const frontierSet = new Set();
-  if (state.paretoY === "core_quality") {
-    Object.values(D.pareto_by_tier || {}).forEach(arr => arr.forEach(p => frontierSet.add(p)));
-  } else {
-    for (const tier of ["tiny","small","medium","large"]) {
-      const tp = pts.filter(m => m.size_tier === tier);
-      tp.forEach(a => {
-        const dom = tp.some(b => b !== a && b.capability_index >= a.capability_index && b.deployment.rtf_p50 <= a.deployment.rtf_p50 && (b.capability_index > a.capability_index || b.deployment.rtf_p50 < a.deployment.rtf_p50));
-        if (!dom) frontierSet.add(a.project);
-      });
-    }
+  for (const tier of ["tiny","small","medium","large"]) {
+    const tp = pts.filter(m => m.size_tier===tier);
+    tp.forEach(a => {
+      const dom = tp.some(b => b!==a && valOf(b)>=valOf(a) && b.deployment.rtf_p50<=a.deployment.rtf_p50 && (valOf(b)>valOf(a)||b.deployment.rtf_p50<a.deployment.rtf_p50));
+      if (!dom) frontierSet.add(a.project);
+    });
   }
-
   let svg = `<svg viewBox="0 0 ${W} ${H}" width="100%" style="max-width:${W}px;display:block">`;
   yTicks.forEach(y => {
     svg += `<line x1="${pl}" y1="${sy(y)}" x2="${W-pr}" y2="${sy(y)}" stroke="var(--line)" stroke-dasharray="3 3"/>`;
-    svg += `<text x="${pl-8}" y="${sy(y)+4}" text-anchor="end" font-size="11" fill="var(--muted)">${y}</text>`;
+    svg += `<text x="${pl-8}" y="${sy(y)+4}" text-anchor="end" font-size="11" fill="var(--muted)">${fmt(y,state.paretoY.includes('core')||state.paretoY.includes('cap')?0:2)}</text>`;
   });
   xTicks.forEach(x => {
     svg += `<line x1="${sx(x)}" y1="${pt}" x2="${sx(x)}" y2="${H-pb}" stroke="var(--line)" stroke-dasharray="3 3"/>`;
     svg += `<text x="${sx(x)}" y="${H-pb+16}" text-anchor="middle" font-size="11" fill="var(--muted)">${x}×</text>`;
   });
-  svg += `<text x="${(pl+W-pr)/2}" y="${H-8}" text-anchor="middle" font-size="12" fill="var(--muted)">RTF p50 (log scale · lower is faster)</text>`;
-  svg += `<text x="14" y="${(pt+H-pb)/2}" text-anchor="middle" font-size="12" fill="var(--muted)" transform="rotate(-90 14 ${(pt+H-pb)/2})">${state.paretoY==='core_quality'?'Core Quality (CQ)':'Capability Index (CI)'}</text>`;
-
   pts.forEach(m => {
-    const cx = sx(m.deployment.rtf_p50), cy = sy(m[state.paretoY]);
-    const isF = frontierSet.has(m.project);
-    const col = TIER_COLOR[m.size_tier] || "var(--accent)";
-    const tipHtml = `<b>${esc(m.project)}</b> (${esc(m.size_tier)})<br>CI: ${fmt(m.capability_index,2)} · CQ: ${fmt(m.core_quality,2)}<br>RTF p50: ${fmt(m.deployment.rtf_p50,3)}${isF?'<br>★ Tier Pareto Frontier':''}`;
-    svg += `<circle cx="${cx}" cy="${cy}" r="${isF?7.5:5}" fill="${col}" fill-opacity="${isF?0.95:0.55}" stroke="${isF?'var(--ink)':'none'}" stroke-width="${isF?1.6:0}" style="cursor:pointer" data-tip="${esc(tipHtml)}"/>`;
-    if (isF) {
-      svg += `<text x="${cx+9}" y="${cy+3}" font-size="10.5" fill="var(--ink)" font-weight="600">${esc(m.project.replace('mlx_',''))}</text>`;
-    }
+    const cx = sx(m.deployment.rtf_p50), cy = sy(valOf(m)), isF = frontierSet.has(m.project);
+    const tipHtml = `<b>${esc(m.project)}</b> (${esc(m.size_tier)})<br>${state.paretoY}: <b>${fmt(valOf(m),2)}</b><br>RTF p50: ${fmt(m.deployment.rtf_p50,3)}×${isF?'<br>★ Tier Pareto Frontier':''}`;
+    svg += `<circle cx="${cx}" cy="${cy}" r="${isF?7.5:5}" fill="${TIER_COLOR[m.size_tier]}" fill-opacity="${isF?0.95:0.55}" stroke="${isF?'var(--ink)':'none'}" stroke-width="${isF?1.6:0}" style="cursor:pointer" data-tip="${esc(tipHtml)}" onclick="openDrawer('${esc(m.project)}')"/>`;
+    if (isF) svg += `<text x="${cx+9}" y="${cy+3}" font-size="10.5" fill="var(--ink)" font-weight="600">${esc(m.project.replace('mlx_',''))}</text>`;
   });
-  svg += `</svg>`;
-  svg += `<div class="legend">${["tiny","small","medium","large"].map(t =>
-    `<span><i class="sw" style="background:${TIER_COLOR[t]};border:0"></i>${t}</span>`).join("")}</div>`;
+  svg += `</svg><div class="legend">${["tiny","small","medium","large"].map(t=>`<span><i class="sw" style="background:${TIER_COLOR[t]};border:0"></i>${t}</span>`).join("")}</div>`;
   document.getElementById("pareto-box").innerHTML = svg;
 }
 
 function renderPassport() {
-  let html = `<div class="hm-row hm-head"><div>Model</div>${TRACKS.map(t =>
-    `<div title="${esc(D.weights[t].name_zh)}">${t}<br><span style="font-weight:400;opacity:.75">${D.weights[t].weight}</span></div>`
-  ).join("")}<div>CI</div></div>`;
+  let html = `<div class="hm-row hm-head"><div style="cursor:default">Model</div>${TRACKS.map(t =>
+    `<div title="${esc(D.track_meta[t].name_zh)}" onclick="jumpExplorer('${t}')">${t}<br><span style="font-weight:400;opacity:.75">${D.weights[t].weight}</span></div>`
+  ).join("")}<div style="cursor:default">CI</div></div>`;
   D.models.forEach(m => {
-    html += `<div class="hm-row"><div class="nm"><b>${esc(m.project.replace('mlx_',''))}</b></div>`;
+    html += `<div class="hm-row"><div class="nm" onclick="openDrawer('${esc(m.project)}')"><b>${esc(m.project.replace('mlx_',''))}</b></div>`;
     TRACKS.forEach(t => {
-      const tr = m.passport[t];
-      const st = tr.claim_status;
-      if (st === "supported" && tr.n_cases > 0) {
+      const tr = m.passport[t], st = tr.claim_status;
+      if (st==="supported" && tr.n_cases>0) {
         const sc = tr.track_score;
-        const tipHtml = `<b>${esc(m.project)} · ${esc(t)}</b> (${esc(D.weights[t].name_zh)})<br>quality: ${fmt(tr.quality_score,1)} · depth: ${fmt(tr.depth_multiplier,2)}<br>track_score: <b>${fmt(sc,1)}</b><br>cases: ${tr.n_cases} · fails: ${tr.n_fails} · subitems: ${tr.passed_subitems}/${tr.taxonomy_size}`;
-        html += `<div class="c ${sc>=62?'hot':''}" style="--p:${Math.round(sc)}%" data-tip="${esc(tipHtml)}">${Math.round(sc)}</div>`;
-      } else if (st === "port_gap") {
-        html += `<div class="c gap" title="${esc(m.project+' '+t+': port_gap (NA)')}">gap</div>`;
-      } else if (st === "unverified") {
-        html += `<div class="c unv" title="${esc(m.project+' '+t+': unverified (NA)')}">?</div>`;
-      } else if (st === "supported") {
-        html += `<div class="c gap" title="${esc(m.project+' '+t+': claimed, 0 rows')}">0n</div>`;
-      } else {
-        html += `<div class="c na" title="${esc(m.project+' '+t+': not_supported')}">—</div>`;
-      }
+        const tipHtml = `<b>${esc(m.project)} · ${t}</b> (${esc(D.track_meta[t].name_zh)})<br>quality: ${fmt(tr.quality_score,1)} · depth: ${fmt(tr.depth_multiplier,2)}<br>track_score: <b>${fmt(sc,1)}</b> · subitems: ${tr.passed_subitems}/${tr.taxonomy_size}`;
+        html += `<div class="c ${sc>=62?'hot':''}" style="--p:${Math.round(sc)}%" data-tip="${esc(tipHtml)}" onclick="openDrawer('${esc(m.project)}','${t}')">${Math.round(sc)}</div>`;
+      } else if (st==="port_gap") html += `<div class="c gap" onclick="openDrawer('${esc(m.project)}','${t}')" title="port_gap (NA)">gap</div>`;
+      else if (st==="unverified") html += `<div class="c unv" onclick="openDrawer('${esc(m.project)}','${t}')" title="unverified (NA)">?</div>`;
+      else if (st==="supported") html += `<div class="c gap" onclick="openDrawer('${esc(m.project)}','${t}')" title="claimed, 0 rows">0n</div>`;
+      else html += `<div class="c na" onclick="openDrawer('${esc(m.project)}','${t}')" title="not_supported">—</div>`;
     });
     html += `<div class="ci">${fmt(m.capability_index,1)}</div></div>`;
   });
@@ -454,51 +645,94 @@ function renderPassport() {
 }
 
 function renderDiagnostics() {
-  // 1) T10 drift fix
   const t10 = D.t10_drift_fix || [];
-  document.getElementById("t10-diag").innerHTML = `<h3 style="margin:0 0 8px">${lang()==='zh'?'T10 长文漂移修复（v4 → v5）':'T10 Long-Form Drift Fix (v4 → v5)'}</h3>
-    <div class="muted" style="font-size:12px;margin-bottom:8px">${lang()==='zh'?'修复 eval_pipeline.py 共用 w0.wav 导致的 WavLMSim 路径缓存碰撞。':'Fixed WavLMSim path-cache collision from shared w0.wav across clips.'}</div>
+  document.getElementById("t10-diag").innerHTML = `<h3>${lang()==='zh'?'T10 长文漂移修复与放开上限补跑':'T10 Drift Fix & Uncapped Rerun'}</h3>
+    <div class="muted" style="font-size:12px;margin-bottom:8px">${lang()==='zh'?'修复 WavLMSim 路径缓存碰撞并放开 Higgs / MOSS-8B 默认 token 上限。':'Fixed WavLMSim path-cache collision and uncapped Higgs / MOSS-8B token limits.'}</div>
     <div class="scroll"><table><thead><tr><th>Model</th><th>Case</th><th class="num">Dur(s)</th><th class="num">Old</th><th class="num">True</th><th class="num">SimMean</th></tr></thead><tbody>
-    ${t10.map(r => {
-      const chg = Math.abs((r.old_drift ?? 0) - (r.new_drift ?? 0)) > 0.001;
-      return `<tr><td>${esc(r.project.replace('mlx_',''))}</td><td style="font-size:11.5px">${esc(r.case_id.replace('t10_long_',''))}</td>
-        <td class="num">${fmt(r.dur,1)}${r.truncated?' <span class="pill-bad">trunc</span>':''}</td>
-        <td class="num ${chg?'neg':'muted'}">${fmt(r.old_drift,3)}</td>
-        <td class="num ${chg?'pos':''}"><b>${fmt(r.new_drift,3)}</b></td>
-        <td class="num">${fmt(r.sim_mean,3)}</td></tr>`;
-    }).join("")}</tbody></table></div>`;
-
-  // 2) SpeechJudge anchor top/bottom
-  const sj = (D.speechjudge_anchor_meta || {}).by_lang || {};
-  const rowList = (arr, cls) => (arr || []).map(([p,d,s10,u]) =>
-    `<tr><td>${esc(p.replace('mlx_',''))}</td><td class="num ${cls}">${d>0?'+':''}${fmt(d,2)}</td><td class="num">${fmt(s10,2)}</td><td class="num muted">${fmt(u,2)}</td></tr>`
-  ).join("");
-  document.getElementById("sj-diag").innerHTML = `<h3 style="margin:0 0 8px">${lang()==='zh'?'SpeechJudge-GRM-8bit 锚点（vs qwen3_tts）':'SpeechJudge-GRM-8bit Anchor (vs qwen3_tts)'}</h3>
-    <div class="muted" style="font-size:12px;margin-bottom:8px">EN ρ_UTMOS=${fmt(sj.en?.spearman_vs_utmos,3)} / ρ_PQ=${fmt(sj.en?.spearman_vs_pq,3)} · ZH ρ_PQ=${fmt(sj.zh?.spearman_vs_pq,3)} / ρ_UTMOS=${fmt(sj.zh?.spearman_vs_utmos,3)} · Slot-2 bias=+${fmt(D.speechjudge_anchor_meta?.estimated_slot2_bias,3)}</div>
-    <div class="scroll"><table><thead><tr><th>EN Top 5</th><th class="num">Δ</th><th class="num">/10</th><th class="num">UTMOS</th></tr></thead><tbody>${rowList(sj.en?.top5,'pos')}</tbody></table></div>
-    <div class="scroll" style="margin-top:8px"><table><thead><tr><th>ZH Top 5</th><th class="num">Δ</th><th class="num">/10</th><th class="num">UTMOS</th></tr></thead><tbody>${rowList(sj.zh?.top5,'pos')}</tbody></table></div>`;
-
-  // 3) Dead-air shadow penalty comparison
+    ${t10.map(r => {const chg=Math.abs((r.old_drift??0)-(r.new_drift??0))>0.001;return `<tr><td>${esc(r.project.replace('mlx_',''))}</td><td style="font-size:11.5px">${esc(r.case_id.replace('t10_long_',''))}</td><td class="num">${fmt(r.dur,1)}${r.truncated?' <span class="pill-bad">trunc</span>':''}</td><td class="num ${chg?'neg':'muted'}">${fmt(r.old_drift,3)}</td><td class="num ${chg?'pos':''}"><b>${fmt(r.new_drift,3)}</b></td><td class="num">${fmt(r.sim_mean,3)}</td></tr>`;}).join("")}
+    </tbody></table></div>`;
+  const sj = (D.speechjudge_anchor_meta||{}).by_lang || {};
+  const rl = arr => (arr||[]).map(([p,d,s10,u]) => `<tr><td>${esc(p.replace('mlx_',''))}</td><td class="num pos">${d>0?'+':''}${fmt(d,2)}</td><td class="num">${fmt(s10,2)}</td><td class="num muted">${fmt(u,2)}</td></tr>`).join("");
+  document.getElementById("sj-diag").innerHTML = `<h3>${lang()==='zh'?'SpeechJudge-GRM-8bit 锚点（vs qwen3_tts）':'SpeechJudge-GRM-8bit Anchor (vs qwen3_tts)'}</h3>
+    <div class="muted" style="font-size:12px;margin-bottom:8px">EN ρ_UTMOS=${fmt(sj.en?.spearman_vs_utmos,3)} / ρ_PQ=${fmt(sj.en?.spearman_vs_pq,3)} · ZH ρ_PQ=${fmt(sj.zh?.spearman_vs_pq,3)} · Slot-2 bias=+${fmt(D.speechjudge_anchor_meta?.estimated_slot2_bias,3)}</div>
+    <div class="scroll"><table><thead><tr><th>EN Top 5</th><th class="num">Δ</th><th class="num">/10</th><th class="num">UTMOS</th></tr></thead><tbody>${rl(sj.en?.top5)}</tbody></table></div>
+    <div class="scroll" style="margin-top:8px"><table><thead><tr><th>ZH Top 5</th><th class="num">Δ</th><th class="num">/10</th><th class="num">UTMOS</th></tr></thead><tbody>${rl(sj.zh?.top5)}</tbody></table></div>`;
   const da = D.dead_air_shadow || [];
-  document.getElementById("deadair-diag").innerHTML = `<h3 style="margin:0 0 8px">${lang()==='zh'?'相对死静音 (>0.8s, -30.5dB) 护栏与阴影扣分对比（已在 v3.1 3-Take 正式计入 CI/CQ）':'Relative Dead-Air (>0.8s, -30.5dB) Audit & Shadow Penalty (Active in v3.1 3-Take)'}</h3>
-    <div class="muted" style="font-size:12px;margin-bottom:8px">${lang()==='zh'?'UTMOSv2 自动裁剪静音，因此未惩罚开头死静音。以下模拟若每 1s 超出 0.8s 扣 15 分（单条封顶 -40 分）对 CQ/CI 的潜在影响；对比 1-Take (v6) 与 3-Take (v7) 结果及 3-Take 累计告警数。':'UTMOSv2 strips silence. Below simulates -15 pts/sec beyond 0.8s leading silence (cap -40 pts/row); compares 1-take (v6) vs 3-take (v7) scores and cumulative 3-take counts.'}</div>
-    <div class="scroll"><table><thead><tr><th>Model</th><th class="num">Abs Dead (&gt;0.8s)</th><th class="num">Rel Dead (&gt;0.8s)</th><th class="num">Ultra-Quiet</th><th class="num">1-Take CQ</th><th class="num">3-Take CQ</th><th class="num">1-Take CI</th><th class="num">3-Take CI</th></tr></thead><tbody>
-    ${da.map(r => `<tr>
-      <td><b>${esc(r.project)}</b></td>
-      <td class="num muted">${r.abs_dead}</td>
-      <td class="num">${r.rel_dead>0?`<span class="pill-warn">${r.rel_dead}</span>`:0}</td>
-      <td class="num">${r.ultra_quiet>0?`<span class="pill-warn">${r.ultra_quiet}</span>`:0}</td>
-      <td class="num">${fmt(r.cq,2)}</td>
-      <td class="num ${r.shadow_cq<r.cq?'neg':''}">${fmt(r.shadow_cq,2)} (${fmt(r.shadow_cq-r.cq,2)})</td>
-      <td class="num">${fmt(r.ci,2)}</td>
-      <td class="num ${r.shadow_ci<r.ci?'neg':''}">${fmt(r.shadow_ci,2)} (${fmt(r.shadow_ci-r.ci,2)})</td>
-    </tr>`).join("")}</tbody></table></div>`;
+  document.getElementById("deadair-diag").innerHTML = `<h3>${lang()==='zh'?'相对死静音 (>0.8s, -30.5dB) 3-Take 累计与 1→3 Take 对比':'Dead-Air (>0.8s, -30.5dB) & 1-Take vs 3-Take Delta'}</h3>
+    <div class="scroll"><table><thead><tr><th>Model</th><th class="num">Abs Dead</th><th class="num">Rel Dead</th><th class="num">Ultra-Quiet</th><th class="num">1-Take CQ</th><th class="num">3-Take CQ</th><th class="num">1-Take CI</th><th class="num">3-Take CI</th></tr></thead><tbody>
+    ${da.map(r => `<tr class="clickable" onclick="openDrawer('${esc(r.project)}')"><td><b>${esc(r.project)}</b></td><td class="num muted">${r.abs_dead}</td><td class="num">${r.rel_dead>0?`<span class="pill-warn">${r.rel_dead}</span>`:0}</td><td class="num">${r.ultra_quiet>0?`<span class="pill-warn">${r.ultra_quiet}</span>`:0}</td><td class="num">${fmt(r.cq,2)}</td><td class="num">${fmt(r.shadow_cq,2)} (${fmt(r.shadow_cq-r.cq,2)})</td><td class="num">${fmt(r.ci,2)}</td><td class="num">${fmt(r.shadow_ci,2)} (${fmt(r.shadow_ci-r.ci,2)})</td></tr>`).join("")}
+    </tbody></table></div>`;
 }
+
+function openDrawer(project, focusTrack) {
+  const m = D.models.find(x => x.project === project);
+  if (!m) return;
+  const ms = m.metrics_summary || {};
+  const sj = m.speechjudge_anchor || {};
+  const html = `
+    <div class="drawer-head">
+      <div>
+        <h2 style="margin:0">${esc(m.project)} <span class="tier-tag t-${esc(m.size_tier)}">${esc(m.size_tier)}</span></h2>
+        <div class="muted" style="font-size:12.5px;margin-top:4px">${esc(m.display_name||'')} · ${esc(m.license_name||'')} · ${m.upstream_repo?`<a href="https://huggingface.co/${esc(m.upstream_repo)}" target="_blank" rel="noopener">${esc(m.upstream_repo)}</a>`:''}</div>
+      </div>
+      <button class="closebtn" onclick="closeDrawer()">✕</button>
+    </div>
+    <div class="kpi-strip">
+      <div><b>${fmt(m.capability_index,2)}</b><span>CI [${fmt(m.ci_low,1)}, ${fmt(m.ci_high,1)}]</span></div>
+      <div><b>${fmt(m.core_quality,2)}</b><span>CQ (±${fmt(m.take_std_cq,2)})</span></div>
+      <div><b>${fmt(m.claim_fidelity,2)}</b><span>Claim Fidelity</span></div>
+      <div><b>${fmt(ms.cer_zh!==null?ms.cer_zh*100:null,1)}%</b><span>T0 ZH CER</span></div>
+      <div><b>${fmt(ms.wer_en!==null?ms.wer_en*100:null,1)}%</b><span>T0 EN WER</span></div>
+      <div><b>${fmt(ms.utmos_v2,2)}</b><span>UTMOSv2</span></div>
+      <div><b>${fmt(ms.audiobox_pq,2)}</b><span>Audiobox PQ</span></div>
+      <div><b>${fmt(ms.rtf_p50,3)}×</b><span>RTF p50</span></div>
+      <div><b>${m.dead_lead_silence_rel_count||0}</b><span>Dead-Air (&gt;0.8s)</span></div>
+      <div><b>${m.catastrophic_count||0}</b><span>Catastrophic</span></div>
+    </div>
+    <div class="muted" style="font-size:12px;margin-bottom:10px">
+      SpeechJudge-GRM Δ vs qwen3_tts: EN <b>${sj.delta_en!==undefined?(sj.delta_en>0?'+':'')+fmt(sj.delta_en,2):'—'}</b> · ZH <b>${sj.delta_zh!==undefined?(sj.delta_zh>0?'+':'')+fmt(sj.delta_zh,2):'—'}</b>
+      · port_gap: <code>${(m.port_gap_tracks||[]).join(', ')||'none'}</code> · unverified: <code>${(m.unverified_tracks||[]).join(', ')||'none'}</code>
+    </div>
+    <div class="scroll"><table><thead><tr><th>Track</th><th>Status</th><th class="num">Score</th><th class="num">Q × D</th><th class="num">Cases/Fail</th><th>Key Metrics &amp; Subitems</th></tr></thead><tbody>
+    ${TRACKS.map(tid => {
+      const tr = m.passport[tid], tm = D.track_meta[tid], mk = tr.track_metrics || {};
+      const parts = [];
+      if (mk.cer!==undefined) parts.push(`CER ${pct(mk.cer)}`);
+      if (mk.wer!==undefined) parts.push(`WER ${pct(mk.wer)}`);
+      if (mk.mer!==undefined) parts.push(`MER ${pct(mk.mer)}`);
+      if (mk.wavlm_sim!==undefined) parts.push(`WavLM ${fmt(mk.wavlm_sim,3)}`);
+      if (mk.utmos_v2!==undefined) parts.push(`UTMOS ${fmt(mk.utmos_v2,2)}`);
+      if (mk.audiobox_pq!==undefined) parts.push(`PQ ${fmt(mk.audiobox_pq,2)}`);
+      if (mk.emotion_acc!==undefined) parts.push(`Emo ${pct(mk.emotion_acc)}`);
+      if (mk.event_presence_dual_judge!==undefined) parts.push(`Dual ${pct(mk.event_presence_dual_judge)}`);
+      if (mk.tag_leak_rate!==undefined) parts.push(`Leak ${pct(mk.tag_leak_rate)}`);
+      if (mk.longform_sim_mean!==undefined) parts.push(`SimMean ${fmt(mk.longform_sim_mean,3)}`);
+      if (mk.longform_sim_drift_abs!==undefined) parts.push(`Drift ${fmt(mk.longform_sim_drift_abs,4)}`);
+      if (mk.rtf!==undefined) parts.push(`RTF ${fmt(mk.rtf,2)}×`);
+      const subs = Object.entries(tr.subitem_metrics||{}).slice(0,8).map(([s,sm]) =>
+        `<span class="tagmini">${esc(s)}${sm.wavlm_sim!==undefined?` ${fmt(sm.wavlm_sim,2)}`:(sm.emotion_acc!==undefined?` ${Math.round(sm.emotion_acc*100)}%`:(sm.event_presence_dual_judge!==undefined?` ${Math.round(sm.event_presence_dual_judge*100)}%`:(sm.duration_sec!==undefined?` ${Math.round(sm.duration_sec)}s`:'')))}</span>`
+      ).join(" ");
+      return `<tr ${focusTrack===tid?'style="background:var(--soft)"':''}>
+        <td><b>${tid}</b> <span class="muted">${esc(lang()==='zh'?tm.name_zh:tm.name_en)}</span></td>
+        <td><span class="${tr.claim_status==='supported'?'pill-ok':tr.claim_status==='port_gap'?'pill-warn':'pill-na'}">${esc(tr.claim_status)}</span></td>
+        <td class="num"><b>${tr.n_cases>0?fmt(tr.track_score,1):'—'}</b></td>
+        <td class="num muted">${tr.n_cases>0?`${fmt(tr.quality_score,1)} × ${fmt(tr.depth_multiplier,2)}`:'—'}</td>
+        <td class="num">${tr.n_cases}/${tr.n_fails>0?`<span class="neg">${tr.n_fails}</span>`:'0'}</td>
+        <td style="font-size:11.5px">${parts.join(' · ')||'—'}${subs?`<div style="margin-top:3px;display:flex;gap:3px;flex-wrap:wrap">${subs}</div>`:''}</td>
+      </tr>`;
+    }).join("")}</tbody></table></div>`;
+  document.getElementById("drawer-body").innerHTML = html;
+  document.getElementById("drawer-bg").classList.add("open");
+}
+function closeDrawer() { document.getElementById("drawer-bg").classList.remove("open"); }
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeDrawer(); });
 
 function renderAll() {
   renderHero();
   renderTierChips();
   renderLeaderboard();
+  renderTrackGuide();
+  renderExplorer();
   renderScenarios();
   renderPareto();
   renderPassport();
